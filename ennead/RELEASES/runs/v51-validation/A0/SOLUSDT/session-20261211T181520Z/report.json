@@ -1,0 +1,561 @@
+{
+  "session": {
+    "bars": 2000,
+    "started_ts": 1797012920,
+    "ended_ts": 1797012924,
+    "config_digest": "dd3e32ba5e2a",
+    "maestro": {
+      "bot": "maestro",
+      "bars": 2000,
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "win_rate": 0.0,
+      "session_pnl": -2.549,
+      "last_pnl": -2.549,
+      "consec_losses": 1,
+      "max_consec_losses": 1,
+      "halted": false,
+      "halted_daily": false,
+      "halt_reason": null,
+      "resume_idx": null,
+      "consec_losses_at_halt": 0,
+      "tilt_halts": 0,
+      "halt_sessions": 0,
+      "dd_now": 0.0668,
+      "peak_equity": 10004.1299,
+      "initial_equity": 10000.0,
+      "cash": 9997.451,
+      "equity_mark": 9997.451,
+      "patches_applied": 0,
+      "patches_pending": 0,
+      "policy_violations": 0,
+      "config_digest_start": "b7618c8b286e",
+      "config_digest_end": "dd3e32ba5e2a",
+      "config_drift": true
+    }
+  },
+  "account": {
+    "initial_equity": 10000.0,
+    "equity": 9997.451,
+    "session_pnl": -2.549,
+    "realized": -2.549,
+    "fees_total": 1.9608,
+    "slippage_total": 0.5882,
+    "open": false,
+    "closed_count": 1
+  },
+  "trades": [
+    {
+      "id": "pos-000369",
+      "side": "short",
+      "entry_idx": 369,
+      "entry_price": 62.0406925,
+      "qty": 31.600069520152797,
+      "opened_ts": 1797012920626,
+      "risk_amount": 10.0,
+      "thesis_snapshot": {
+        "xfer": 0.6303747908248599,
+        "absorb": 0.5,
+        "mom": 0.7309352022326633,
+        "imb": 0.5539513311191469,
+        "rev": 0.999997523728553,
+        "vol": 0.9636363636363638,
+        "liq": 0.6272727272727274
+      },
+      "brackets": {
+        "sl": 62.28579,
+        "tp": 61.739749999999994,
+        "sl_pct": 0.38,
+        "tp_pct": 0.5,
+        "forced": 1.0
+      },
+      "exit_idx": 375,
+      "exit_price": 62.059307499999996,
+      "fees": 1.960784313725481,
+      "slippage_cost": 0.5882352941175476,
+      "pnl": -2.5490196078430287,
+      "pnl_r": -0.2549019607843029,
+      "exit_reason": "thesis_decay",
+      "exit_detail": {
+        "bars_held": 6,
+        "bars_below": 2,
+        "support_at_exit": 0.2621
+      },
+      "cod": [],
+      "closed_ts": 1797012920636
+    }
+  ],
+  "ledger": {
+    "cod_101": 1,
+    "cod_107": 0,
+    "cod_106": 0,
+    "cod_102": 0,
+    "cod_103": 1,
+    "cod_108": 0,
+    "cod_104": 0,
+    "cod_105": 0,
+    "cod_199": 0
+  },
+  "ledger_summary_fa": "دفترِ نشتی — گزارشِ پزشکِ قانونیِ موتورِ ENNEAD\nباخت‌های گواهی‌شده: 1 | خروج‌های سالم: 0 | هشدارهای ساختاری: 0\n  CoD-101 stale_detection (تشخیصِ کهنه): 1\n  CoD-107 whipsaw_reentry (بازگشتِ شلاقی): 0\n  CoD-106 echo_lag (تأخیرِ پژواک): 0\n  CoD-102 chop_conflict (برخوردِ رنج): 0\n  CoD-103 breath_forced (نفسِ مصنوعی): 1\n  CoD-108 stop_death (مرگِ استاپ): 0\n  CoD-104 shock_death (مرگِ شوکی): 0\n  CoD-105 silence_timeout (اتمامِ سکوت): 0\n  CoD-199 idiopathic (بی‌علت): 0",
+  "health": {
+    "patrols": 199,
+    "alerts": {},
+    "inoculation_log": [],
+    "heartbeat_ages": {
+      "scribe": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      },
+      "fovea": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      },
+      "assayer": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      },
+      "trigger": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      },
+      "echo": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      },
+      "breath": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      },
+      "gatekeeper": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      },
+      "coroner": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      },
+      "immune": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      },
+      "maestro": {
+        "idx": 1975,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1797012924693
+      }
+    }
+  },
+  "health_summary_fa": "گزارش سلامت موتور — گشت شمارهٔ 199 (آخرین میلهٔ دیده‌شده: 1999)\nهشدارها: در مجموع 0 مورد در 0 پاتوژن\nپادتن‌های پیشنهادی: 0 | پاتوژن‌های ثبت‌شده در حافظهٔ واکسیناسیون: 0\nضربان بات‌ها (سن بر حسب میله):\n  - scribe: میلهٔ 1975 (سن 24) — وضعیت ok\n  - fovea: میلهٔ 1975 (سن 24) — وضعیت ok\n  - assayer: میلهٔ 1975 (سن 24) — وضعیت ok\n  - trigger: میلهٔ 1975 (سن 24) — وضعیت ok\n  - echo: میلهٔ 1975 (سن 24) — وضعیت ok\n  - breath: میلهٔ 1975 (سن 24) — وضعیت ok\n  - gatekeeper: میلهٔ 1975 (سن 24) — وضعیت ok\n  - coroner: میلهٔ 1975 (سن 24) — وضعیت ok\n  - immune: میلهٔ 1975 (سن 24) — وضعیت ok\n  - maestro: میلهٔ 1975 (سن 24) — وضعیت ok",
+  "bots": {
+    "scribe": {
+      "bot": "scribe",
+      "metrics": {
+        "journal_lines": 3439,
+        "topics_seen": 14
+      },
+      "stats": {
+        "journal_lines": 3439,
+        "by_topic": {
+          "maestro.session_start": 1,
+          "candle": 2000,
+          "heartbeat": 810,
+          "assayer.lens": 403,
+          "immune.canary": 199,
+          "maestro.patch": 9,
+          "fovea.detection": 7,
+          "trigger.proposal": 1,
+          "breath.brackets": 3,
+          "gate.opened": 1,
+          "echo.proposal": 1,
+          "gate.closed": 1,
+          "coroner.cod": 1,
+          "maestro.session_end": 1
+        },
+        "path": "/home/z/my-project/ennead/RELEASES/runs/v51-validation/A0/SOLUSDT/session-20261211T181520Z/journal.jsonl",
+        "session_stamp": "session-20261211T181520Z"
+      }
+    },
+    "fovea": {
+      "bot": "fovea",
+      "metrics": {
+        "focus_now": 0.1779444237782077,
+        "coherence_now": 0.5754913631789381,
+        "clarity_now": 0.30920433418021476,
+        "vrc_score_now": -1.1669912799160473,
+        "vrc_z_now": -2.48140692218012,
+        "vrc_beta_eff": 0.0,
+        "vrc_cal_ratio": 0.25,
+        "vrc_cal_n": 240.0,
+        "vrc_e_move_bps": 10.211173699265414,
+        "vrc_blocked_edge": 218.0,
+        "vrc_blocked_total": 1761.0,
+        "vrc_blocked_z_warmup": 17.0,
+        "vrc_blocked_direction": 149.0,
+        "vrc_blocked_z": 1083.0,
+        "vrc_blocked_cost": 29.0,
+        "vrc_candidates": 64.0,
+        "vrc_blocked_ic_dishonest": 265.0,
+        "events_short": 6.0,
+        "wasted_focus": 6.0,
+        "events_long": 1.0,
+        "orientation_suspect": 1.0
+      }
+    },
+    "assayer": {
+      "bot": "assayer",
+      "metrics": {
+        "value_multiplier": 0.5767,
+        "info_payback_bps": 0.0,
+        "focus_slope_bps": 0.0,
+        "trade_payback_r": -0.2549,
+        "detections_seen": 7.0,
+        "detections_matured": 7.0,
+        "lenses": 403.0,
+        "verdict_code": 3.0,
+        "probes_used": 3.0,
+        "probe_active": 0.0
+      },
+      "lens": {
+        "idx": 1999,
+        "ts": 1797012924740,
+        "probe": false,
+        "probes_used": 3,
+        "value_multiplier": 0.5767,
+        "long_mult": 1.0,
+        "short_mult": 1.0,
+        "info_payback_bps": null,
+        "focus_slope_bps": null,
+        "long_payback_bps": null,
+        "short_payback_bps": null,
+        "unanimity_net_bps": null,
+        "mixed_net_bps": null,
+        "trade_payback_r": -0.2549,
+        "cost_bps": 13.0,
+        "samples": 7,
+        "matured_total": 7,
+        "verdict": "fasting"
+      }
+    },
+    "trigger": {
+      "bot": "trigger",
+      "metrics": {
+        "desire_long": 8.37562050244143e-75,
+        "desire_short": 8.504594223054854e-74,
+        "proposals_long": 0.0,
+        "proposals_short": 1.0,
+        "stale_ammunition": 6.0,
+        "conflicts_heard": 0.0,
+        "late_arrivals": 0.0,
+        "refractory_long": 0.0,
+        "refractory_short": 0.0
+      },
+      "desire": {
+        "long": 8.37562050244143e-75,
+        "short": 8.504594223054854e-74,
+        "ammunition": {
+          "long": [],
+          "short": []
+        },
+        "refractory": {
+          "long": {
+            "refractory_until_ok": false,
+            "fire_idx": -1
+          },
+          "short": {
+            "refractory_until_ok": false,
+            "fire_idx": 369
+          }
+        },
+        "config": {
+          "theta_hi": 0.20000000000000004,
+          "theta_lo": 0.08,
+          "refractory_bars": 2
+        }
+      }
+    },
+    "breath": {
+      "bot": "breath",
+      "metrics": {
+        "brackets_live": 0.0,
+        "forced_brackets": 2.0,
+        "migrations": 1.0,
+        "sl_hits": 0.0,
+        "tp_hits": 0.0,
+        "shocks": 0.0,
+        "favorable_shocks": 0.0,
+        "profit_locks": 0.0,
+        "provisional_count": 0.0
+      },
+      "brackets": {
+        "active": null,
+        "provisional_count": 0
+      }
+    },
+    "echo": {
+      "bot": "echo",
+      "metrics": {
+        "armed": 0.0,
+        "support_now": 0.0,
+        "exits_proposed": 1.0,
+        "decay_exits": 1.0,
+        "reversal_exits": 0.0,
+        "timeout_exits": 0.0,
+        "decay_learn_mult": 1.0
+      }
+    },
+    "gatekeeper": {
+      "bot": "gatekeeper",
+      "metrics": {
+        "state": "flat",
+        "opens": 1.0,
+        "closes": 1.0,
+        "last_pnl": -2.5490196078430287,
+        "pnl_r_last": -0.2549019607843029
+      },
+      "state": {
+        "state": "flat",
+        "position_id": null
+      }
+    },
+    "coroner": {
+      "bot": "coroner",
+      "metrics": {
+        "losses_certified": 1.0,
+        "healthy_exits": 0.0,
+        "cod_101_count": 1.0,
+        "alerts_cod_101": 0.0,
+        "cod_107_count": 0.0,
+        "alerts_cod_107": 0.0,
+        "cod_106_count": 0.0,
+        "alerts_cod_106": 0.0,
+        "cod_102_count": 0.0,
+        "alerts_cod_102": 0.0,
+        "cod_103_count": 1.0,
+        "alerts_cod_103": 0.0,
+        "cod_108_count": 0.0,
+        "alerts_cod_108": 0.0,
+        "cod_104_count": 0.0,
+        "alerts_cod_104": 0.0,
+        "cod_105_count": 0.0,
+        "alerts_cod_105": 0.0,
+        "cod_199_count": 0.0,
+        "alerts_cod_199": 0.0
+      }
+    },
+    "immune": {
+      "bot": "immune",
+      "metrics": {
+        "patrols": 199.0,
+        "alerts_total": 0.0,
+        "antibodies_proposed": 0.0,
+        "inoculations": 0.0,
+        "canaries_published": 199.0
+      }
+    },
+    "maestro": {
+      "bot": "maestro",
+      "metrics": {
+        "halted": 0.0,
+        "halt_sessions": 0.0,
+        "consec_losses": 1.0,
+        "trades": 1.0,
+        "wins": 0.0,
+        "losses": 1.0,
+        "session_pnl": -2.549,
+        "last_pnl": -2.549,
+        "patches_applied": 0.0,
+        "patches_pending": 0.0,
+        "dd_now": 0.0668,
+        "policy_violation": 0.0,
+        "max_consec_losses": 1.0,
+        "cadence_reviews": 410.0,
+        "cadence_adjustments": 9.0,
+        "cadence_actual_per_h": 0.0,
+        "cadence_target_per_h": 0.25,
+        "cadence_pinned": 389.0
+      },
+      "halted": false,
+      "halt_reason": null,
+      "bars": 2000
+    }
+  },
+  "patches": [
+    {
+      "pathogen": "cadence",
+      "recipe_id": "cadence-governor",
+      "applied": [
+        "trigger.theta_hi"
+      ],
+      "pending_human": [],
+      "config_digest_after": "75cc5a6cc9f5",
+      "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.26->0.24",
+      "opened": 0,
+      "target": 0.25,
+      "ratio": 0.0,
+      "theta_hi_before": 0.26,
+      "theta_hi_after": 0.24
+    },
+    {
+      "pathogen": "cadence",
+      "recipe_id": "cadence-governor",
+      "applied": [
+        "trigger.theta_hi"
+      ],
+      "pending_human": [],
+      "config_digest_after": "43cdca645c22",
+      "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.24->0.22",
+      "opened": 0,
+      "target": 0.25,
+      "ratio": 0.0,
+      "theta_hi_before": 0.24,
+      "theta_hi_after": 0.22
+    },
+    {
+      "pathogen": "cadence",
+      "recipe_id": "cadence-governor",
+      "applied": [
+        "trigger.theta_hi"
+      ],
+      "pending_human": [],
+      "config_digest_after": "dd3e32ba5e2a",
+      "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.22->0.20",
+      "opened": 0,
+      "target": 0.25,
+      "ratio": 0.0,
+      "theta_hi_before": 0.22,
+      "theta_hi_after": 0.2
+    },
+    {
+      "pathogen": "cadence",
+      "recipe_id": "cadence-governor",
+      "applied": [
+        "trigger.theta_hi"
+      ],
+      "pending_human": [],
+      "config_digest_after": "43cdca645c22",
+      "rationale": "cadence steer: opened=1 target=0.25 ratio=4.00 theta_hi 0.20->0.22",
+      "opened": 1,
+      "target": 0.25,
+      "ratio": 4.0,
+      "theta_hi_before": 0.2,
+      "theta_hi_after": 0.22
+    },
+    {
+      "pathogen": "cadence",
+      "recipe_id": "cadence-governor",
+      "applied": [
+        "trigger.theta_hi"
+      ],
+      "pending_human": [],
+      "config_digest_after": "75cc5a6cc9f5",
+      "rationale": "cadence steer: opened=1 target=0.25 ratio=4.00 theta_hi 0.22->0.24",
+      "opened": 1,
+      "target": 0.25,
+      "ratio": 4.0,
+      "theta_hi_before": 0.22,
+      "theta_hi_after": 0.24
+    },
+    {
+      "pathogen": "cadence",
+      "recipe_id": "cadence-governor",
+      "applied": [
+        "trigger.theta_hi"
+      ],
+      "pending_human": [],
+      "config_digest_after": "b7618c8b286e",
+      "rationale": "cadence steer: opened=1 target=0.25 ratio=4.00 theta_hi 0.24->0.26",
+      "opened": 1,
+      "target": 0.25,
+      "ratio": 4.0,
+      "theta_hi_before": 0.24,
+      "theta_hi_after": 0.26
+    },
+    {
+      "pathogen": "cadence",
+      "recipe_id": "cadence-governor",
+      "applied": [
+        "trigger.theta_hi"
+      ],
+      "pending_human": [],
+      "config_digest_after": "75cc5a6cc9f5",
+      "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.26->0.24",
+      "opened": 0,
+      "target": 0.25,
+      "ratio": 0.0,
+      "theta_hi_before": 0.26,
+      "theta_hi_after": 0.24
+    },
+    {
+      "pathogen": "cadence",
+      "recipe_id": "cadence-governor",
+      "applied": [
+        "trigger.theta_hi"
+      ],
+      "pending_human": [],
+      "config_digest_after": "43cdca645c22",
+      "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.24->0.22",
+      "opened": 0,
+      "target": 0.25,
+      "ratio": 0.0,
+      "theta_hi_before": 0.24,
+      "theta_hi_after": 0.22
+    },
+    {
+      "pathogen": "cadence",
+      "recipe_id": "cadence-governor",
+      "applied": [
+        "trigger.theta_hi"
+      ],
+      "pending_human": [],
+      "config_digest_after": "dd3e32ba5e2a",
+      "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.22->0.20",
+      "opened": 0,
+      "target": 0.25,
+      "ratio": 0.0,
+      "theta_hi_before": 0.22,
+      "theta_hi_after": 0.2
+    }
+  ],
+  "halts": [],
+  "journal": {
+    "journal_lines": 3439,
+    "by_topic": {
+      "maestro.session_start": 1,
+      "candle": 2000,
+      "heartbeat": 810,
+      "assayer.lens": 403,
+      "immune.canary": 199,
+      "maestro.patch": 9,
+      "fovea.detection": 7,
+      "trigger.proposal": 1,
+      "breath.brackets": 3,
+      "gate.opened": 1,
+      "echo.proposal": 1,
+      "gate.closed": 1,
+      "coroner.cod": 1,
+      "maestro.session_end": 1
+    },
+    "path": "/home/z/my-project/ennead/RELEASES/runs/v51-validation/A0/SOLUSDT/session-20261211T181520Z/journal.jsonl",
+    "session_stamp": "session-20261211T181520Z"
+  }
+}

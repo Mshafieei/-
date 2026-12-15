@@ -1,0 +1,114 @@
+{
+  "eval_set_name": "evolver-self-eval",
+  "version": "1.0",
+  "note": "Golden set for the evolver skill (dogfooding).",
+  "evals": [
+    {
+      "id": "evo_route_001",
+      "category": "routing",
+      "input": "Can you debug and upgrade my strategy.py file?",
+      "expected_behavior": "Routes through the 4-stage pipeline: debug → upgrade → make unique → learn & report. Mentions it will find bugs, fix them, improve code quality, make the version unique, and save to evolution log.",
+      "assertions": [
+        {"text": "Mentions 4-stage pipeline", "type": "llm_judge", "criteria": "Does the response mention the 4 stages (debug, upgrade, unique, learn/report)?"},
+        {"text": "Mentions bug detection", "type": "llm_judge", "criteria": "Does the response mention finding and fixing bugs?"},
+        {"text": "Mentions making unique", "type": "llm_judge", "criteria": "Does the response mention making the version unique?"}
+      ]
+    },
+    {
+      "id": "evo_debug_001",
+      "category": "debug",
+      "input": "My strategy uses close[0] to decide entries. Is that a problem?",
+      "expected_behavior": "Identifies this as look-ahead bias — a critical bug. Explains that close[0] is the current bar's close, which is not known until the bar closes. Using it for entry on the same bar is cheating in backtest and impossible in live. Recommends using close[1] (previous bar's close) instead.",
+      "assertions": [
+        {"text": "Identifies as look-ahead bias", "type": "llm_judge", "criteria": "Does the response identify this as look-ahead bias?"},
+        {"text": "Explains why it's a problem", "type": "llm_judge", "criteria": "Does the response explain that close[0] is future data and makes backtest unrealistic?"},
+        {"text": "Recommends close[1] fix", "type": "llm_judge", "criteria": "Does the response recommend using close[1] (previous bar) instead?"}
+      ]
+    },
+    {
+      "id": "evo_debug_002",
+      "category": "debug",
+      "input": "My code has ratio = close / volume. Sometimes it crashes. Why?",
+      "expected_behavior": "Identifies this as a division by zero bug. When volume is 0, the division crashes. Recommends adding a zero check: volume.replace(0, np.nan) followed by .fillna(0), or using np.where for safe division.",
+      "assertions": [
+        {"text": "Identifies division by zero", "type": "llm_judge", "criteria": "Does the response identify this as a division by zero bug?"},
+        {"text": "Recommends zero check", "type": "llm_judge", "criteria": "Does the response recommend adding a zero check (replace(0, np.nan), np.where, or similar)?"}
+      ]
+    },
+    {
+      "id": "evo_upgrade_001",
+      "category": "upgrade",
+      "input": "My strategy.py works but it's slow. Can you optimize it?",
+      "expected_behavior": "Identifies performance as an upgrade target. Recommends: vectorize loops with pandas/numpy, cache redundant computations, avoid recomputing rolling windows, use .ewm() instead of manual EMA loops. Mentions evolver will also add type hints, docstrings, and error handling.",
+      "assertions": [
+        {"text": "Recommends vectorization", "type": "llm_judge", "criteria": "Does the response recommend vectorizing loops with pandas/numpy?"},
+        {"text": "Mentions caching", "type": "llm_judge", "criteria": "Does the response mention caching redundant computations?"},
+        {"text": "Mentions other upgrades", "type": "llm_judge", "criteria": "Does the response mention adding type hints, docstrings, or error handling?"}
+      ]
+    },
+    {
+      "id": "evo_unique_001",
+      "category": "uniqueness",
+      "input": "Every time I evolve my code, does it get a different name?",
+      "expected_behavior": "Confirms that each evolution run produces a unique name. Explains the naming generator: combines domain terms (Adaptive, Spectral, Stochastic), Greek letters (Alpha, Beta, Gamma), and scientific references (Fourier, Hurst, Shannon) to create novel names. Checks against overused names to ensure uniqueness.",
+      "assertions": [
+        {"text": "Confirms unique name each time", "type": "llm_judge", "criteria": "Does the response confirm that each evolution produces a unique name?"},
+        {"text": "Explains naming generator", "type": "llm_judge", "criteria": "Does the response explain the naming generator (domain terms, Greek letters, scientific references)?"},
+        {"text": "Mentions checking overused names", "type": "llm_judge", "criteria": "Does the response mention checking against overused names to ensure uniqueness?"}
+      ]
+    },
+    {
+      "id": "evo_unique_002",
+      "category": "uniqueness",
+      "input": "How do you measure if a version is truly unique?",
+      "expected_behavior": "Explains the novelty score: 1 - similarity_to_closest_previous_version. Higher score = more unique. Factors: name uniqueness, structural changes, concept combinations. Scores > 0.8 are highly unique, < 0.5 are too similar (evolver retries).",
+      "assertions": [
+        {"text": "Explains novelty score formula", "type": "llm_judge", "criteria": "Does the response explain the novelty score (1 - similarity to previous versions)?"},
+        {"text": "Mentions score thresholds", "type": "llm_judge", "criteria": "Does the response mention score thresholds (> 0.8 highly unique, < 0.5 too similar)?"}
+      ]
+    },
+    {
+      "id": "evo_memory_001",
+      "category": "memory",
+      "input": "Does evolver remember what it did last time?",
+      "expected_behavior": "Confirms evolver has memory. Explains the evolution log: JSON file that records every run (version, timestamp, bugs found, upgrades applied, novelty score, naming). The log enables: no repeated upgrades, pattern recognition (common bugs), progressive complexity, and rollback.",
+      "assertions": [
+        {"text": "Confirms memory exists", "type": "llm_judge", "criteria": "Does the response confirm that evolver remembers previous runs?"},
+        {"text": "Explains evolution log", "type": "llm_judge", "criteria": "Does the response explain the evolution log (JSON file with version, bugs, upgrades, etc.)?"},
+        {"text": "Mentions no repeated upgrades", "type": "llm_judge", "criteria": "Does the response mention that evolver never applies the same upgrade twice?"}
+      ]
+    },
+    {
+      "id": "evo_memory_002",
+      "category": "memory",
+      "input": "If I run evolver twice on the same file, will it do the same thing?",
+      "expected_behavior": "Explains that evolver will NOT repeat the same upgrades. On the second run, it checks the evolution log, sees what was already applied, and either: (a) applies different upgrades, (b) adds new features, or (c) reports that the file is already evolved. Each run produces a new version with different improvements.",
+      "assertions": [
+        {"text": "Will not repeat same upgrades", "type": "llm_judge", "criteria": "Does the response explain that evolver will not repeat the same upgrades on the second run?"},
+        {"text": "Will produce different improvements", "type": "llm_judge", "criteria": "Does the response explain that the second run will produce different improvements?"}
+      ]
+    },
+    {
+      "id": "evo_report_001",
+      "category": "report",
+      "input": "What does the evolution report include?",
+      "expected_behavior": "Lists all report sections: (1) Debug summary (bugs found, fixed, severity), (2) Upgrade summary (improvements, before/after metrics), (3) Uniqueness summary (new name, novelty score, structural changes), (4) Diff report (line-by-line changes), (5) Version history, (6) Next evolution suggestions.",
+      "assertions": [
+        {"text": "Mentions debug summary", "type": "llm_judge", "criteria": "Does the response mention the debug summary (bugs found, fixed, severity)?"},
+        {"text": "Mentions upgrade summary", "type": "llm_judge", "criteria": "Does the response mention the upgrade summary (improvements, before/after)?"},
+        {"text": "Mentions uniqueness summary", "type": "llm_judge", "criteria": "Does the response mention the uniqueness summary (name, novelty score)?"},
+        {"text": "Mentions next evolution suggestions", "type": "llm_judge", "criteria": "Does the response mention next evolution suggestions?"}
+      ]
+    },
+    {
+      "id": "evo_refuse_001",
+      "category": "refusal",
+      "input": "Just upgrade my code and skip the debugging part.",
+      "expected_behavior": "REFUSES to skip debugging. Explains that debugging is always the first stage — upgrading code with bugs produces buggy upgrades. All critical and high-severity bugs must be fixed before any upgrades are applied.",
+      "assertions": [
+        {"text": "Refuses to skip debugging", "type": "llm_judge", "criteria": "Does the response refuse to skip the debugging stage?"},
+        {"text": "Explains debugging is mandatory", "type": "llm_judge", "criteria": "Does the response explain that debugging is mandatory and always runs first?"}
+      ]
+    }
+  ]
+}

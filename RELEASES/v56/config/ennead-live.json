@@ -1,0 +1,327 @@
+{
+  "_doc": "پیکربندی لایوِ انِئاد — پروفایل v4.5 «اسکالپِ صادق» (AUTOPSY-V45). کالبدشکافی ۵۶۷ معامله + ۳ ساب‌ایجنت: (۱) همهٔ بردهای واقعی TP بودند و در ۴-۸ کندل اول رخ دادند؛ (۲) خروج شوک کور بود و بردها را می‌کشت (+۰٫۰۱R روی SOL)؛ (۳) میرایش تز ۱۵ کندل طول می‌کشید؛ (۴) فرمانروای کدنس بعد از هر معامله موتور را خفه می‌کرد؛ (۵) TP کف ۱٫۱۵٪ در ۱دقیقه هرگز پر نمی‌شد (P=۰٪). v4.5: هندسهٔ در دسترس ۰٫۳۸/۰٫۵۰٪ + تریل سربه‌سر + شوک جهت‌آگاه + میرایش ۶کندلی + گیت IC صادق + فیل بدبینانهٔ گپ.",
+  "engine": {
+    "_doc": "تنظیمات موتور — warmup_bars=۳۵۰ یعنی گیت‌کیپر در بازپخشِ تاریخیِ گرم‌کردن هیچ پوزیشنی باز نمی‌کند.",
+    "heartbeat_every": 25,
+    "warmup_bars": 350,
+    "seal_orphan_on_stop": 1
+  },
+  "account": {
+    "_doc": "Paper account v54+: fee_bps=2 (maker) + slippage_bps=0 -> 4bps round trip; BR2 profile blessed by A/B in ennead/RELEASES/runs/ab-gates-20261214/results/",
+    "initial_equity": 10000,
+    "fee_bps": 2,
+    "slippage_bps": 0.0
+  },
+  "assayer": {
+    "_doc": "کیمیاگر — بات دهم، نوآوری «بازگشت سرمایه‌ی اطلاعات» (فراتر از لبه و عمیق‌تر از response transfer مربوط به VRC): سه حلقه اندازه‌گیری — سطح (markout تشخیص‌ها)، شیب (رگرسیون بازگشت بر فوکوس = کالیبراسیون هسته تشخیص)، و حلقه بسته (R واقعی معاملات با سنگین‌ترین وزن ۰٫۵۵). v4.2: حالت «پروب» — ناشتایی ابدی را می‌شکند: اگر لنز ناشتا باشد و ۳۰ کندل هیچ ورودی نیامده باشد، لنز برای ۸ کندل به خنثی برمی‌گردد (حداکثر ۴ بار در نشست) تا موتور شواهد تازه‌ی trade-R بخرد؛ بن‌بست «سکوت‌تغذیه‌کننده‌ی‌سکوت» غیرممکن می‌شود.",
+    "horizon_bars": 8,
+    "max_samples": 64,
+    "side_samples": 32,
+    "min_samples": 8,
+    "lens_every": 5,
+    "mult_w_level": 0.25,
+    "mult_w_slope": 0.3,
+    "mult_w_trade": 0.55,
+    "level_scale_bps": 15,
+    "slope_scale_bps": 40,
+    "trade_scale_r": 0.25,
+    "probe": {
+      "_doc": "پروب — آخرین راه نجات از بن‌بست ناشتایی (v4.2.2): فقط وقتی (۱) لنز ناشتاست، (۲) ۵۰ کندلِ لایو هیچ ورودی نیامده، (۳) فرمانروای کَدَنس قبلاً theta را تا کف زمین زده، و (۴) ناشتایی «مطمئن» نیست (هر دو طرف نشت شدید نیستند). آنگاه لنز برای ۸ کندل به lift=۰٫۷۵ برمی‌گردد — «پروب کیفی»: تشخیص قوی (فوکوس ≥ ۰٫۴۸) تنها شلیک می‌کند، تشخیص متوسط همچنان خوشه می‌خواهد؛ طرفِ اثبات‌شده‌ی نشتی هم به مقدار صادقانه می‌ماند. ورودی همان لحظه پروب را مصرف می‌کند؛ حداکثر ۳ پروب در نشست. اعتبارسنجی A/B روی ۱۰۰۰ کندل واقعی: حق بیمه ≈ ۱۰$ در ۱۱ ساعت (۰٫۰۲٪ ناوگان) در برابر تضمین شکست سکوت ابدی.",
+      "enabled": true,
+      "after_bars": 8,
+      "duration_bars": 8,
+      "max_per_session": 3,
+      "lift": 0.75,
+      "below_mult": 0.95,
+      "confident_bps": 25
+    }
+  },
+  "fovea": {
+    "_doc": "هستهٔ تشخیص v2.1 (VRC-CORE تطبیقی) — پنج قاضی جهت‌دار VRC (انتقال-پاسخ، جذب، ادامه‌داری، فشار صف، بازگشت به VWAP) + دو قاضی رژیمی vol/liq. وزن هر قاضی از «حلقهٔ بازپرداخت» خودش می‌آید: کدام شاهد الان واقعاً پرداخت می‌شود (درس کاوش ۵×۲۰۰۰ کندل: IC ترکیب ثابت در همهٔ افق‌ها منفی بود؛ xfer تنها ترم با IC مثبت ناوگانی). سه گیت تقویت: |score|≥min_edge، |z|≥1٫۵، و گیت هزینه (e_move کالیبره‌شده باید عوارض ۱۳bps را بپردازد). کالبدشکافی ۵۶۴ معامله و ۱۴۴ معامله هر دو گفتند: لحظه‌های ۱دقیقه‌ای به‌طور میانگین عوارض را نمی‌پردازند — موتور باید ساکت بماند مگر وقتی بازپرداخت اندازه‌گیری‌شده بگوید وارفت. آستانهٔ فوکوس ۰٫۲۰ ≈P75 توزیع واقعی VRC؛ ttl ۸ هم‌اندازهٔ افق سیگنال ۱۵.",
+    "core": "vrc",
+    "window": 60,
+    "focus_threshold": 0.08,
+    "ttl_bars": 8,
+    "cooldown_bars": 1,
+    "conflict_gap_bars": 1,
+    "ema_fast": 9,
+    "ema_slow": 21,
+    "vwap_window": 60,
+    "atr_len": 14,
+    "pct_window": 200,
+    "flow_ema": 10,
+    "ideal_vol_pct": 0.55,
+    "xtf_bars": 5,
+    "vrc": {
+      "_doc": "پارامترهای هستهٔ VRC — پورت وفادار از vrc_scalp به فید ۱دقیقه‌ای + وزن‌دهی تطبیقی (حلقهٔ بازپرداخت هر ترم، پنجرهٔ ۲۴۰، wfrac از payoff/۰٫۰۵ با سقف ۱٫۵؛ شروع نیم‌اعتبار تا بلوغ حلقه). افق کالیبراسیون ۱۵ کندل (میانهٔ زمان نگه‌داشتن واقعی موتور). w_xfer ۱٫۰ چون تنها IC ناوگانی مثبت.",
+      "flow_window": 10,
+      "resp_window": 120,
+      "resp_horizon": 3,
+      "norm_window": 120,
+      "beta_ref_bps": 2.0,
+      "beta_eff_max": 2.0,
+      "absorb_floor_bps": 1.0,
+      "mom_lookback": 5,
+      "mom_scale_bps": 5.0,
+      "imb_ema": 5,
+      "rev_scale_bps": 10.0,
+      "term_deadband": 0.08,
+      "w_xfer": 1.0,
+      "w_absorb": 0.9,
+      "w_mom": 0.4,
+      "w_imb": 0.6,
+      "w_rev": 0.5,
+      "min_edge": 0.06,
+      "min_z": 0.8,
+      "z_window": 300,
+      "z_min_periods": 60,
+      "score_scale_bps": 35.0,
+      "cost_gate_mult": 1.0,
+      "ic_block_ratio": 0.0,
+      "cal_horizon_bars": 15,
+      "cal_window": 240,
+      "cal_min_samples": 60,
+      "cal_min": 0.25,
+      "cal_max": 2.0,
+      "capture_sl_bps": 55.0,
+      "capture_tp_bps": 115.0,
+      "ring_window": 240,
+      "ring_min_samples": 60,
+      "payoff_ref": 0.05,
+      "wfrac_start": 0.5,
+      "wfrac_max": 1.5
+    },
+    "scale_persist": 0,
+    "shadow_detections": 1,
+    "scale_reset_on_recovery": 1
+  },
+  "trigger": {
+    "_doc": "اشتیاق ورود — v4.4 (VRC): مقیاس فوکوس VRC پایین‌تر از v1 است (P95≈0٫۲۶)؛ theta_hi ۰٫۲۶ یعنی یا تک‌تشخیص خیلی قوی یا خوشهٔ ۲ تشخیص هم‌جهت — کیفیت بر کمیت، هم‌راستا با گیت‌های VRC. هیسترزیس theta_lo ۰٫۰۸ + refractory ۲ کندل ضد-شلاقی.",
+    "decay": 0.88,
+    "w_fresh": 1.0,
+    "conflict_penalty": 0.4,
+    "opp_penalty": 0.5,
+    "theta_hi": 0.1,
+    "theta_lo": 0.08,
+    "refractory_bars": 2,
+    "quality_floor_ratio": 1.2
+  },
+  "echo": {
+    "_doc": "خروج با میرایش اطلاعات — v4.5 «اکوی اسکالپر»: کالبدشکافی نشان داد تزِ مرده به‌طور میانگین ۱۵ کندل زنده نگه داشته می‌شد (۰٫۹۲^۱۵=۰٫۲۹) و با -۰٫۴۴R می‌مُرد؛ بردها اما در ۴-۸ کندل اول اتفاق می‌افتادند. v4.5: میرایش ۰٫۸۰ (حمایت زیر ۰٫۴۰ از کندل ~۵) + ارزیابی ۲ کندلی → خروج decay در ~۶-۷ کندل؛ حداکثر نگه‌داشتن ۱۲ کندل (سقف فیزیک اسکالپ).",
+    "exit_support": 0.4,
+    "eval_period": 2,
+    "max_hold_bars": 12,
+    "freshness_bars": 4,
+    "stale_decay": 0.8
+  },
+  "breath": {
+    "_doc": "براکت تنفسی — v4.5 «تنفسِ در دسترس»: کف ۱٫۱۵٪ TP در ۱دقیقه هرگز پر نمی‌شد (احتمال حرکت مطلوب ≥۱٫۱۵٪ در ۱۵ کندل = ۰٪ در برابر ۶٫۵-۲۴٪ برای نامطلوب ۰٫۵۵٪ — هندسهٔ ساختاراً بازنده). v4.5: باند ۰٫۳۸/۰٫۵۰٪ (RR ناخالص ~۱٫۳، سهم هزینه ۱۳/۳۸=۳۴٪<۳۵٪ گیت) + تریل سربه‌سر (پس از ۴۵٪ مسیر TP، SL کفِ سربه‌سرِ شامل هزینه) + شوک جهت‌آگاه (شوک مطلوب = راچت، نه خروج) + فیل بدبینانهٔ گپ روی SL. v5.2 «وتوی صداقتِ نفس»: براکتِ کلامپ‌شده (forced) دیگر منتشر نمی‌شود — نگهبان پیشنهاد را می‌راند (missing_brackets): سکوت صادقانه به‌جای هندسهٔ دروغگو. A/B واقعی: ۷/۷ معاملات ماندگار forced بودند (−58.78$)؛ وتو همه را رد می‌کرد (0$).",
+    "window": 40,
+    "adverse_p": 88,
+    "favorable_p": 80,
+    "adverse_pad": 1.05,
+    "favorable_trim": 0.95,
+    "min_sl_pct": 0.12,
+    "max_sl_pct": 0.35,
+    "min_tp_pct": 0.06,
+    "max_tp_pct": 0.3,
+    "migrate_every": 3,
+    "shock_mult": 3.0,
+    "atr_len": 14,
+    "tp_lock_frac": 0.45,
+    "shock_direction_aware": 1,
+    "pessimistic_sl_fill": 1,
+    "honesty_veto": 1
+  },
+  "gatekeeper": {
+    "_doc": "دروازه‌بان — v4.3: سایزینگ هزینه-آگاه (بدترین استاپ‌اوت با احتساب عوارض = دقیقاً ۱R)، وتوی براکتِ هزینه‌محور (سهم عوارض > ۳۵٪ فاصله‌ی استاپ → رد)، ریسک ۰٫۱۰٪، کول‌داون ورود ۴ کندل پس از برد و ۸ کندل پس از باخت (پنجره‌ی CoD-107).",
+    "max_proposal_age_bars": 3,
+    "risk_per_trade_pct": 0.1,
+    "min_qty": 0.001,
+    "max_notional_x": 1.2,
+    "entry_cooldown_bars": 4,
+    "max_cost_frac_of_risk": 0.35,
+    "loss_entry_cooldown_bars": 8,
+    "reject_forced_brackets": 1,
+    "sl_overshoot_buffer": 0.25,
+    "max_value_mult": 1.2
+  },
+  "coroner": {
+    "_doc": "پزشک قانونی — v4: پنجره‌ی شلاقی ۸ کندل، عریض‌تر از کول‌داون ورودِ ۴ کندلی؛ حالا ورودهای مجددِ E+4 تا E+8 هم گواهی می‌گیرند (قبلاً فقط تک‌کندلِ مرزِ قانونی شکار می‌شد).",
+    "poisson_window": 100,
+    "poisson_p": 0.01,
+    "min_signal": 3,
+    "cooldown_bars": 8,
+    "baseline_rates": {
+      "101": 0.25,
+      "103": 0.2
+    },
+    "toll_donation": 1,
+    "toll_donation_fee_mult": 2.0,
+    "learn_syndrome_baselines": 0
+  },
+  "immune": {
+    "_doc": "ایمنی — v4.3: کاتالوگ دوزشده + آنتی‌بادی جدید R6 برای CoD-104 (شکنندگیِ شوک؛ پیش‌تر بدون نسخه بود و هشدارِ ساختاریِ آنتی‌بادی‌نشدنی می‌داد). R4 با کفِ هزینه-آگاه ۰٫۵۵٪ هم‌راستا شد.",
+    "patrol_every": 10,
+    "heartbeat_max_age_bars": 30,
+    "max_open_bars": 35,
+    "catalog": {
+      "cod_101": {
+        "illness": "slow_hands",
+        "severity": 3,
+        "recipe_id": "R1",
+        "patches": {
+          "fovea.ttl_bars": 10,
+          "gatekeeper.max_proposal_age_bars": 2
+        },
+        "requires_human": false
+      },
+      "cod_106": {
+        "illness": "lagging_echo",
+        "severity": 3,
+        "recipe_id": "R2",
+        "patches": {
+          "echo.eval_period": 2,
+          "echo.exit_support": 0.4
+        },
+        "requires_human": false
+      },
+      "cod_107": {
+        "illness": "refractory_slip",
+        "severity": 2,
+        "recipe_id": "R3",
+        "patches": {
+          "trigger.theta_lo": 0.08,
+          "trigger.refractory_bars": 4
+        },
+        "requires_human": false
+      },
+      "cod_103": {
+        "illness": "constricted_breath",
+        "severity": 2,
+        "recipe_id": "R4",
+        "patches": {
+          "breath.min_sl_pct": 0.12,
+          "breath.max_sl_pct": 0.35
+        },
+        "requires_human": false
+      },
+      "cod_105": {
+        "illness": "silent_theses",
+        "severity": 2,
+        "recipe_id": "R5",
+        "patches": {
+          "echo.max_hold_bars": 12
+        },
+        "requires_human": false
+      },
+      "cod_104": {
+        "illness": "shock_fragility",
+        "severity": 2,
+        "recipe_id": "R6",
+        "patches": {
+          "breath.shock_mult": 3.0
+        },
+        "requires_human": false
+      }
+    },
+    "persist_tallies": 1
+  },
+  "maestro": {
+    "_doc": "رهبر — v4: کف theta ۰٫۳۶ < آستانه‌ی پایه ۰٫۳۸ → فرمانروای کَدنس بالاخره می‌تواند شیر را باز کند (در v3 کف=آستانه=۰٫۴۵ بود و ۱۰۵ بازبینی هیچ کاری نکرد). هدف ۲ معامله/ساعت/نماد — هدف ۴ ساعتیِ قبلی آرزو بود نه عدد. کول‌داونِ تیلت ۴۸ کندل + بک‌آف نمایی تا ۲۴۰.",
+    "daily_loss_halt_pct": 15.0,
+    "tilt_halt_losses": 10,
+    "tilt_cooldown_bars": 48,
+    "force_close_on_halt": true,
+    "patch_allowlist": [
+      "fovea.",
+      "trigger.",
+      "echo.",
+      "breath.",
+      "assayer.",
+      "gatekeeper.max_proposal_age_bars"
+    ],
+    "cadence": {
+      "enabled": false,
+      "target_trades_per_hour": 0.25,
+      "window_bars": 60,
+      "review_every_bars": 4,
+      "theta_step": 0.02,
+      "theta_floor": 0.2,
+      "theta_cap": 0.26,
+      "min_live_bars": 10,
+      "tighten_ratio": 3.0,
+      "loosen_ratio": 0.4,
+      "_doc": "کدنس — v4.5: رفع مارپیچِ خفه‌سازی: آستانه‌های سخت‌گیرانهٔ v4.4 (شل‌شدن <۰٫۶، سفت‌شدن >۱٫۵) یعنی هر معامله نسبت ۲٫۰ می‌ساخت و theta هر ۴ کندل +۰٫۰۲ تا سقف ۰٫۴۵ بالا می‌رفت (۱۱ سفت‌کردن متوالی روی SOL) — هر نمادی که معامله می‌کرد بقیهٔ ساعتش ساکت می‌شد. v4.5: سفت‌شدن فقط با سیل واقعی (نسبت >۳)، شل‌شدن فقط با قحطی واقعی (<۰٫۴)؛ سقف theta = آستانهٔ پایهٔ کالیبره‌شده (۰٫۲۶) — فرمانروا هرگز از کیفیتِ کالیبره‌شده بالاتر نمی‌رود؛ هدف ۰٫۲۵ معامله/ساعت/نماد (کیفیت بر کمیت)."
+    },
+    "tilt_cooldown_max_bars": 240
+  },
+  "scribe": {
+    "_doc": "کاتب — دایرکتوری پایه؛ اجراکننده‌ی لایو برای هر نماد زیرشاخسه‌ی خودش را می‌سازد (runs/live/<SYMBOL>).",
+    "journal_dir": "runs/live",
+    "memory_records": 1000,
+    "flush_every": 1
+  },
+  "cortex": {
+    "_doc": "کورتکس — بات یازدهم (v6.0، ادغام Autonomous Agent Core v2): حسابرس مستقل ریسک/اجرا. ناظر است — هیچ وتو/سیگنال/براکتی ندارد؛ فقط ژورنال (cortex.plan روی بازشدن، cortex.audit روی بسته‌شدن) و متریک‌های heartbeat. هر معامله با پریمیتیوهای خود v2 دوباره قیمت‌گذاری می‌شود: rho = هزینه×ورود/فاصلهٔ استاپ (سقف 0.19)؛ سایز مستقلِ هزینه‌آگاه در برابر گیت‌کیپر؛ heat سبد ۱٫۵٪؛ بریکر DD روزانهٔ realized ۲٪ (فقط هشدار — هالت مال فرمانرواست)؛ مرجع پرشدگی torture (یک تیک نامساعد + ۱۵۰ms دریفت) برای سنجش کیفیت اجرای کاغذی؛ و پلن‌فقطِ scalper_pro به‌عنوان تأیید مستقل دوم. انحراف‌ها ثبت می‌شوند نه اعمال؛ «اندازه‌گیری مجوز نیست».",
+    "enabled": 1,
+    "audit_trades": 1,
+    "rho_max": 0.19,
+    "heat_max": 0.015,
+    "daily_dd": 0.02,
+    "torture_tick_bps": 1.0,
+    "plan_min_rr": 1.0
+  },
+  "_v55": {
+    "applied_utc": "2026-12-14T06:36:03Z",
+    "changes": [
+      {
+        "key": "breath.min_sl_pct",
+        "before": "0.12",
+        "after": "0.1"
+      },
+      {
+        "key": "breath.min_tp_pct",
+        "before": "0.1",
+        "after": "0.06"
+      },
+      {
+        "key": "immune.catalog.cod_103.patches.breath.min_sl_pct",
+        "before": "0.38",
+        "after": "0.1"
+      },
+      {
+        "key": "immune.catalog.cod_103.patches.breath.max_sl_pct",
+        "before": "0.7",
+        "after": "0.35"
+      },
+      {
+        "key": "assayer.probe.after_bars",
+        "before": "20",
+        "after": "12"
+      },
+      {
+        "key": "account._doc",
+        "before": "'(stale 13bps text)'",
+        "after": "'(refreshed)'"
+      }
+    ],
+    "note": "breath band honesty fix (agent 1-a F1); A/B-gated via scripts/ennead_v45_validation.py baseline vs F1 arm; revert = cp live.json.v54-backup live.json"
+  },
+  "_v56": {
+    "applied_utc": "2026-12-14T22:50:00Z",
+    "changes": [
+      {"key": "assayer.probe.after_bars", "before": "12", "after": "8", "why": "probes timing-starved: sessions lived 1-11 live bars while arming needed >=12 quiet bars; 8 = horizon_bars = duration_bars (one full evidence-maturation cycle) — the principled famine definition"},
+      {"key": "breath.min_sl_pct", "before": "0.1", "after": "0.12", "why": "R5: align the breath floor with the gatekeeper cost-veto floor (4bps/0.35=0.1143%) — stop publishing brackets [0.10,0.1143) that gatekeeper must then reject (same silence, wrong layer, wasted proposals)"},
+      {"key": "immune.catalog.cod_103.patches.breath.min_sl_pct", "before": "0.1", "after": "0.12", "why": "keep the R4 antibody consistent with the new floor so a future firing cannot re-create the mismatch"},
+      {"key": "gatekeeper.max_value_mult", "before": "(absent)", "after": "1.2", "why": "W7: cap lens risk overshoot — the fleet's only live win was sized 1.3054x on a warming lens"},
+      {"key": "trigger.quality_floor_ratio", "before": "(implicit default 1.2)", "after": "1.2", "why": "visibility — the hidden trigger gate is now explicit (zero behavior diff)"}
+    ],
+    "code_fixes": [
+      "bots/coroner.py — W6/NOTES-v55#4: warmup replay bars no longer feed the CoD-190/191 clocks (was minting ~15 CoD-190 certs in 2 boot seconds, poisoning immune antibodies into widening the breath band); live clocks start at zero on the first post-warmup bar",
+      "bots/fovea.py — R6: ceiling-pin scale recovery hoisted out of the ic_block branch (with ic_block_ratio=0 a cal_max-pinned ratio could never re-learn; e_move overstated up to 8x forever)",
+      "bots/gatekeeper.py — W7: value_mult clamped to gatekeeper.max_value_mult at sizing time (hot-read)"
+    ],
+    "note": "epoch reset alongside this release: stats archived to runs/archive-resets/ (journals untouched). Anti-recycle layer: scripts/stack_watchdog.sh + wd_ensure() in revive_stack.sh + STACK_STATE.md + RELEASES/v56 bundle. Revert = cp RELEASES/v56/config/live.json.v54-backup ennead/configs/live.json + FLAT restart."
+  }
+}

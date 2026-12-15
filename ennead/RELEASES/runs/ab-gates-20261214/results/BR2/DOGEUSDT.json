@@ -1,0 +1,80 @@
+{
+ "arm": "BR2",
+ "symbol": "DOGEUSDT",
+ "secs": 22.1,
+ "bars": 5000,
+ "live_bars": 4650,
+ "trades": 1,
+ "wins": 1,
+ "win_rate": 1.0,
+ "net_pnl": 1.8891,
+ "fees_total": 1.2043,
+ "slippage_total": 0.0,
+ "avg_pnl_r": 0.207,
+ "sum_r": 0.207,
+ "worst_loss": 1.8891,
+ "best_win": 1.8891,
+ "max_dd": 0.0,
+ "max_dd_pct_of_10k": 0.0,
+ "exit_reasons": {
+  "tp": 1
+ },
+ "fovea": {
+  "vrc_candidates": 970.0,
+  "vrc_blocked_z": 1395.0,
+  "vrc_blocked_edge": 600.0,
+  "vrc_blocked_cost": 1206.0,
+  "vrc_blocked_ic_dishonest": null,
+  "vrc_blocked_total": 3429.0,
+  "shadow_published": 3201.0
+ },
+ "maestro": {
+  "trades": 1.0,
+  "cadence_adjustments": 0.0,
+  "cadence_actual_per_h": 0.0,
+  "cadence_target_per_h": 0.0,
+  "halted": 0.0
+ },
+ "journal": {
+  "proposals": 21,
+  "opened": 1,
+  "rejected": {
+   "warmup": 1,
+   "missing_brackets": 19
+  },
+  "shadows": 3201
+ },
+ "patches": [],
+ "equity_curve": [
+  {
+   "ts": null,
+   "cum": 1.8891,
+   "pnl": 1.8891,
+   "pnl_r": 0.20700333018154093,
+   "exit_reason": "tp",
+   "side": "long",
+   "bars_held": null
+  }
+ ],
+ "trade_keys_sample": [
+  "brackets",
+  "closed_ts",
+  "cod",
+  "entry_idx",
+  "entry_price",
+  "exit_detail",
+  "exit_idx",
+  "exit_price",
+  "exit_reason",
+  "fees",
+  "id",
+  "opened_ts",
+  "pnl",
+  "pnl_r",
+  "qty",
+  "risk_amount",
+  "side",
+  "slippage_cost",
+  "thesis_snapshot"
+ ]
+}

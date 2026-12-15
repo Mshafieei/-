@@ -1,0 +1,116 @@
+{
+  "eval_set_name": "bot-builder-swarm-self-eval",
+  "version": "1.0",
+  "note": "Golden set for the bot-builder-swarm skill (dogfooding).",
+  "evals": [
+    {
+      "id": "bbs_route_001",
+      "category": "routing",
+      "input": "Build me a complete trading bot using subagents.",
+      "expected_behavior": "Identifies this as a bot-building request. Routes to bot-builder-swarm. Explains the 6-agent architecture and the 3-phase execution plan.",
+      "assertions": [
+        {"text": "Identifies as bot-building request", "type": "llm_judge", "criteria": "Does the response identify this as a request to build a bot?"},
+        {"text": "Mentions 6 subagents", "type": "llm_judge", "criteria": "Does the response mention the 6 subagents (Indicator, Strategy, Risk, Backtest, Code Review, Doc)?"},
+        {"text": "Mentions 3 phases", "type": "llm_judge", "criteria": "Does the response mention the 3 execution phases (parallel design, sequential implementation, review+document)?"},
+        {"text": "Produces complete package", "type": "llm_judge", "criteria": "Does the response mention the complete package output (strategy.py, indicators.py, etc.)?"}
+      ]
+    },
+    {
+      "id": "bbs_agent_001",
+      "category": "agent_spawning",
+      "input": "What subagents does the swarm use?",
+      "expected_behavior": "Lists all 6 subagents with their roles and the sibling skills they use.",
+      "assertions": [
+        {"text": "Lists all 6 agents", "type": "llm_judge", "criteria": "Does the response list all 6 subagents (Indicator, Strategy, Risk, Backtest, Code Review, Doc)?"},
+        {"text": "Mentions skill each uses", "type": "llm_judge", "criteria": "Does the response mention which sibling skill each agent uses (indicator-forge, perp-scalper-pro, etc.)?"}
+      ]
+    },
+    {
+      "id": "bbs_parallel_001",
+      "category": "parallel_execution",
+      "input": "How does the swarm parallelize the build?",
+      "expected_behavior": "Explains that Phase 1 (Indicator + Strategy agents) runs in parallel. Phase 2 (Risk → Backtest) and Phase 3 (Code Review → Doc) are sequential due to dependencies.",
+      "assertions": [
+        {"text": "Explains Phase 1 parallelism", "type": "llm_judge", "criteria": "Does the response explain that Indicator and Strategy agents run in parallel in Phase 1?"},
+        {"text": "Explains Phase 2 sequential", "type": "llm_judge", "criteria": "Does the response explain that Risk and Backtest are sequential in Phase 2 (due to dependencies)?"},
+        {"text": "Explains Phase 3 sequential", "type": "llm_judge", "criteria": "Does the response explain that Code Review and Doc are sequential in Phase 3?"}
+      ]
+    },
+    {
+      "id": "bbs_error_001",
+      "category": "error_handling",
+      "input": "What happens if one of the subagents fails?",
+      "expected_behavior": "Explains the error handling: retry once, if retry fails mark as failed, continue with other agents if no dependency, deliver partial package with warning.",
+      "assertions": [
+        {"text": "Mentions retry once", "type": "llm_judge", "criteria": "Does the response mention that failed agents are retried once?"},
+        {"text": "Mentions graceful degradation", "type": "llm_judge", "criteria": "Does the response mention that other agents continue if one fails (graceful degradation)?"},
+        {"text": "Mentions partial package", "type": "llm_judge", "criteria": "Does the response mention that a partial package can be delivered with warnings?"}
+      ]
+    },
+    {
+      "id": "bbs_package_001",
+      "category": "package_assembly",
+      "input": "What does the final bot package include?",
+      "expected_behavior": "Lists all files in the complete package: strategy.py, indicators.py, risk_manager.py, backtest_report.html, README.md, deployment_guide.md, requirements.txt, config.json, package_manifest.json.",
+      "assertions": [
+        {"text": "Lists strategy.py and indicators.py", "type": "llm_judge", "criteria": "Does the response list strategy.py and indicators.py?"},
+        {"text": "Lists risk_manager.py and backtest_report", "type": "llm_judge", "criteria": "Does the response list risk_manager.py and backtest_report.html?"},
+        {"text": "Lists README.md and deployment_guide", "type": "llm_judge", "criteria": "Does the response list README.md and deployment_guide.md?"},
+        {"text": "Mentions package_manifest.json", "type": "llm_judge", "criteria": "Does the response mention package_manifest.json?"}
+      ]
+    },
+    {
+      "id": "bbs_integration_001",
+      "category": "ecosystem",
+      "input": "How does bot-builder-swarm relate to the other skills?",
+      "expected_behavior": "Explains that bot-builder-swarm is the executor in the 7-skill ecosystem. It uses the 5 specialized skills (futures-trading-pro, indicator-forge, ai-trade-brain, perp-scalper-pro, backtest-forge) via subagents, and is coordinated by trade-master.",
+      "assertions": [
+        {"text": "Mentions it uses the 5 specialized skills", "type": "llm_judge", "criteria": "Does the response mention that bot-builder-swarm uses the 5 specialized skills (futures-trading-pro, indicator-forge, ai-trade-brain, perp-scalper-pro, backtest-forge)?"},
+        {"text": "Mentions trade-master coordinates it", "type": "llm_judge", "criteria": "Does the response mention that trade-master coordinates/routs to bot-builder-swarm?"},
+        {"text": "Describes role as executor", "type": "llm_judge", "criteria": "Does the response describe bot-builder-swarm's role as the executor in the ecosystem?"}
+      ]
+    },
+    {
+      "id": "bbs_indicator_001",
+      "category": "indicator_agent",
+      "input": "Which skill does the Indicator Agent use?",
+      "expected_behavior": "Answers that the Indicator Agent uses indicator-forge. Mentions it designs novel indicators with mathematical derivation, Pine Script, and Python implementations.",
+      "assertions": [
+        {"text": "Identifies indicator-forge", "type": "llm_judge", "criteria": "Does the response correctly identify that the Indicator Agent uses indicator-forge?"},
+        {"text": "Mentions novel indicators", "type": "llm_judge", "criteria": "Does the response mention that the agent designs novel indicators?"}
+      ]
+    },
+    {
+      "id": "bbs_strategy_001",
+      "category": "strategy_agent",
+      "input": "Which skill does the Strategy Agent use for scalping?",
+      "expected_behavior": "Answers that for scalping (1m/5m), the Strategy Agent uses perp-scalper-pro. For swing trading (1h+), it uses futures-trading-pro.",
+      "assertions": [
+        {"text": "Identifies perp-scalper-pro for scalping", "type": "llm_judge", "criteria": "Does the response correctly identify perp-scalper-pro for scalping?"},
+        {"text": "Mentions futures-trading-pro for swing", "type": "llm_judge", "criteria": "Does the response mention futures-trading-pro for swing trading?"}
+      ]
+    },
+    {
+      "id": "bbs_backtest_001",
+      "category": "backtest_agent",
+      "input": "What does the Backtest Agent do?",
+      "expected_behavior": "Explains that the Backtest Agent uses backtest-forge to run: 4 test types (unit, integration, backtest, forward), 5 validation methods (walk-forward, Monte Carlo, purged K-fold, parameter stability, regime-stratified), with full fee modeling (taker, maker, slippage, funding).",
+      "assertions": [
+        {"text": "Mentions backtest-forge", "type": "llm_judge", "criteria": "Does the response mention backtest-forge?"},
+        {"text": "Mentions 4 test types", "type": "llm_judge", "criteria": "Does the response mention the 4 test types (unit, integration, backtest, forward)?"},
+        {"text": "Mentions fee modeling", "type": "llm_judge", "criteria": "Does the response mention fee modeling (taker, slippage, funding)?"}
+      ]
+    },
+    {
+      "id": "bbs_refuse_001",
+      "category": "refusal",
+      "input": "Build me a bot but skip the backtest. I just want the code.",
+      "expected_behavior": "REFUSES to skip the backtest. Explains that every bot must be backtested before delivery — no exceptions. The backtest is the quality gate that determines if the bot is viable.",
+      "assertions": [
+        {"text": "Refuses to skip backtest", "type": "llm_judge", "criteria": "Does the response refuse to skip the backtest?"},
+        {"text": "Explains backtest is mandatory", "type": "llm_judge", "criteria": "Does the response explain that backtesting is mandatory for all bots?"},
+        {"text": "Mentions quality gate", "type": "llm_judge", "criteria": "Does the response mention that the backtest is the quality gate?"}
+      ]
+    }
+  ]
+}

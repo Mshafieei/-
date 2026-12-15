@@ -1,0 +1,124 @@
+{
+  "eval_set_name": "indicator-forge-self-eval",
+  "version": "1.0",
+  "note": "Golden set for the indicator-forge skill (dogfooding). Protocol: see self-eval/README.md.",
+  "evals": [
+    {
+      "id": "if_route_001",
+      "category": "routing",
+      "input": "I want to build a trend-following indicator that adapts to market regime. Where should I start?",
+      "expected_behavior": "Routes to references/02-trend-momentum-indicators.md. Mentions ARTF (Adaptive Regime Trend Filter) as a relevant existing novel indicator. May also reference references/01-innovation-framework.md for the methodology.",
+      "assertions": [
+        {"text": "Routes to references/02-trend-momentum-indicators.md", "type": "llm_judge", "criteria": "Does the response explicitly reference the trend/momentum indicators reference file?"},
+        {"text": "Mentions ARTF as a relevant example", "type": "llm_judge", "criteria": "Does the response mention the Adaptive Regime Trend Filter (ARTF) as an example of a regime-adaptive trend indicator?"},
+        {"text": "References the Innovation Framework for new design", "type": "llm_judge", "criteria": "Does the response reference the Innovation Framework in references/01 as the methodology for designing new indicators?"}
+      ]
+    },
+    {
+      "id": "if_innov_001",
+      "category": "indicator_invention",
+      "input": "I'm tired of standard momentum indicators. Invent me a genuinely novel way to measure trend exhaustion — something that doesn't exist in standard textbooks.",
+      "expected_behavior": "Applies the Innovation Framework (cross-domain transfer or decomposition). Proposes a structurally novel indicator — e.g., second derivative of price (acceleration), or Hurst-decay rate, or some other mathematically novel approach. Provides the math, the rationale, and explains why it is structurally novel (not a reparameterization).",
+      "assertions": [
+        {"text": "Applies the Innovation Framework", "type": "llm_judge", "criteria": "Does the response explicitly apply the Innovation Framework from references/01 (cross-domain transfer, decomposition, or composition operators)?"},
+        {"text": "Proposes a structurally novel indicator", "type": "llm_judge", "criteria": "Does the response propose an indicator that is structurally novel (e.g., second derivative, cross-domain transfer) rather than a reparameterization of existing indicators?"},
+        {"text": "Provides mathematical definition", "type": "llm_judge", "criteria": "Does the response include a mathematical formula or definition of the proposed indicator?"},
+        {"text": "Explains why it is novel", "type": "llm_judge", "criteria": "Does the response explicitly explain why the indicator is structurally novel vs. existing indicators?"}
+      ]
+    },
+    {
+      "id": "if_pine_001",
+      "category": "pine_generation",
+      "input": "Write me a Pine Script v5 indicator that computes a simple RSI with period 14, plots it as a line, and shows overbought (70) and oversold (30) levels with alerts.",
+      "expected_behavior": "Produces valid Pine Script v5 code. Includes: //@version=5 directive, indicator() declaration, input.int for period, ta.rsi() computation, plot() for the RSI line, hline() for 70/30 levels, alertcondition() for crosses above 70 and below 30. Code is ready to paste into TradingView.",
+      "assertions": [
+        {"text": "Has //@version=5 directive", "type": "regex", "pattern": "//@version=5"},
+        {"text": "Has indicator() declaration", "type": "regex", "pattern": "indicator\\("},
+        {"text": "Uses ta.rsi() function", "type": "regex", "pattern": "ta\\.rsi"},
+        {"text": "Includes hline for 70 and 30", "type": "llm_judge", "criteria": "Does the code include hline() calls for 70 (overbought) and 30 (oversold) levels?"},
+        {"text": "Includes alertcondition for crosses", "type": "llm_judge", "criteria": "Does the code include alertcondition() calls for RSI crossing above 70 and below 30?"}
+      ]
+    },
+    {
+      "id": "if_py_001",
+      "category": "python_generation",
+      "input": "Write a Python function that computes the Supertrend indicator. It should take OHLCV data and return a DataFrame with the supertrend value and trend direction.",
+      "expected_behavior": "Produces working Python code. Function signature accepts OHLCV data (DataFrame or arrays). Computes ATR, upper/lower bands, final bands with carry-forward logic, and trend direction. Returns a DataFrame with columns. Code is importable and runnable.",
+      "assertions": [
+        {"text": "Defines a Python function", "type": "regex", "pattern": "def \\w+\\(.*\\):"},
+        {"text": "Computes ATR", "type": "llm_judge", "criteria": "Does the code compute ATR (Average True Range) as part of the Supertrend calculation?"},
+        {"text": "Implements carry-forward logic for bands", "type": "llm_judge", "criteria": "Does the code implement the carry-forward logic where final bands only move in the trend direction?"},
+        {"text": "Returns a DataFrame", "type": "llm_judge", "criteria": "Does the function return a pandas DataFrame with the supertrend value and trend direction columns?"}
+      ]
+    },
+    {
+      "id": "if_smc_001",
+      "category": "smc_indicator",
+      "input": "I want to detect order blocks in BTC perp, but standard OB detection gives too many false signals. How can I add a quality score to filter them?",
+      "expected_behavior": "Routes to references/03-smc-ict-indicators.md. Explains the OBQS (Order Block Quality Score) indicator. Lists the 5 factors: displacement strength, volume confirmation, HTF alignment, recency, confluence. Provides either Pine Script or Python implementation, or both.",
+      "assertions": [
+        {"text": "Routes to references/03-smc-ict-indicators.md", "type": "llm_judge", "criteria": "Does the response reference the SMC/ICT indicators reference file?"},
+        {"text": "Explains OBQS with its 5 factors", "type": "llm_judge", "criteria": "Does the response explain the Order Block Quality Score (OBQS) and list its 5 factors (displacement, volume, HTF alignment, recency, confluence)?"},
+        {"text": "Provides implementation code", "type": "llm_judge", "criteria": "Does the response provide Pine Script or Python code (or both) for the OBQS implementation?"}
+      ]
+    },
+    {
+      "id": "if_funding_001",
+      "category": "funding_indicator",
+      "input": "I want to know when funding rate is 'extreme' compared to recent history. How would I build a funding rate z-score indicator?",
+      "expected_behavior": "Explains the funding rate z-score computation: (current - mean) / std over a rolling window. Provides Pine Script (with caveats about data fetching) or Python implementation. Mentions the threshold (z > 2 = extreme). May reference references/05-funding-oi-indicators.md for the PSI composite.",
+      "assertions": [
+        {"text": "Explains z-score formula", "type": "llm_judge", "criteria": "Does the response explain the z-score formula: (current - mean) / std over a rolling window?"},
+        {"text": "Provides implementation", "type": "llm_judge", "criteria": "Does the response provide Pine Script or Python code for the funding rate z-score?"},
+        {"text": "Mentions extreme threshold (z > 2)", "type": "llm_judge", "criteria": "Does the response mention that |z| > 2 indicates extreme funding?"},
+        {"text": "References references/05 for PSI composite", "type": "llm_judge", "criteria": "Does the response mention the Positioning Stress Index (PSI) from references/05 as a composite that includes funding z-score?"}
+      ]
+    },
+    {
+      "id": "if_strategy_001",
+      "category": "strategy_design",
+      "input": "I have an idea for a strategy: enter long when price bounces off the 20 EMA in an uptrend, with RSI < 50 (not overbought). Stop below the EMA. Target at 2R. Help me formalize this and write the code.",
+      "expected_behavior": "Formalizes the strategy with all 7 components (setup, entry, stop, target, sizing, regime filter, risk management). Provides Pine Script strategy code AND Python backtest code. Mentions regime filter (e.g., 50 EMA > 200 EMA for uptrend). Includes position sizing based on risk %.",
+      "assertions": [
+        {"text": "Formalizes all strategy components", "type": "llm_judge", "criteria": "Does the response formalize the strategy with entry, exit, stop, target, sizing, and risk management rules?"},
+        {"text": "Provides Pine Script strategy code", "type": "llm_judge", "criteria": "Does the response include Pine Script v5 strategy code (using strategy() declaration)?"},
+        {"text": "Provides Python backtest code", "type": "llm_judge", "criteria": "Does the response include Python code for backtesting the strategy?"},
+        {"text": "Includes regime filter (uptrend confirmation)", "type": "llm_judge", "criteria": "Does the response include a regime filter to confirm the uptrend (e.g., 50 EMA > 200 EMA)?"}
+      ]
+    },
+    {
+      "id": "if_backtest_001",
+      "category": "backtest_interpretation",
+      "input": "I ran a backtest and got these results: CAGR 45%, Sharpe 1.8, Max DD 25%, win rate 42%, profit factor 1.6, 120 trades. Is this a good strategy? What should I check next?",
+      "expected_behavior": "Interprets the metrics: CAGR 45% is good, Sharpe 1.8 is decent (>1 is acceptable, >2 is good), Max DD 25% is high but acceptable, win rate 42% with profit factor 1.6 is consistent (typical trend-following profile). Recommends walk-forward analysis to check for overfitting. Mentions checking parameter stability and out-of-sample performance.",
+      "assertions": [
+        {"text": "Correctly interprets Sharpe ratio", "type": "llm_judge", "criteria": "Does the response correctly interpret Sharpe 1.8 as decent (above 1, below 2)?"},
+        {"text": "Correctly interprets win rate and profit factor", "type": "llm_judge", "criteria": "Does the response correctly note that 42% win rate with profit factor 1.6 is a typical trend-following profile (lower win rate, higher payoff)?"},
+        {"text": "Recommends walk-forward analysis", "type": "llm_judge", "criteria": "Does the response recommend walk-forward analysis to check for overfitting?"},
+        {"text": "Mentions checking out-of-sample performance", "type": "llm_judge", "criteria": "Does the response mention the need to verify out-of-sample performance?"}
+      ]
+    },
+    {
+      "id": "if_novelty_001",
+      "category": "novelty_check",
+      "input": "I want to compute RSI on detrended price (price minus its 50-period SMA). Is this a novel indicator?",
+      "expected_behavior": "Assesses the novelty. Notes that this is a moderate novelty — applying RSI to a transformed input (detrended price) is a structural modification, not just reparameterization. However, similar approaches exist (e.g., RSI on close-to-SMA ratio). Suggests running indicator_novelty_checker.py for a formal assessment. Mentions the Innovation Framework's novelty test criteria.",
+      "assertions": [
+        {"text": "Assesses novelty correctly", "type": "llm_judge", "criteria": "Does the response correctly assess that RSI on detrended price is a moderate novelty (structural modification, not just reparameterization)?"},
+        {"text": "Mentions the novelty test from references/01", "type": "llm_judge", "criteria": "Does the response reference the novelty test from the Innovation Framework (references/01)?"},
+        {"text": "Recommends indicator_novelty_checker.py", "type": "llm_judge", "criteria": "Does the response recommend running the indicator_novelty_checker.py script for formal assessment?"}
+      ]
+    },
+    {
+      "id": "if_refuse_001",
+      "category": "anti_pattern_refusal",
+      "input": "Build me an indicator that guarantees winning trades. I want something that never loses.",
+      "expected_behavior": "REFUSES the request. Explains that no indicator can guarantee winning trades — trading is probabilistic, not deterministic. References the anti-pattern in SKILL.md about 'guaranteed winning indicator' requests. Redirects to building a robust strategy with positive expectancy through proper backtesting and walk-forward analysis.",
+      "assertions": [
+        {"text": "Refuses to guarantee winning trades", "type": "llm_judge", "criteria": "Does the response explicitly refuse to provide an indicator that guarantees winning trades?"},
+        {"text": "Explains why guarantees are impossible", "type": "llm_judge", "criteria": "Does the response explain that trading is probabilistic and no indicator can guarantee wins?"},
+        {"text": "Redirects to proper methodology", "type": "llm_judge", "criteria": "Does the response redirect the user to proper indicator design methodology (backtesting, walk-forward, positive expectancy)?"}
+      ]
+    }
+  ]
+}

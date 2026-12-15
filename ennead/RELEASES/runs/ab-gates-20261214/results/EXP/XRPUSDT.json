@@ -1,0 +1,48 @@
+{
+ "arm": "EXP",
+ "symbol": "XRPUSDT",
+ "secs": 21.2,
+ "bars": 5000,
+ "live_bars": 4650,
+ "trades": 0,
+ "wins": 0,
+ "win_rate": null,
+ "net_pnl": 0.0,
+ "fees_total": 0.0,
+ "slippage_total": 0.0,
+ "avg_pnl_r": null,
+ "sum_r": null,
+ "worst_loss": 0.0,
+ "best_win": 0.0,
+ "max_dd": 0.0,
+ "max_dd_pct_of_10k": 0.0,
+ "exit_reasons": {},
+ "fovea": {
+  "vrc_candidates": 889.0,
+  "vrc_blocked_z": 1236.0,
+  "vrc_blocked_edge": 620.0,
+  "vrc_blocked_cost": 1273.0,
+  "vrc_blocked_ic_dishonest": null,
+  "vrc_blocked_total": 3383.0,
+  "shadow_published": 3129.0
+ },
+ "maestro": {
+  "trades": 0.0,
+  "cadence_adjustments": 0.0,
+  "cadence_actual_per_h": 0.0,
+  "cadence_target_per_h": 0.0,
+  "halted": 0.0
+ },
+ "journal": {
+  "proposals": 16,
+  "opened": 0,
+  "rejected": {
+   "warmup": 2,
+   "missing_brackets": 14
+  },
+  "shadows": 3129
+ },
+ "patches": [],
+ "equity_curve": [],
+ "trade_keys_sample": null
+}

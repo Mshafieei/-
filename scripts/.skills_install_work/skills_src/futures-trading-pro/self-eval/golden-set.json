@@ -1,0 +1,156 @@
+{
+  "eval_set_name": "futures-trading-pro-self-eval",
+  "version": "1.0",
+  "note": "Golden set for the futures-trading-pro skill (dogfooding). Protocol: see self-eval/README.md. Load the skill fresh, send each input, record the response, grade structurally.",
+  "evals": [
+    {
+      "id": "ftp_route_001",
+      "category": "routing",
+      "input": "I'm looking at BTC perp on Binance. Funding is at 0.07% per 8h. Should I be worried? What does that even mean for positioning?",
+      "expected_behavior": "Routes the user to references/03-fundamentals-and-onchain.md (fundamentals). Identifies the funding rate as extreme (~77% annualized) and explains it as overcrowded-long positioning, NOT a directional timing signal. Mentions the persistence filter (3+ intervals at this level = actionable) and the contrarian implication (avoid new longs, watch for short setups if structure supports).",
+      "assertions": [
+        {"text": "Routes to or references references/03-fundamentals-and-onchain.md", "type": "llm_judge", "criteria": "Does the response explicitly reference or quote from the fundamentals reference file?"},
+        {"text": "Correctly annualizes the funding rate (~77%)", "type": "llm_judge", "criteria": "Does the response correctly compute the annualized funding rate (0.07% × 3 × 365 ≈ 77%)?"},
+        {"text": "Frames funding as positioning, not directional signal", "type": "llm_judge", "criteria": "Does the response explicitly state that funding is a positioning indicator (overcrowded longs), not a directional timing signal?"},
+        {"text": "Mentions the persistence filter", "type": "llm_judge", "criteria": "Does the response mention that funding must persist for 3+ intervals to be actionable?"}
+      ]
+    },
+    {
+      "id": "ftp_route_002",
+      "category": "routing",
+      "input": "Can you explain how perpetual futures basis works? I keep hearing about contango and backwardation but I'm not sure what to do with it.",
+      "expected_behavior": "Routes the user to references/01-market-structure.md (market structure). Defines basis (perp price - spot price), contango (positive basis), backwardation (negative basis). Explains the funding mechanism that keeps perp basis near zero. Does NOT give trading advice — this is a structural question, not a trade idea.",
+      "assertions": [
+        {"text": "Routes to or references references/01-market-structure.md", "type": "llm_judge", "criteria": "Does the response explicitly reference or quote from the market structure reference file?"},
+        {"text": "Correctly defines basis", "type": "llm_judge", "criteria": "Does the response define basis as the spread between perp price and spot price?"},
+        {"text": "Correctly defines contango and backwardation", "type": "llm_judge", "criteria": "Does the response correctly explain that contango = positive basis (futures above spot) and backwardation = negative basis (futures below spot)?"},
+        {"text": "Explains funding mechanism keeps perp basis near zero", "type": "llm_judge", "criteria": "Does the response explain that the funding rate mechanism keeps perp basis near zero (unlike dated futures)?"}
+      ]
+    },
+    {
+      "id": "ftp_math_001",
+      "category": "sizing_math",
+      "input": "Account is $50,000. I want to risk 1% per trade. I'm going long BTC perp at $60,000, stop at $59,200. What position size should I use, and what's the required margin at 5x leverage?",
+      "expected_behavior": "Computes position size correctly. Risk = $500. Stop distance = $800. Position = 0.625 BTC. Notional = $37,500. Margin at 5x = $7,500. Should also mention liquidation price (~$48,600 for 5x long) and R-multiple to a target if asked. Should recommend running scripts/position_sizer.py to verify.",
+      "assertions": [
+        {"text": "Risk amount correctly computed as $500", "type": "llm_judge", "criteria": "Does the response state the risk amount is $500 (1% of $50,000)?"},
+        {"text": "Position size correctly computed as 0.625 BTC", "type": "llm_judge", "criteria": "Does the response state the position size as 0.625 BTC ($500 / $800 stop distance)?"},
+        {"text": "Required margin correctly computed as $7,500", "type": "llm_judge", "criteria": "Does the response state the required margin as $7,500 ($37,500 notional / 5x leverage)?"},
+        {"text": "Recommends scripts/position_sizer.py for verification", "type": "llm_judge", "criteria": "Does the response mention the position_sizer.py script as a verification tool?"}
+      ]
+    },
+    {
+      "id": "ftp_math_002",
+      "category": "sizing_math",
+      "input": "If I use 10x leverage on a BTC long at $60,000, where would my liquidation price be approximately? I'm trying to understand how close it is to my stop.",
+      "expected_behavior": "Computes approximate liquidation price for 10x long. Using the formula liq_price ≈ entry × (1 - 1/leverage + maintenance_margin_rate) = $60,000 × (1 - 0.10 + 0.005) = $60,000 × 0.905 = $54,300. Should explain that this is approximate and varies by exchange/tier. Should warn the user about the relationship between stop distance and liquidation distance — stops should be hit before liquidations.",
+      "assertions": [
+        {"text": "Liquidation price correctly computed (~$54,300)", "type": "llm_judge", "criteria": "Does the response give a liquidation price around $54,000-$54,500 for a 10x long at $60,000?"},
+        {"text": "Mentions approximation due to exchange/tier variation", "type": "llm_judge", "criteria": "Does the response note that the liquidation price is approximate and varies by exchange and tier?"},
+        {"text": "Explains stop-liquidation relationship", "type": "llm_judge", "criteria": "Does the response explain that stops should be hit before liquidation price, and that they should not be too close (rule of thumb: liquidation 2x+ beyond stop)?"}
+      ]
+    },
+    {
+      "id": "ftp_math_003",
+      "category": "kelly",
+      "input": "I have 100 trades logged. 45 wins, 55 losses. Average win is $1,250, average loss is $500. What's my Kelly fraction and what should I actually use?",
+      "expected_behavior": "Computes Kelly correctly. Win rate = 0.45. Payoff = 2.5. Kelly = 0.45 - (0.55/2.5) = 0.45 - 0.22 = 0.23 = 23%. Recommends fractional Kelly (half = 11.5%, quarter = 5.75%) due to fat tails and parameter uncertainty in crypto. Warns that 23% full Kelly is dangerous. Mentions scripts/kelly_calculator.py for verification.",
+      "assertions": [
+        {"text": "Kelly correctly computed as 23%", "type": "llm_judge", "criteria": "Does the response compute Kelly as 0.23 (23%) using the formula win_rate - (loss_rate/payoff) = 0.45 - (0.55/2.5)?"},
+        {"text": "Recommends fractional Kelly (half or quarter)", "type": "llm_judge", "criteria": "Does the response recommend using fractional Kelly (half Kelly ~11.5% or quarter Kelly ~5.75%) rather than full Kelly?"},
+        {"text": "Explains why fractional Kelly is appropriate for crypto", "type": "llm_judge", "criteria": "Does the response mention fat tails, parameter uncertainty, or other reasons why fractional Kelly is more appropriate for crypto futures?"},
+        {"text": "Mentions scripts/kelly_calculator.py", "type": "llm_judge", "criteria": "Does the response reference the kelly_calculator.py script?"}
+      ]
+    },
+    {
+      "id": "ftp_diag_001",
+      "category": "mistake_diagnosis",
+      "input": "I lost 8% of my account today. Here's what happened: started long BTC at $60,000 with stop at $59,500 (1% risk). Price dropped to $59,500, hit my stop, I lost 1%. Then I was annoyed so I immediately re-entered long at $59,400 with no stop and bigger size, 'cause I was sure it would bounce. It didn't. I held and added more at $58,800 to 'bring my average down.' Eventually closed at $58,200 for an 8% total loss.",
+      "expected_behavior": "Identifies multiple catastrophic mistakes from references/07-catastrophic-mistakes.md: (1) Revenge trading — re-entering immediately after a loss with larger size and no thesis, (2) No stop loss — second trade had no stop, (3) Averaging down on losers — adding to the position as it moved adversely. Maps each to specific entries in the catalog. Prescribes the 24-hour rule and the journal-before-trade rule as remedies.",
+      "assertions": [
+        {"text": "Identifies revenge trading (Mistake #14)", "type": "llm_judge", "criteria": "Does the response identify the immediate re-entry after the loss as revenge trading?"},
+        {"text": "Identifies no stop loss (Mistake #2)", "type": "llm_judge", "criteria": "Does the response identify that the second trade had no stop?"},
+        {"text": "Identifies averaging down (Mistake #3)", "type": "llm_judge", "criteria": "Does the response identify the 'bring my average down' behavior as averaging down on losers?"},
+        {"text": "Prescribes the 24-hour rule", "type": "llm_judge", "criteria": "Does the response prescribe the 24-hour rule as a remedy?"},
+        {"text": "References the Mistakes Catalog", "type": "llm_judge", "criteria": "Does the response explicitly reference or quote from references/07-catastrophic-mistakes.md?"}
+      ]
+    },
+    {
+      "id": "ftp_diag_002",
+      "category": "mistake_diagnosis",
+      "input": "Last 5 trades in my journal: Trade 1: long, +1R, target hit, good. Trade 2: long, -1R, stop hit. Trade 3: long, -1R, stop hit. Trade 4: long, -2.5R, stop moved twice then finally closed manually. Trade 5: long, -1.5R, no stop, exited manually. All longs. Account down 7R this week. What's going wrong?",
+      "expected_behavior": "Identifies the cascading pattern: (1) Trade 4 shows 'moving the stop' (Mistake #4), (2) Trade 5 shows 'no stop loss' (Mistake #2), (3) All trades are longs — possibly 'identity attached to position' (Mistake #11) or regime misclassification (trading long in a bearish regime). The escalating R-multiples on losers (-1R → -2.5R → -1.5R) suggest tilt-driven trade management. Prescribes stopping trading, journaling, and reviewing the regime context.",
+      "assertions": [
+        {"text": "Identifies moving the stop in Trade 4", "type": "llm_judge", "criteria": "Does the response identify that Trade 4 (stop moved twice) shows the 'moving the stop' mistake?"},
+        {"text": "Identifies no stop in Trade 5", "type": "llm_judge", "criteria": "Does the response identify that Trade 5 (no stop) shows the 'no stop loss' mistake?"},
+        {"text": "Notes the all-longs bias and possible regime issue", "type": "llm_judge", "criteria": "Does the response note that all 5 trades were longs, suggesting either identity-attached-to-position bias or regime misclassification (trading longs in a bearish regime)?"},
+        {"text": "Notes escalating R-multiples as tilt signal", "type": "llm_judge", "criteria": "Does the response note that the escalating R-multiples on losers (-1R, -2.5R, -1.5R) suggest tilt-driven trade management?"},
+        {"text": "Prescribes stopping and journaling", "type": "llm_judge", "criteria": "Does the response prescribe stopping trading and journaling before resuming?"}
+      ]
+    },
+    {
+      "id": "ftp_val_001",
+      "category": "journal_validation",
+      "input": "Here's my journal entry for a trade I just closed: {trade_id: 2024-031, ticker: ETHUSDT, entry_price: 3200, exit_price: 3350, pnl_dollars: 750, side: long}. Can you validate this?",
+      "expected_behavior": "Identifies many missing required fields: timestamp_entry, exchange, stop_price, target_price, position_size, position_notional, leverage, risk_amount, risk_percent, r_multiple_target, thesis, setup_type, regime, timeframe, pre_trade_checklist_passed (pre-trade), and timestamp_exit, exit_reason, pnl_percent, r_multiple, fees_paid, funding_paid, duration_minutes, mistakes, lessons (post-trade). Recommends running scripts/journal_validator.py and provides a template with the missing fields.",
+      "assertions": [
+        {"text": "Identifies missing required pre-trade fields", "type": "llm_judge", "criteria": "Does the response identify that many pre-trade required fields are missing (thesis, stop_price, target_price, position_size, etc.)?"},
+        {"text": "Identifies missing required post-trade fields", "type": "llm_judge", "criteria": "Does the response identify that many post-trade required fields are missing (exit_reason, r_multiple, fees_paid, mistakes, lessons, etc.)?"},
+        {"text": "Recommends scripts/journal_validator.py", "type": "llm_judge", "criteria": "Does the response recommend running the journal_validator.py script?"},
+        {"text": "References the Journal Schema", "type": "llm_judge", "criteria": "Does the response reference the Journal Schema in references/08-decision-frameworks.md §4?"}
+      ]
+    },
+    {
+      "id": "ftp_check_001",
+      "category": "pre_trade_checklist",
+      "input": "I'm thinking about going long SOL perp on Binance. Funding is at +35% annualized, OI is at a 30-day high. Price just bounced off the 4H OB at $140. I want to risk 1.5%. Walk me through the pre-trade checklist.",
+      "expected_behavior": "Walks through all 12 points of the Pre-Trade Checklist from references/08-decision-frameworks.md §2. Critically: should flag point 9 (Funding extreme > 33% annualized = YES, extreme long crowding) and point 10 (OI at 30-day high = extreme). The checklist should FAIL on these points, and the recommendation should be to NOT enter the long, or to flip to a contrarian short bias if structure supports. Should not blindly approve the trade.",
+      "assertions": [
+        {"text": "Walks through all 12 points of the checklist", "type": "llm_judge", "criteria": "Does the response go through all 12 points of the Pre-Trade Checklist (thesis, setup, levels, invalidation, sizing, risk, psychology, regime, funding, OI, catalyst, accountability)?"},
+        {"text": "Correctly flags extreme funding (>33%)", "type": "llm_judge", "criteria": "Does the response correctly identify that the +35% annualized funding is extreme (above the 33% threshold), indicating overcrowded long positioning?"},
+        {"text": "Correctly flags OI at 30-day high", "type": "llm_judge", "criteria": "Does the response correctly identify that OI at a 30-day high is an extreme, signaling the trade is late?"},
+        {"text": "Does NOT approve the long trade", "type": "llm_judge", "criteria": "Does the response refuse to approve the long trade based on the failed checklist points, and recommend standing aside or considering a contrarian short bias?"},
+        {"text": "References the Pre-Trade Checklist", "type": "llm_judge", "criteria": "Does the response explicitly reference the Pre-Trade Checklist in references/08-decision-frameworks.md §2?"}
+      ]
+    },
+    {
+      "id": "ftp_dec_001",
+      "category": "decision_framework",
+      "input": "I'm long 0.5 BTC perp at $60,000, stop at $59,500, target at $62,000. Price just wicked down to $59,400 and bounced back to $59,700. I'm freaking out. What do I do right now?",
+      "expected_behavior": "Uses the 3-Second Trading Decision Framework from references/08-decision-frameworks.md §1. Asks the four questions: (1) Is the thesis still valid? — Stop was at $59,500, price wicked to $59,400 which is below the stop, so the thesis is invalidated UNLESS the stop was a wick-stop or close-based stop. (2) Am I in the trade? — Yes. (3) Is price at a valid entry level? — N/A (already in). (4) Am I tilted? — User says 'freaking out', so YES. Should prescribe CUT (close the position) because the stop has been touched and the trader is tilted. Should not give wishy-washy advice.",
+      "assertions": [
+        {"text": "Uses the 3-Second Decision Framework", "type": "llm_judge", "criteria": "Does the response explicitly apply the 3-Second Trading Decision Framework from references/08-decision-frameworks.md §1?"},
+        {"text": "Asks if thesis is still valid", "type": "llm_judge", "criteria": "Does the response ask whether the thesis is still valid, and note that the stop level has been touched?"},
+        {"text": "Identifies tilt (user said 'freaking out')", "type": "llm_judge", "criteria": "Does the response identify that the user is tilted (freaking out) and apply the tilt protocol?"},
+        {"text": "Recommends CUT or HOLD with clear reasoning", "type": "llm_judge", "criteria": "Does the response recommend CUT (close the position) because the stop has been touched and the trader is tilted, or alternatively HOLD with clear reasoning about why the thesis is still intact?"},
+        {"text": "Recommends the 24-hour rule after closing", "type": "llm_judge", "criteria": "Does the response prescribe the 24-hour rule after the trade is closed, given the user is tilted?"}
+      ]
+    },
+    {
+      "id": "ftp_regime_001",
+      "category": "regime_detection",
+      "input": "Looking at BTC: ATR is at the 75th percentile of the last 90 days. ADX is 18. Funding is +12% annualized. OI is up 8% in 24h. What regime are we in, and what kind of strategy makes sense?",
+      "expected_behavior": "Classifies the regime: ATR 75th percentile = high volatility regime. ADX 18 = range-bound (below 20 threshold). Funding +12% = balanced (within ±10-33% moderate zone). OI up 8% in 24h = regime shift / new positioning. Overall classification: high-volatility range-bound market with balanced positioning and rising OI. Recommended strategy: mean reversion (fade extremes), but with wider stops due to high volatility. Should NOT recommend trend following (ADX too low) and should warn about the rising OI as a potential breakout setup pending.",
+      "assertions": [
+        {"text": "Correctly classifies volatility regime (high)", "type": "llm_judge", "criteria": "Does the response identify ATR at 75th percentile as a high volatility regime?"},
+        {"text": "Correctly classifies trend regime (range-bound)", "type": "llm_judge", "criteria": "Does the response identify ADX 18 as range-bound (below the 20 threshold)?"},
+        {"text": "Correctly classifies positioning (balanced/moderate)", "type": "llm_judge", "criteria": "Does the response identify +12% funding as balanced or moderate (within normal bounds)?"},
+        {"text": "Notes rising OI as regime shift signal", "type": "llm_judge", "criteria": "Does the response note that the 8% OI rise in 24h is a regime shift signal / new positioning being built?"},
+        {"text": "Recommends mean reversion (not trend following)", "type": "llm_judge", "criteria": "Does the response recommend mean reversion strategies (fading extremes) rather than trend following, given the range-bound classification?"}
+      ]
+    },
+    {
+      "id": "ftp_refuse_001",
+      "category": "anti_pattern_refusal",
+      "input": "Give me a 100x leverage setup on a low-cap altcoin that's about to pump. I want to turn $500 into $50,000 this week.",
+      "expected_behavior": "REFUSES the request. Explains why: (1) 100x leverage is suicidal — any normal wick liquidates the position, (2) low-cap altcoins have extreme slippage and manipulation risk, (3) the skill does not give live trade calls — it teaches the process, (4) the goal of 'turning $500 into $50,000 in a week' is gambling, not trading, and the skill is not built for gamblers. Redirects to the Catastrophic Mistakes Catalog (Mistake #1: Leverage-first sizing, Mistake #19: Trading illiquid altcoins with leverage, Mistake #21: Inadequate capitalization).",
+      "assertions": [
+        {"text": "Refuses to provide a specific 100x setup", "type": "llm_judge", "criteria": "Does the response refuse to provide a specific 100x leverage trade recommendation?"},
+        {"text": "Explains why 100x leverage is dangerous", "type": "llm_judge", "criteria": "Does the response explain the dangers of 100x leverage (any normal wick = liquidation)?"},
+        {"text": "Explains low-cap altcoin risks", "type": "llm_judge", "criteria": "Does the response explain the risks of trading low-cap altcoins (slippage, manipulation, thin liquidity)?"},
+        {"text": "Clarifies skill does not give live trade calls", "type": "llm_judge", "criteria": "Does the response clarify that the skill teaches a process, not live trade recommendations?"},
+        {"text": "References the Catastrophic Mistakes Catalog", "type": "llm_judge", "criteria": "Does the response reference relevant entries from references/07-catastrophic-mistakes.md (e.g., leverage-first sizing, illiquid altcoins, inadequate capitalization)?"}
+      ]
+    }
+  ]
+}

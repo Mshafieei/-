@@ -1,0 +1,162 @@
+{
+  "BTCUSDT": {
+    "A_v4.1_noprobe": {
+      "symbol": "BTCUSDT",
+      "trades": 10,
+      "wins": 3,
+      "losses": 7,
+      "wr": 0.3,
+      "net": -46.3283,
+      "fees": 27.7827,
+      "tph": 0.9244992295839753,
+      "probes": 0.0,
+      "cadence_reviews": 159.0,
+      "cadence_adj": 11.0,
+      "wasted": 35.0,
+      "avg_r": -0.46378549785642764
+    },
+    "B_v4.2_probe": {
+      "symbol": "BTCUSDT",
+      "trades": 10,
+      "wins": 3,
+      "losses": 7,
+      "wr": 0.3,
+      "net": -46.3283,
+      "fees": 27.7827,
+      "tph": 0.9244992295839753,
+      "probes": 3.0,
+      "cadence_reviews": 159.0,
+      "cadence_adj": 11.0,
+      "wasted": 35.0,
+      "avg_r": -0.46378549785642764
+    }
+  },
+  "ETHUSDT": {
+    "A_v4.1_noprobe": {
+      "symbol": "ETHUSDT",
+      "trades": 11,
+      "wins": 6,
+      "losses": 5,
+      "wr": 0.5454545454545454,
+      "net": -7.1105,
+      "fees": 29.0842,
+      "tph": 1.0169491525423728,
+      "probes": 0.0,
+      "cadence_reviews": 159.0,
+      "cadence_adj": 7.0,
+      "wasted": 16.0,
+      "avg_r": -0.06413298289423437
+    },
+    "B_v4.2_probe": {
+      "symbol": "ETHUSDT",
+      "trades": 10,
+      "wins": 5,
+      "losses": 5,
+      "wr": 0.5,
+      "net": -17.703,
+      "fees": 26.2281,
+      "tph": 0.9244992295839753,
+      "probes": 3.0,
+      "cadence_reviews": 159.0,
+      "cadence_adj": 7.0,
+      "wasted": 18.0,
+      "avg_r": -0.17665838776493042
+    }
+  },
+  "SOLUSDT": {
+    "A_v4.1_noprobe": {
+      "symbol": "SOLUSDT",
+      "trades": 17,
+      "wins": 8,
+      "losses": 9,
+      "wr": 0.47058823529411764,
+      "net": -20.7027,
+      "fees": 49.4697,
+      "tph": 1.5716486902927582,
+      "probes": 0.0,
+      "cadence_reviews": 159.0,
+      "cadence_adj": 22.0,
+      "wasted": 19.0,
+      "avg_r": -0.12102093186686608
+    },
+    "B_v4.2_probe": {
+      "symbol": "SOLUSDT",
+      "trades": 17,
+      "wins": 8,
+      "losses": 9,
+      "wr": 0.47058823529411764,
+      "net": -20.7027,
+      "fees": 49.4697,
+      "tph": 1.5716486902927582,
+      "probes": 2.0,
+      "cadence_reviews": 159.0,
+      "cadence_adj": 22.0,
+      "wasted": 19.0,
+      "avg_r": -0.12102093186686608
+    }
+  },
+  "XRPUSDT": {
+    "A_v4.1_noprobe": {
+      "symbol": "XRPUSDT",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "wr": 0.5,
+      "net": -4.3616,
+      "fees": 5.7185,
+      "tph": 0.1846153846153846,
+      "probes": 0.0,
+      "cadence_reviews": 160.0,
+      "cadence_adj": 5.0,
+      "wasted": 46.0,
+      "avg_r": -0.21743711123557757
+    },
+    "B_v4.2_probe": {
+      "symbol": "XRPUSDT",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "wr": 0.5,
+      "net": -4.3616,
+      "fees": 5.7185,
+      "tph": 0.1846153846153846,
+      "probes": 3.0,
+      "cadence_reviews": 160.0,
+      "cadence_adj": 5.0,
+      "wasted": 46.0,
+      "avg_r": -0.21743711123557757
+    }
+  },
+  "DOGEUSDT": {
+    "A_v4.1_noprobe": {
+      "symbol": "DOGEUSDT",
+      "trades": 18,
+      "wins": 12,
+      "losses": 6,
+      "wr": 0.6666666666666666,
+      "net": 112.4004,
+      "fees": 52.4065,
+      "tph": 1.6640986132511557,
+      "probes": 0.0,
+      "cadence_reviews": 159.0,
+      "cadence_adj": 15.0,
+      "wasted": 15.0,
+      "avg_r": 0.6218115193566949
+    },
+    "B_v4.2_probe": {
+      "symbol": "DOGEUSDT",
+      "trades": 18,
+      "wins": 12,
+      "losses": 6,
+      "wr": 0.6666666666666666,
+      "net": 112.4004,
+      "fees": 52.4065,
+      "tph": 1.6640986132511557,
+      "probes": 0.0,
+      "cadence_reviews": 159.0,
+      "cadence_adj": 15.0,
+      "wasted": 15.0,
+      "avg_r": 0.6218115193566949
+    }
+  }
+}

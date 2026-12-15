@@ -1,0 +1,7037 @@
+{
+ "generated": "2026-12-11",
+ "totals": {
+  "trades": 564,
+  "winners": 107,
+  "losers": 457,
+  "win_rate": 0.1897,
+  "total_pnl": -11621.59,
+  "gross_win": 967.29,
+  "gross_loss": -12588.87,
+  "profit_factor": 0.0768,
+  "total_fees": 7640.95,
+  "total_slip": 2292.28,
+  "total_costs": 9933.23,
+  "avg_win": 9.04,
+  "avg_loss": -27.55,
+  "payoff_ratio": 0.3282
+ },
+ "by_exit_reason": {
+  "sl": {
+   "n": 267,
+   "pnl": -9635.56,
+   "wins": 0
+  },
+  "thesis_decay": {
+   "n": 157,
+   "pnl": -2053.0,
+   "wins": 19
+  },
+  "tp": {
+   "n": 79,
+   "pnl": 801.5,
+   "wins": 79
+  },
+  "silence_timeout": {
+   "n": 31,
+   "pnl": -315.57,
+   "wins": 8
+  },
+  "opposing_focus": {
+   "n": 22,
+   "pnl": -351.64,
+   "wins": 1
+  },
+  "shock": {
+   "n": 8,
+   "pnl": -67.31,
+   "wins": 0
+  }
+ },
+ "by_cod_primary": {
+  "cod_101": {
+   "label": "stale_detection",
+   "fa": "تشخیصِ کهنه",
+   "n": 138,
+   "pnl": -2137.37,
+   "avg_pnl_r": -0.938
+  },
+  "cod_107": {
+   "label": "whipsaw_reentry",
+   "fa": "بازگشتِ شلاقی",
+   "n": 97,
+   "pnl": -3043.79,
+   "avg_pnl_r": -1.899
+  },
+  "cod_103": {
+   "label": "breath_forced",
+   "fa": "نفسِ مصنوعی",
+   "n": 222,
+   "pnl": -7407.71,
+   "avg_pnl_r": -1.845
+  }
+ },
+ "by_symbol": {
+  "BTCUSDT": {
+   "n": 106,
+   "wins": 17,
+   "pnl": -2222.53,
+   "fees": 1460.5,
+   "slip": 438.15
+  },
+  "DOGEUSDT": {
+   "n": 128,
+   "wins": 25,
+   "pnl": -2579.59,
+   "fees": 1845.84,
+   "slip": 553.75
+  },
+  "ETHUSDT": {
+   "n": 108,
+   "wins": 23,
+   "pnl": -2103.09,
+   "fees": 1334.28,
+   "slip": 400.29
+  },
+  "SOLUSDT": {
+   "n": 108,
+   "wins": 20,
+   "pnl": -2213.82,
+   "fees": 1522.55,
+   "slip": 456.77
+  },
+  "XRPUSDT": {
+   "n": 114,
+   "wins": 22,
+   "pnl": -2502.56,
+   "fees": 1477.78,
+   "slip": 443.33
+  }
+ },
+ "by_side": {
+  "short": {
+   "n": 313,
+   "wins": 61,
+   "pnl": -6302.54
+  },
+  "long": {
+   "n": 251,
+   "wins": 46,
+   "pnl": -5319.04
+  }
+ },
+ "cost_forensics": {
+  "avg_cost_frac_of_risk": 1.0363,
+  "max_cost_frac_of_risk": 1.56,
+  "overrisk_losers_gt_1p5R": 284,
+  "overrisk_total_pnl": -10105.08,
+  "cost_dominated_losers": 417,
+  "cost_dominated_pnl": -11430.41,
+  "sl_pct_min": 12.0,
+  "sl_pct_median": 12.0,
+  "sl_pct_max": 35.0
+ },
+ "poisson_alerts": [
+  {
+   "cod": 101,
+   "label": "stale_detection",
+   "fa": "تشخیصِ کهنه",
+   "observed": 27,
+   "expected": 6.0,
+   "window": 100,
+   "p": 0.0
+  },
+  {
+   "cod": 107,
+   "label": "whipsaw_reentry",
+   "fa": "بازگشتِ شلاقی",
+   "observed": 25,
+   "expected": 6.0,
+   "window": 100,
+   "p": 1e-08
+  },
+  {
+   "cod": 103,
+   "label": "breath_forced",
+   "fa": "نفسِ مصنوعی",
+   "observed": 100,
+   "expected": 6.0,
+   "window": 100,
+   "p": 0.0
+  }
+ ],
+ "sessions": [
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T025324Z",
+   "candles": 429,
+   "trades": 33,
+   "pnl": -308.459140934224
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261209T025324Z",
+   "candles": 429,
+   "trades": 32,
+   "pnl": -385.9266351088015
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261209T025324Z",
+   "candles": 429,
+   "trades": 30,
+   "pnl": -376.68915179535645
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T025324Z",
+   "candles": 429,
+   "trades": 28,
+   "pnl": -261.39173485901307
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261209T025324Z",
+   "candles": 429,
+   "trades": 28,
+   "pnl": -326.4376582675655
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261209T023132Z",
+   "candles": 351,
+   "trades": 26,
+   "pnl": -1438.2368213806676
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261209T024034Z",
+   "candles": 363,
+   "trades": 26,
+   "pnl": -298.5507376421343
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261209T024034Z",
+   "candles": 363,
+   "trades": 26,
+   "pnl": -277.5780539478219
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261209T023216Z",
+   "candles": 356,
+   "trades": 23,
+   "pnl": -267.21039076565006
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T024034Z",
+   "candles": 363,
+   "trades": 23,
+   "pnl": -187.41254859629734
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261209T024034Z",
+   "candles": 363,
+   "trades": 23,
+   "pnl": -258.13367880851143
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T024034Z",
+   "candles": 363,
+   "trades": 22,
+   "pnl": -243.817059771747
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T023216Z",
+   "candles": 356,
+   "trades": 22,
+   "pnl": -219.49536314358122
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261209T023132Z",
+   "candles": 351,
+   "trades": 22,
+   "pnl": -1251.474703166137
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T023132Z",
+   "candles": 351,
+   "trades": 19,
+   "pnl": -1244.3306280201602
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261209T023216Z",
+   "candles": 356,
+   "trades": 19,
+   "pnl": -268.78456947248554
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261209T023843Z",
+   "candles": 352,
+   "trades": 19,
+   "pnl": -273.4032642098955
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T023216Z",
+   "candles": 356,
+   "trades": 18,
+   "pnl": -223.04610337989624
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T023843Z",
+   "candles": 352,
+   "trades": 18,
+   "pnl": -236.22364566183325
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261209T023843Z",
+   "candles": 352,
+   "trades": 18,
+   "pnl": -176.75560875009302
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261209T023132Z",
+   "candles": 351,
+   "trades": 18,
+   "pnl": -1283.6007312192282
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261209T023216Z",
+   "candles": 356,
+   "trades": 17,
+   "pnl": -184.55468536236688
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261209T023843Z",
+   "candles": 352,
+   "trades": 17,
+   "pnl": -179.49915069177314
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T023132Z",
+   "candles": 351,
+   "trades": 15,
+   "pnl": -1183.4531768702977
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T023843Z",
+   "candles": 352,
+   "trades": 15,
+   "pnl": -204.26619821457425
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261209T042228Z",
+   "candles": 422,
+   "trades": 2,
+   "pnl": -8.612526694707247
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T030921Z",
+   "candles": 373,
+   "trades": 1,
+   "pnl": -13.720786464286048
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261210T041813Z",
+   "candles": 377,
+   "trades": 1,
+   "pnl": -4.298127033111082
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261210T030921Z",
+   "candles": 373,
+   "trades": 1,
+   "pnl": -13.720786464285565
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261209T042228Z",
+   "candles": 422,
+   "trades": 1,
+   "pnl": -8.80665250817833
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261210T030921Z",
+   "candles": 373,
+   "trades": 1,
+   "pnl": -13.695714492406852
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T005102Z",
+   "candles": 80,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T011212Z",
+   "candles": 79,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T011323Z",
+   "candles": 79,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T011417Z",
+   "candles": 80,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T011501Z",
+   "candles": 374,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T013942Z",
+   "candles": 402,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T041254Z",
+   "candles": 351,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261209T042228Z",
+   "candles": 422,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T011024Z",
+   "candles": 364,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T025025Z",
+   "candles": 124,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T025455Z",
+   "candles": 122,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T025708Z",
+   "candles": 362,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T031100Z",
+   "candles": 81,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T031223Z",
+   "candles": 80,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T031317Z",
+   "candles": 80,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T034509Z",
+   "candles": 372,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "session-20261210T041813Z",
+   "candles": 377,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261209T011501Z",
+   "candles": 374,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261209T013942Z",
+   "candles": 402,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261209T041254Z",
+   "candles": 351,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261210T011024Z",
+   "candles": 363,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261210T025709Z",
+   "candles": 362,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261210T030921Z",
+   "candles": 373,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "session-20261210T034509Z",
+   "candles": 372,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T005102Z",
+   "candles": 80,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T011323Z",
+   "candles": 79,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T011417Z",
+   "candles": 80,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T011501Z",
+   "candles": 374,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T013942Z",
+   "candles": 402,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T041254Z",
+   "candles": 351,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261209T042228Z",
+   "candles": 422,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T011024Z",
+   "candles": 364,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T025025Z",
+   "candles": 124,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T025455Z",
+   "candles": 122,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T025709Z",
+   "candles": 362,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T030921Z",
+   "candles": 373,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T031100Z",
+   "candles": 81,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T031223Z",
+   "candles": 80,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T031317Z",
+   "candles": 80,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T034509Z",
+   "candles": 372,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "session-20261210T041813Z",
+   "candles": 377,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261209T011501Z",
+   "candles": 374,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261209T013942Z",
+   "candles": 402,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261209T041254Z",
+   "candles": 351,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261209T042228Z",
+   "candles": 422,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261210T011024Z",
+   "candles": 363,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261210T025709Z",
+   "candles": 362,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261210T034509Z",
+   "candles": 372,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "session-20261210T041813Z",
+   "candles": 377,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261209T011501Z",
+   "candles": 374,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261209T013942Z",
+   "candles": 402,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261209T041254Z",
+   "candles": 351,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261210T011024Z",
+   "candles": 364,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261210T025709Z",
+   "candles": 362,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261210T034509Z",
+   "candles": 372,
+   "trades": 0,
+   "pnl": 0
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "session-20261210T041813Z",
+   "candles": 377,
+   "trades": 0,
+   "pnl": 0
+  }
+ ],
+ "losers_detail": [
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -104.2,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000072",
+   "side": "long",
+   "pnl": -65.25,
+   "pnl_r": -1.31,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000080",
+   "side": "short",
+   "pnl": -9.47,
+   "pnl_r": -0.19,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000102",
+   "side": "long",
+   "pnl": -63.33,
+   "pnl_r": -1.27,
+   "reason": "opposing_focus",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000114",
+   "side": "long",
+   "pnl": -103.63,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000119",
+   "side": "long",
+   "pnl": -43.99,
+   "pnl_r": -0.89,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000128",
+   "side": "long",
+   "pnl": -103.32,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000132",
+   "side": "short",
+   "pnl": -103.17,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000136",
+   "side": "long",
+   "pnl": -57.18,
+   "pnl_r": -1.16,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000177",
+   "side": "short",
+   "pnl": -102.91,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000183",
+   "side": "long",
+   "pnl": -102.64,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000236",
+   "side": "short",
+   "pnl": -102.49,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000244",
+   "side": "long",
+   "pnl": -102.21,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000257",
+   "side": "short",
+   "pnl": -56.61,
+   "pnl_r": -1.16,
+   "reason": "thesis_decay",
+   "bars_held": 7,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000277",
+   "side": "long",
+   "pnl": -97.79,
+   "pnl_r": -2.0,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 13.004,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000281",
+   "side": "short",
+   "pnl": -45.48,
+   "pnl_r": -0.93,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000339",
+   "side": "short",
+   "pnl": -50.99,
+   "pnl_r": -1.04,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.928,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -20.84,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000071",
+   "side": "long",
+   "pnl": -13.05,
+   "pnl_r": -1.31,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000079",
+   "side": "short",
+   "pnl": -1.89,
+   "pnl_r": -0.19,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000101",
+   "side": "long",
+   "pnl": -12.67,
+   "pnl_r": -1.27,
+   "reason": "opposing_focus",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000113",
+   "side": "long",
+   "pnl": -20.73,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000119",
+   "side": "long",
+   "pnl": -14.98,
+   "pnl_r": -1.51,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000127",
+   "side": "long",
+   "pnl": -20.65,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000131",
+   "side": "short",
+   "pnl": -20.62,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000135",
+   "side": "long",
+   "pnl": -11.43,
+   "pnl_r": -1.16,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000176",
+   "side": "short",
+   "pnl": -20.57,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000182",
+   "side": "long",
+   "pnl": -20.51,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000235",
+   "side": "short",
+   "pnl": -20.48,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000239",
+   "side": "long",
+   "pnl": -8.08,
+   "pnl_r": -0.82,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000256",
+   "side": "short",
+   "pnl": -11.33,
+   "pnl_r": -1.16,
+   "reason": "thesis_decay",
+   "bars_held": 7,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000274",
+   "side": "short",
+   "pnl": -8.97,
+   "pnl_r": -0.92,
+   "reason": "opposing_focus",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000338",
+   "side": "short",
+   "pnl": -10.23,
+   "pnl_r": -1.04,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.928,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000073",
+   "side": "short",
+   "pnl": -7.07,
+   "pnl_r": -0.71,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000085",
+   "side": "short",
+   "pnl": -20.83,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000101",
+   "side": "short",
+   "pnl": -20.78,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000107",
+   "side": "long",
+   "pnl": -20.73,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000114",
+   "side": "long",
+   "pnl": -9.99,
+   "pnl_r": -1.01,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000156",
+   "side": "short",
+   "pnl": -20.69,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000166",
+   "side": "short",
+   "pnl": -14.83,
+   "pnl_r": -1.5,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000184",
+   "side": "short",
+   "pnl": -20.62,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000234",
+   "side": "long",
+   "pnl": -7.34,
+   "pnl_r": -0.74,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000242",
+   "side": "long",
+   "pnl": -20.54,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000259",
+   "side": "short",
+   "pnl": -20.51,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000269",
+   "side": "long",
+   "pnl": -19.51,
+   "pnl_r": -1.99,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 13.172,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000284",
+   "side": "short",
+   "pnl": -20.0,
+   "pnl_r": -2.04,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.512,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000319",
+   "side": "long",
+   "pnl": -15.83,
+   "pnl_r": -1.62,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 14.42,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000327",
+   "side": "short",
+   "pnl": -2.99,
+   "pnl_r": -0.31,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 14.614,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000348",
+   "side": "short",
+   "pnl": -8.29,
+   "pnl_r": -0.85,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 14.493,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000071",
+   "side": "short",
+   "pnl": -7.07,
+   "pnl_r": -0.71,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000083",
+   "side": "short",
+   "pnl": -20.83,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000099",
+   "side": "short",
+   "pnl": -20.78,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000105",
+   "side": "long",
+   "pnl": -20.73,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000114",
+   "side": "long",
+   "pnl": -11.99,
+   "pnl_r": -1.21,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000154",
+   "side": "short",
+   "pnl": -20.69,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000164",
+   "side": "short",
+   "pnl": -14.82,
+   "pnl_r": -1.5,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000182",
+   "side": "short",
+   "pnl": -20.61,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000234",
+   "side": "long",
+   "pnl": -12.68,
+   "pnl_r": -1.28,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000240",
+   "side": "long",
+   "pnl": -20.53,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000259",
+   "side": "short",
+   "pnl": -20.5,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000269",
+   "side": "long",
+   "pnl": -19.85,
+   "pnl_r": -2.02,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.704,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000271",
+   "side": "long",
+   "pnl": -2.18,
+   "pnl_r": -0.22,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.45,
+   "forced": true,
+   "cod": [
+    107,
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000282",
+   "side": "short",
+   "pnl": -19.98,
+   "pnl_r": -2.04,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.512,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000285",
+   "side": "long",
+   "pnl": -18.18,
+   "pnl_r": -1.86,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 15.113,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000313",
+   "side": "long",
+   "pnl": -18.56,
+   "pnl_r": -1.9,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 14.42,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000325",
+   "side": "short",
+   "pnl": -2.98,
+   "pnl_r": -0.31,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 14.614,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -7.58,
+   "pnl_r": -0.76,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000070",
+   "side": "short",
+   "pnl": -20.82,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000086",
+   "side": "short",
+   "pnl": -20.78,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000099",
+   "side": "long",
+   "pnl": -10.01,
+   "pnl_r": -1.01,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000141",
+   "side": "short",
+   "pnl": -20.73,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000151",
+   "side": "short",
+   "pnl": -14.86,
+   "pnl_r": -1.5,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000169",
+   "side": "short",
+   "pnl": -20.66,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000219",
+   "side": "long",
+   "pnl": -7.35,
+   "pnl_r": -0.74,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000227",
+   "side": "long",
+   "pnl": -20.59,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000244",
+   "side": "short",
+   "pnl": -20.56,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000254",
+   "side": "long",
+   "pnl": -19.55,
+   "pnl_r": -1.99,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 13.172,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000258",
+   "side": "long",
+   "pnl": -2.19,
+   "pnl_r": -0.22,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.45,
+   "forced": true,
+   "cod": [
+    107,
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000269",
+   "side": "short",
+   "pnl": -20.03,
+   "pnl_r": -2.04,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.512,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000300",
+   "side": "long",
+   "pnl": -18.65,
+   "pnl_r": -1.9,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 14.42,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000312",
+   "side": "short",
+   "pnl": -3.0,
+   "pnl_r": -0.31,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 14.614,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000338",
+   "side": "short",
+   "pnl": -9.75,
+   "pnl_r": -0.99,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 15.328,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000346",
+   "side": "short",
+   "pnl": -3.39,
+   "pnl_r": -0.35,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 15.306,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000353",
+   "side": "short",
+   "pnl": -2.83,
+   "pnl_r": -0.29,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 16.271,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000371",
+   "side": "long",
+   "pnl": -12.56,
+   "pnl_r": -1.28,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 15.011,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000391",
+   "side": "short",
+   "pnl": -18.25,
+   "pnl_r": -1.87,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 15.006,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000398",
+   "side": "short",
+   "pnl": -10.01,
+   "pnl_r": -1.03,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.7,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000413",
+   "side": "long",
+   "pnl": -13.38,
+   "pnl_r": -1.37,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 14.618,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "BTCUSDT",
+   "session": "20261210T030921Z",
+   "id": "pos-000354",
+   "side": "short",
+   "pnl": -13.72,
+   "pnl_r": -1.37,
+   "reason": "sl",
+   "bars_held": 9,
+   "sl_pct": 35.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -104.2,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000092",
+   "side": "short",
+   "pnl": -104.14,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000102",
+   "side": "long",
+   "pnl": -103.86,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000116",
+   "side": "short",
+   "pnl": -103.7,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000165",
+   "side": "short",
+   "pnl": -103.57,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000184",
+   "side": "long",
+   "pnl": -103.33,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000189",
+   "side": "short",
+   "pnl": -28.14,
+   "pnl_r": -0.57,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000200",
+   "side": "short",
+   "pnl": -103.12,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000211",
+   "side": "long",
+   "pnl": -34.02,
+   "pnl_r": -0.69,
+   "reason": "thesis_decay",
+   "bars_held": 8,
+   "sl_pct": 12.91,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000222",
+   "side": "long",
+   "pnl": -98.01,
+   "pnl_r": -1.98,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 13.193,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000236",
+   "side": "short",
+   "pnl": -102.71,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000260",
+   "side": "short",
+   "pnl": -11.01,
+   "pnl_r": -0.22,
+   "reason": "thesis_decay",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000268",
+   "side": "short",
+   "pnl": -102.5,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000270",
+   "side": "short",
+   "pnl": -102.29,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000280",
+   "side": "short",
+   "pnl": -102.08,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000289",
+   "side": "short",
+   "pnl": -101.86,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000303",
+   "side": "long",
+   "pnl": -9.92,
+   "pnl_r": -0.2,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.206,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000317",
+   "side": "short",
+   "pnl": -97.65,
+   "pnl_r": -2.0,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.977,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000324",
+   "side": "long",
+   "pnl": -101.36,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000340",
+   "side": "short",
+   "pnl": -6.77,
+   "pnl_r": -0.14,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.974,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -20.84,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000078",
+   "side": "short",
+   "pnl": -14.25,
+   "pnl_r": -1.43,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000092",
+   "side": "long",
+   "pnl": -5.69,
+   "pnl_r": -0.57,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000100",
+   "side": "short",
+   "pnl": -5.68,
+   "pnl_r": -0.57,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000109",
+   "side": "short",
+   "pnl": -20.76,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000112",
+   "side": "short",
+   "pnl": -12.21,
+   "pnl_r": -1.23,
+   "reason": "sl",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000156",
+   "side": "long",
+   "pnl": -20.7,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000164",
+   "side": "short",
+   "pnl": -20.67,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000174",
+   "side": "long",
+   "pnl": -20.61,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000222",
+   "side": "long",
+   "pnl": -20.58,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000236",
+   "side": "long",
+   "pnl": -12.37,
+   "pnl_r": -1.25,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000252",
+   "side": "short",
+   "pnl": -2.23,
+   "pnl_r": -0.23,
+   "reason": "shock",
+   "bars_held": 7,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    104
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000269",
+   "side": "short",
+   "pnl": -20.52,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000287",
+   "side": "short",
+   "pnl": -20.48,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000293",
+   "side": "short",
+   "pnl": -15.69,
+   "pnl_r": -1.6,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000311",
+   "side": "long",
+   "pnl": -20.39,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000315",
+   "side": "short",
+   "pnl": -19.38,
+   "pnl_r": -1.98,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 13.23,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000331",
+   "side": "long",
+   "pnl": -10.45,
+   "pnl_r": -1.07,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000335",
+   "side": "short",
+   "pnl": -8.88,
+   "pnl_r": -0.91,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -4.01,
+   "pnl_r": -0.4,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000072",
+   "side": "short",
+   "pnl": -14.27,
+   "pnl_r": -1.43,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000086",
+   "side": "long",
+   "pnl": -5.7,
+   "pnl_r": -0.57,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000094",
+   "side": "short",
+   "pnl": -5.69,
+   "pnl_r": -0.57,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000103",
+   "side": "short",
+   "pnl": -20.79,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000106",
+   "side": "short",
+   "pnl": -12.22,
+   "pnl_r": -1.23,
+   "reason": "sl",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000158",
+   "side": "short",
+   "pnl": -20.74,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000164",
+   "side": "long",
+   "pnl": -20.68,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000216",
+   "side": "long",
+   "pnl": -20.66,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000234",
+   "side": "long",
+   "pnl": -22.83,
+   "pnl_r": -2.31,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000246",
+   "side": "short",
+   "pnl": -2.23,
+   "pnl_r": -0.23,
+   "reason": "shock",
+   "bars_held": 7,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    104
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000269",
+   "side": "short",
+   "pnl": -10.58,
+   "pnl_r": -1.07,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000301",
+   "side": "short",
+   "pnl": -10.47,
+   "pnl_r": -1.06,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000305",
+   "side": "long",
+   "pnl": -20.52,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000325",
+   "side": "short",
+   "pnl": -9.69,
+   "pnl_r": -0.99,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 13.163,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000070",
+   "side": "short",
+   "pnl": -14.27,
+   "pnl_r": -1.43,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000083",
+   "side": "short",
+   "pnl": -20.83,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000093",
+   "side": "long",
+   "pnl": -20.77,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000107",
+   "side": "short",
+   "pnl": -20.74,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000156",
+   "side": "short",
+   "pnl": -20.71,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000169",
+   "side": "long",
+   "pnl": -5.42,
+   "pnl_r": -0.55,
+   "reason": "sl",
+   "bars_held": 7,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000191",
+   "side": "short",
+   "pnl": -20.66,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000202",
+   "side": "long",
+   "pnl": -6.82,
+   "pnl_r": -0.69,
+   "reason": "thesis_decay",
+   "bars_held": 8,
+   "sl_pct": 12.91,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000213",
+   "side": "long",
+   "pnl": -19.64,
+   "pnl_r": -1.98,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 13.193,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000227",
+   "side": "short",
+   "pnl": -20.58,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000251",
+   "side": "short",
+   "pnl": -2.21,
+   "pnl_r": -0.22,
+   "reason": "thesis_decay",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000259",
+   "side": "short",
+   "pnl": -20.54,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000261",
+   "side": "short",
+   "pnl": -20.5,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000271",
+   "side": "short",
+   "pnl": -20.45,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000280",
+   "side": "short",
+   "pnl": -20.41,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000286",
+   "side": "short",
+   "pnl": -20.37,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000294",
+   "side": "long",
+   "pnl": -1.98,
+   "pnl_r": -0.2,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.206,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000301",
+   "side": "long",
+   "pnl": -12.64,
+   "pnl_r": -1.3,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.204,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000308",
+   "side": "short",
+   "pnl": -19.5,
+   "pnl_r": -2.0,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.977,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000315",
+   "side": "long",
+   "pnl": -20.24,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -2.26,
+   "pnl_r": -0.23,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000070",
+   "side": "short",
+   "pnl": -20.84,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000080",
+   "side": "long",
+   "pnl": -20.78,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000094",
+   "side": "short",
+   "pnl": -20.75,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000144",
+   "side": "short",
+   "pnl": -20.72,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000165",
+   "side": "short",
+   "pnl": -0.54,
+   "pnl_r": -0.05,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000178",
+   "side": "short",
+   "pnl": -20.69,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000189",
+   "side": "long",
+   "pnl": -6.82,
+   "pnl_r": -0.69,
+   "reason": "thesis_decay",
+   "bars_held": 8,
+   "sl_pct": 12.91,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000200",
+   "side": "long",
+   "pnl": -19.66,
+   "pnl_r": -1.98,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 13.193,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000214",
+   "side": "short",
+   "pnl": -20.6,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000238",
+   "side": "short",
+   "pnl": -2.21,
+   "pnl_r": -0.22,
+   "reason": "thesis_decay",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000246",
+   "side": "short",
+   "pnl": -20.56,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000248",
+   "side": "short",
+   "pnl": -20.52,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000258",
+   "side": "short",
+   "pnl": -20.48,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000267",
+   "side": "short",
+   "pnl": -20.43,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000273",
+   "side": "short",
+   "pnl": -20.39,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000281",
+   "side": "long",
+   "pnl": -1.98,
+   "pnl_r": -0.2,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.206,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000288",
+   "side": "long",
+   "pnl": -12.65,
+   "pnl_r": -1.3,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.204,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000295",
+   "side": "short",
+   "pnl": -19.52,
+   "pnl_r": -2.0,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.977,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000302",
+   "side": "long",
+   "pnl": -20.26,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000347",
+   "side": "short",
+   "pnl": -19.42,
+   "pnl_r": -2.0,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 13.009,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000355",
+   "side": "short",
+   "pnl": -19.33,
+   "pnl_r": -1.99,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 13.085,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000381",
+   "side": "short",
+   "pnl": -9.6,
+   "pnl_r": -0.99,
+   "reason": "shock",
+   "bars_held": 1,
+   "sl_pct": 13.096,
+   "forced": true,
+   "cod": [
+    103,
+    104
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000388",
+   "side": "short",
+   "pnl": -18.9,
+   "pnl_r": -1.96,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 13.605,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000390",
+   "side": "short",
+   "pnl": -18.87,
+   "pnl_r": -1.96,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 13.605,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000412",
+   "side": "long",
+   "pnl": -19.2,
+   "pnl_r": -1.99,
+   "reason": "sl",
+   "bars_held": 6,
+   "sl_pct": 13.077,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T042228Z",
+   "id": "pos-000351",
+   "side": "long",
+   "pnl": -6.67,
+   "pnl_r": -0.67,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 35.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261209T042228Z",
+   "id": "pos-000385",
+   "side": "long",
+   "pnl": -1.94,
+   "pnl_r": -0.19,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 35.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "session": "20261210T041813Z",
+   "id": "pos-000354",
+   "side": "short",
+   "pnl": -4.3,
+   "pnl_r": -0.43,
+   "reason": "shock",
+   "bars_held": 3,
+   "sl_pct": 35.0,
+   "forced": true,
+   "cod": [
+    103,
+    104
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -104.2,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000089",
+   "side": "short",
+   "pnl": -57.83,
+   "pnl_r": -1.16,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000114",
+   "side": "long",
+   "pnl": -103.8,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000118",
+   "side": "long",
+   "pnl": -18.06,
+   "pnl_r": -0.36,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000149",
+   "side": "short",
+   "pnl": -97.38,
+   "pnl_r": -1.96,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 13.569,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000163",
+   "side": "short",
+   "pnl": -103.4,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000184",
+   "side": "long",
+   "pnl": -103.12,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000189",
+   "side": "short",
+   "pnl": -31.9,
+   "pnl_r": -0.65,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000195",
+   "side": "short",
+   "pnl": -102.91,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000200",
+   "side": "short",
+   "pnl": -102.69,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000233",
+   "side": "short",
+   "pnl": -102.48,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000258",
+   "side": "short",
+   "pnl": -102.27,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000294",
+   "side": "long",
+   "pnl": -91.84,
+   "pnl_r": -1.88,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 14.84,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000316",
+   "side": "long",
+   "pnl": -44.12,
+   "pnl_r": -0.9,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 14.138,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000334",
+   "side": "short",
+   "pnl": -17.47,
+   "pnl_r": -0.36,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.39,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -20.84,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000068",
+   "side": "short",
+   "pnl": -6.35,
+   "pnl_r": -0.64,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000087",
+   "side": "short",
+   "pnl": -15.46,
+   "pnl_r": -1.55,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000096",
+   "side": "long",
+   "pnl": -20.75,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000101",
+   "side": "long",
+   "pnl": -13.9,
+   "pnl_r": -1.4,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000113",
+   "side": "long",
+   "pnl": -20.7,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000125",
+   "side": "long",
+   "pnl": -20.65,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000145",
+   "side": "short",
+   "pnl": -20.62,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000160",
+   "side": "long",
+   "pnl": -20.57,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000164",
+   "side": "short",
+   "pnl": -20.54,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000179",
+   "side": "long",
+   "pnl": -8.26,
+   "pnl_r": -0.84,
+   "reason": "shock",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    104
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000189",
+   "side": "short",
+   "pnl": -10.32,
+   "pnl_r": -1.05,
+   "reason": "sl",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000234",
+   "side": "short",
+   "pnl": -20.47,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000241",
+   "side": "long",
+   "pnl": -12.57,
+   "pnl_r": -1.28,
+   "reason": "sl",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000277",
+   "side": "short",
+   "pnl": -10.54,
+   "pnl_r": -1.08,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.74,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000302",
+   "side": "short",
+   "pnl": -10.31,
+   "pnl_r": -1.05,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 12.328,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000333",
+   "side": "short",
+   "pnl": -3.42,
+   "pnl_r": -0.35,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 14.126,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000082",
+   "side": "short",
+   "pnl": -11.59,
+   "pnl_r": -1.16,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000140",
+   "side": "short",
+   "pnl": -19.56,
+   "pnl_r": -1.96,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 13.569,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000149",
+   "side": "long",
+   "pnl": -20.76,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000156",
+   "side": "short",
+   "pnl": -20.73,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000174",
+   "side": "long",
+   "pnl": -10.75,
+   "pnl_r": -1.08,
+   "reason": "shock",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    104
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000182",
+   "side": "short",
+   "pnl": -6.4,
+   "pnl_r": -0.65,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000188",
+   "side": "short",
+   "pnl": -20.65,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000193",
+   "side": "short",
+   "pnl": -20.61,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000197",
+   "side": "short",
+   "pnl": -8.74,
+   "pnl_r": -0.89,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000226",
+   "side": "short",
+   "pnl": -20.55,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000287",
+   "side": "long",
+   "pnl": -18.47,
+   "pnl_r": -1.88,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 14.84,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000295",
+   "side": "short",
+   "pnl": -20.48,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000309",
+   "side": "long",
+   "pnl": -8.85,
+   "pnl_r": -0.9,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 14.138,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000327",
+   "side": "short",
+   "pnl": -3.51,
+   "pnl_r": -0.36,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 13.39,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000060",
+   "side": "short",
+   "pnl": -6.36,
+   "pnl_r": -0.64,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000079",
+   "side": "short",
+   "pnl": -15.48,
+   "pnl_r": -1.55,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000088",
+   "side": "long",
+   "pnl": -20.78,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000093",
+   "side": "long",
+   "pnl": -13.91,
+   "pnl_r": -1.4,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000105",
+   "side": "long",
+   "pnl": -20.72,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000114",
+   "side": "long",
+   "pnl": -17.79,
+   "pnl_r": -1.79,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000151",
+   "side": "long",
+   "pnl": -17.71,
+   "pnl_r": -1.79,
+   "reason": "opposing_focus",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000156",
+   "side": "short",
+   "pnl": -20.62,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000174",
+   "side": "long",
+   "pnl": -20.56,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000181",
+   "side": "short",
+   "pnl": -10.35,
+   "pnl_r": -1.05,
+   "reason": "sl",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000226",
+   "side": "short",
+   "pnl": -20.53,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000269",
+   "side": "short",
+   "pnl": -10.58,
+   "pnl_r": -1.08,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.74,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000299",
+   "side": "short",
+   "pnl": -20.51,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000312",
+   "side": "long",
+   "pnl": -18.23,
+   "pnl_r": -1.86,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.336,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000325",
+   "side": "short",
+   "pnl": -3.43,
+   "pnl_r": -0.35,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 14.126,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000065",
+   "side": "short",
+   "pnl": -15.9,
+   "pnl_r": -1.59,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000075",
+   "side": "long",
+   "pnl": -20.79,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000080",
+   "side": "long",
+   "pnl": -13.92,
+   "pnl_r": -1.4,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000092",
+   "side": "long",
+   "pnl": -20.74,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000099",
+   "side": "long",
+   "pnl": -9.44,
+   "pnl_r": -0.95,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000107",
+   "side": "long",
+   "pnl": -14.04,
+   "pnl_r": -1.41,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000124",
+   "side": "short",
+   "pnl": -20.66,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000138",
+   "side": "long",
+   "pnl": -20.6,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000144",
+   "side": "short",
+   "pnl": -20.57,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000151",
+   "side": "long",
+   "pnl": -6.15,
+   "pnl_r": -0.62,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000159",
+   "side": "long",
+   "pnl": -10.67,
+   "pnl_r": -1.08,
+   "reason": "shock",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103,
+    104
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000168",
+   "side": "short",
+   "pnl": -10.32,
+   "pnl_r": -1.05,
+   "reason": "sl",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000185",
+   "side": "short",
+   "pnl": -18.55,
+   "pnl_r": -1.89,
+   "reason": "opposing_focus",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000213",
+   "side": "short",
+   "pnl": -20.43,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000256",
+   "side": "short",
+   "pnl": -10.53,
+   "pnl_r": -1.08,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.74,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000286",
+   "side": "short",
+   "pnl": -20.41,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000299",
+   "side": "long",
+   "pnl": -18.15,
+   "pnl_r": -1.86,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.336,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000312",
+   "side": "short",
+   "pnl": -3.41,
+   "pnl_r": -0.35,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 14.126,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000367",
+   "side": "short",
+   "pnl": -17.9,
+   "pnl_r": -1.83,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 15.635,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000371",
+   "side": "long",
+   "pnl": -16.42,
+   "pnl_r": -1.68,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 16.386,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000393",
+   "side": "short",
+   "pnl": -17.86,
+   "pnl_r": -1.83,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 15.607,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000403",
+   "side": "short",
+   "pnl": -17.83,
+   "pnl_r": -1.83,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 15.607,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000413",
+   "side": "long",
+   "pnl": -18.47,
+   "pnl_r": -1.9,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 14.416,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "ETHUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000419",
+   "side": "long",
+   "pnl": -2.92,
+   "pnl_r": -0.3,
+   "reason": "opposing_focus",
+   "bars_held": 3,
+   "sl_pct": 14.416,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -104.2,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000069",
+   "side": "long",
+   "pnl": -19.39,
+   "pnl_r": -0.39,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000080",
+   "side": "short",
+   "pnl": -60.99,
+   "pnl_r": -1.22,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000090",
+   "side": "short",
+   "pnl": -103.81,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000101",
+   "side": "long",
+   "pnl": -74.64,
+   "pnl_r": -1.5,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000124",
+   "side": "long",
+   "pnl": -74.43,
+   "pnl_r": -1.5,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000131",
+   "side": "long",
+   "pnl": -12.38,
+   "pnl_r": -0.25,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000153",
+   "side": "long",
+   "pnl": -61.75,
+   "pnl_r": -1.25,
+   "reason": "sl",
+   "bars_held": 7,
+   "sl_pct": 12.251,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000171",
+   "side": "long",
+   "pnl": -101.96,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.253,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000195",
+   "side": "short",
+   "pnl": -101.02,
+   "pnl_r": -2.05,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.443,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000223",
+   "side": "long",
+   "pnl": -94.95,
+   "pnl_r": -1.93,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 14.041,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000261",
+   "side": "long",
+   "pnl": -101.56,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.228,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000278",
+   "side": "short",
+   "pnl": -52.17,
+   "pnl_r": -1.06,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.247,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000287",
+   "side": "long",
+   "pnl": -100.34,
+   "pnl_r": -2.04,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.449,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000290",
+   "side": "short",
+   "pnl": -102.11,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000299",
+   "side": "short",
+   "pnl": -100.62,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.295,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000303",
+   "side": "long",
+   "pnl": -5.12,
+   "pnl_r": -0.1,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.443,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000321",
+   "side": "long",
+   "pnl": -72.3,
+   "pnl_r": -1.48,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -20.84,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000079",
+   "side": "short",
+   "pnl": -12.2,
+   "pnl_r": -1.22,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000089",
+   "side": "short",
+   "pnl": -20.77,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000100",
+   "side": "long",
+   "pnl": -14.93,
+   "pnl_r": -1.5,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000124",
+   "side": "long",
+   "pnl": -16.27,
+   "pnl_r": -1.64,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000130",
+   "side": "long",
+   "pnl": -2.48,
+   "pnl_r": -0.25,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000152",
+   "side": "long",
+   "pnl": -12.35,
+   "pnl_r": -1.25,
+   "reason": "sl",
+   "bars_held": 7,
+   "sl_pct": 12.251,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000160",
+   "side": "long",
+   "pnl": -13.2,
+   "pnl_r": -1.33,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.251,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000170",
+   "side": "long",
+   "pnl": -20.37,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.253,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000194",
+   "side": "short",
+   "pnl": -20.18,
+   "pnl_r": -2.05,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.443,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000260",
+   "side": "long",
+   "pnl": -18.55,
+   "pnl_r": -1.88,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.228,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000282",
+   "side": "short",
+   "pnl": -10.66,
+   "pnl_r": -1.08,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000304",
+   "side": "short",
+   "pnl": -15.33,
+   "pnl_r": -1.56,
+   "reason": "opposing_focus",
+   "bars_held": 0,
+   "sl_pct": 12.277,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000305",
+   "side": "long",
+   "pnl": -5.38,
+   "pnl_r": -0.55,
+   "reason": "thesis_decay",
+   "bars_held": 3,
+   "sl_pct": 14.019,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000073",
+   "side": "short",
+   "pnl": -12.23,
+   "pnl_r": -1.22,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000083",
+   "side": "short",
+   "pnl": -20.81,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000093",
+   "side": "long",
+   "pnl": -5.24,
+   "pnl_r": -0.53,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000120",
+   "side": "long",
+   "pnl": -20.75,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000124",
+   "side": "long",
+   "pnl": -2.48,
+   "pnl_r": -0.25,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000146",
+   "side": "long",
+   "pnl": -12.38,
+   "pnl_r": -1.25,
+   "reason": "sl",
+   "bars_held": 7,
+   "sl_pct": 12.251,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000154",
+   "side": "long",
+   "pnl": -13.23,
+   "pnl_r": -1.33,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.251,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000164",
+   "side": "long",
+   "pnl": -20.42,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.253,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000184",
+   "side": "short",
+   "pnl": -1.02,
+   "pnl_r": -0.1,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.443,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000254",
+   "side": "long",
+   "pnl": -20.42,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.228,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000259",
+   "side": "short",
+   "pnl": -20.37,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.247,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000280",
+   "side": "long",
+   "pnl": -20.15,
+   "pnl_r": -2.04,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.449,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000283",
+   "side": "short",
+   "pnl": -20.51,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000299",
+   "side": "long",
+   "pnl": -5.38,
+   "pnl_r": -0.55,
+   "reason": "thesis_decay",
+   "bars_held": 3,
+   "sl_pct": 14.019,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000071",
+   "side": "short",
+   "pnl": -12.23,
+   "pnl_r": -1.22,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000081",
+   "side": "short",
+   "pnl": -20.81,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000091",
+   "side": "long",
+   "pnl": -5.24,
+   "pnl_r": -0.53,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000118",
+   "side": "long",
+   "pnl": -20.75,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000144",
+   "side": "long",
+   "pnl": -12.39,
+   "pnl_r": -1.25,
+   "reason": "sl",
+   "bars_held": 7,
+   "sl_pct": 12.251,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000152",
+   "side": "long",
+   "pnl": -13.24,
+   "pnl_r": -1.33,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.251,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000162",
+   "side": "long",
+   "pnl": -20.43,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.253,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000184",
+   "side": "short",
+   "pnl": -20.24,
+   "pnl_r": -2.05,
+   "reason": "sl",
+   "bars_held": 7,
+   "sl_pct": 12.443,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000214",
+   "side": "long",
+   "pnl": -19.02,
+   "pnl_r": -1.93,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 14.041,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000252",
+   "side": "long",
+   "pnl": -20.34,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.228,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000257",
+   "side": "long",
+   "pnl": -10.46,
+   "pnl_r": -1.06,
+   "reason": "opposing_focus",
+   "bars_held": 2,
+   "sl_pct": 12.228,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000269",
+   "side": "short",
+   "pnl": -10.44,
+   "pnl_r": -1.06,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.247,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000278",
+   "side": "long",
+   "pnl": -20.07,
+   "pnl_r": -2.04,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.449,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000281",
+   "side": "short",
+   "pnl": -20.43,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000290",
+   "side": "short",
+   "pnl": -20.13,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.295,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000294",
+   "side": "long",
+   "pnl": -1.02,
+   "pnl_r": -0.1,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.443,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000301",
+   "side": "long",
+   "pnl": -19.95,
+   "pnl_r": -2.04,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.443,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T024034Z",
+   "id": "pos-000355",
+   "side": "short",
+   "pnl": -18.78,
+   "pnl_r": -1.92,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 14.076,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -13.62,
+   "pnl_r": -1.36,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000065",
+   "side": "short",
+   "pnl": -20.81,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000070",
+   "side": "long",
+   "pnl": -5.25,
+   "pnl_r": -0.53,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000081",
+   "side": "short",
+   "pnl": -12.18,
+   "pnl_r": -1.22,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000089",
+   "side": "short",
+   "pnl": -20.73,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000100",
+   "side": "long",
+   "pnl": -16.27,
+   "pnl_r": -1.64,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000130",
+   "side": "long",
+   "pnl": -11.03,
+   "pnl_r": -1.11,
+   "reason": "sl",
+   "bars_held": 7,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000139",
+   "side": "long",
+   "pnl": -20.62,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000149",
+   "side": "long",
+   "pnl": -20.36,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.249,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000169",
+   "side": "short",
+   "pnl": -4.98,
+   "pnl_r": -0.51,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.472,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000186",
+   "side": "short",
+   "pnl": -20.54,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000203",
+   "side": "short",
+   "pnl": -2.39,
+   "pnl_r": -0.24,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.271,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000226",
+   "side": "long",
+   "pnl": -20.26,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.242,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000243",
+   "side": "long",
+   "pnl": -20.43,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000259",
+   "side": "short",
+   "pnl": -11.71,
+   "pnl_r": -1.2,
+   "reason": "thesis_decay",
+   "bars_held": 8,
+   "sl_pct": 12.269,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000276",
+   "side": "short",
+   "pnl": -20.13,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 6,
+   "sl_pct": 12.291,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000292",
+   "side": "short",
+   "pnl": -20.09,
+   "pnl_r": -2.06,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.283,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000345",
+   "side": "short",
+   "pnl": -13.84,
+   "pnl_r": -1.42,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.728,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000368",
+   "side": "short",
+   "pnl": -9.9,
+   "pnl_r": -1.02,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 16.107,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000377",
+   "side": "short",
+   "pnl": -19.92,
+   "pnl_r": -2.05,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.409,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000383",
+   "side": "short",
+   "pnl": -14.3,
+   "pnl_r": -1.47,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 14.586,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000394",
+   "side": "short",
+   "pnl": -19.68,
+   "pnl_r": -2.03,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.625,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261209T025324Z",
+   "id": "pos-000404",
+   "side": "long",
+   "pnl": -20.15,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "SOLUSDT",
+   "session": "20261210T030921Z",
+   "id": "pos-000357",
+   "side": "short",
+   "pnl": -13.72,
+   "pnl_r": -1.37,
+   "reason": "sl",
+   "bars_held": 9,
+   "sl_pct": 35.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000059",
+   "side": "short",
+   "pnl": -104.2,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000064",
+   "side": "long",
+   "pnl": -103.92,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000071",
+   "side": "long",
+   "pnl": -101.03,
+   "pnl_r": -2.03,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000092",
+   "side": "short",
+   "pnl": -103.55,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000095",
+   "side": "long",
+   "pnl": -103.27,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000100",
+   "side": "long",
+   "pnl": -53.61,
+   "pnl_r": -1.08,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000112",
+   "side": "long",
+   "pnl": -102.95,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000155",
+   "side": "short",
+   "pnl": -53.44,
+   "pnl_r": -1.08,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000180",
+   "side": "long",
+   "pnl": -53.38,
+   "pnl_r": -1.08,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000190",
+   "side": "short",
+   "pnl": -27.34,
+   "pnl_r": -0.56,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000209",
+   "side": "short",
+   "pnl": -48.37,
+   "pnl_r": -0.98,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 13.285,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000221",
+   "side": "long",
+   "pnl": -84.29,
+   "pnl_r": -1.72,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000253",
+   "side": "long",
+   "pnl": -102.18,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000298",
+   "side": "short",
+   "pnl": -102.11,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 7,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000312",
+   "side": "long",
+   "pnl": -101.83,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023132Z",
+   "id": "pos-000331",
+   "side": "long",
+   "pnl": -101.62,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000064",
+   "side": "long",
+   "pnl": -16.09,
+   "pnl_r": -1.61,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000070",
+   "side": "long",
+   "pnl": -20.26,
+   "pnl_r": -2.03,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000091",
+   "side": "short",
+   "pnl": -20.76,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000094",
+   "side": "long",
+   "pnl": -20.71,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000099",
+   "side": "long",
+   "pnl": -10.75,
+   "pnl_r": -1.08,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000111",
+   "side": "long",
+   "pnl": -20.64,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000154",
+   "side": "short",
+   "pnl": -10.72,
+   "pnl_r": -1.08,
+   "reason": "opposing_focus",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000179",
+   "side": "long",
+   "pnl": -10.7,
+   "pnl_r": -1.08,
+   "reason": "thesis_decay",
+   "bars_held": 1,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000207",
+   "side": "short",
+   "pnl": -17.99,
+   "pnl_r": -1.82,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 13.285,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000220",
+   "side": "long",
+   "pnl": -16.9,
+   "pnl_r": -1.72,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000228",
+   "side": "short",
+   "pnl": -20.5,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000252",
+   "side": "long",
+   "pnl": -20.44,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 5,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000264",
+   "side": "short",
+   "pnl": -14.75,
+   "pnl_r": -1.51,
+   "reason": "thesis_decay",
+   "bars_held": 6,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    101,
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000297",
+   "side": "short",
+   "pnl": -20.4,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 7,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000311",
+   "side": "long",
+   "pnl": -20.34,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023216Z",
+   "id": "pos-000330",
+   "side": "long",
+   "pnl": -20.3,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 4,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000059",
+   "side": "long",
+   "pnl": -20.83,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 3,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000064",
+   "side": "long",
+   "pnl": -20.25,
+   "pnl_r": -2.03,
+   "reason": "silence_timeout",
+   "bars_held": 8,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    107,
+    103,
+    105
+   ]
+  },
+  {
+   "symbol": "XRPUSDT",
+   "session": "20261209T023843Z",
+   "id": "pos-000085",
+   "side": "short",
+   "pnl": -20.75,
+   "pnl_r": -2.08,
+   "reason": "sl",
+   "bars_held": 2,
+   "sl_pct": 12.0,
+   "forced": true,
+   "cod": [
+    103
+   ]
+  }
+ ]
+}

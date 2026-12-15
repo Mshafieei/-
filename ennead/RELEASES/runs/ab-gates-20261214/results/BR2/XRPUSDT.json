@@ -1,0 +1,80 @@
+{
+ "arm": "BR2",
+ "symbol": "XRPUSDT",
+ "secs": 22.5,
+ "bars": 5000,
+ "live_bars": 4650,
+ "trades": 1,
+ "wins": 1,
+ "win_rate": 1.0,
+ "net_pnl": 3.0911,
+ "fees_total": 1.7223,
+ "slippage_total": 0.0,
+ "avg_pnl_r": 0.3698,
+ "sum_r": 0.3698,
+ "worst_loss": 3.0911,
+ "best_win": 3.0911,
+ "max_dd": 0.0,
+ "max_dd_pct_of_10k": 0.0,
+ "exit_reasons": {
+  "tp": 1
+ },
+ "fovea": {
+  "vrc_candidates": 889.0,
+  "vrc_blocked_z": 1236.0,
+  "vrc_blocked_edge": 620.0,
+  "vrc_blocked_cost": 1273.0,
+  "vrc_blocked_ic_dishonest": null,
+  "vrc_blocked_total": 3383.0,
+  "shadow_published": 3129.0
+ },
+ "maestro": {
+  "trades": 1.0,
+  "cadence_adjustments": 0.0,
+  "cadence_actual_per_h": 0.0,
+  "cadence_target_per_h": 0.0,
+  "halted": 0.0
+ },
+ "journal": {
+  "proposals": 17,
+  "opened": 1,
+  "rejected": {
+   "warmup": 2,
+   "missing_brackets": 14
+  },
+  "shadows": 3129
+ },
+ "patches": [],
+ "equity_curve": [
+  {
+   "ts": null,
+   "cum": 3.0911,
+   "pnl": 3.0911,
+   "pnl_r": 0.3697526505302514,
+   "exit_reason": "tp",
+   "side": "short",
+   "bars_held": null
+  }
+ ],
+ "trade_keys_sample": [
+  "brackets",
+  "closed_ts",
+  "cod",
+  "entry_idx",
+  "entry_price",
+  "exit_detail",
+  "exit_idx",
+  "exit_price",
+  "exit_reason",
+  "fees",
+  "id",
+  "opened_ts",
+  "pnl",
+  "pnl_r",
+  "qty",
+  "risk_amount",
+  "side",
+  "slippage_cost",
+  "thesis_snapshot"
+ ]
+}

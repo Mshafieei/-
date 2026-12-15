@@ -1,0 +1,44 @@
+{"ev": "trades_csv_rotated", "moved_to": "/home/z/my-project/realdata/state/honest_BTCUSDT_trades.v150_10.csv", "old_header_n": 20, "new_header_n": 32}
+{"ts": "2026-12-09T01:29:58.301378+00:00", "ev": "resume", "paper_equity": 10003.08, "engine_state": "yes", "open_position": "no"}
+{"ev": "engine_state_imported", "halted": false}
+{"ts": "2026-12-09T01:29:58.809499+00:00", "ev": "engine_ledger_rebased", "engine_equity_before": 10003.08, "paper_booked": 10003.08, "delta": 0.0}
+{"ts": "2026-12-09T01:29:58.810177+00:00", "ev": "era_rows_deduped", "rows_before": 10, "rows_after": 2}
+{"ts": "2026-12-09T01:29:58.810217+00:00", "ev": "race_oracle_seeded", "n_records": 0, "oracle": {"n_ring": 0}}
+{"ts": "2026-12-09T01:29:58.810243+00:00", "ev": "engine_streak_rebased", "engine_before": 0, "true_streak": 0, "halt_cleared": false}
+{"ts": "2026-12-09T01:29:58.810262+00:00", "ev": "start", "profile": "honest", "symbol": "BTCUSDT", "venue": "bybit", "equity": 10000.0, "version": "1.9.9", "gates": {"early_scratch_bps": 3.0, "early_scratch_min_elapse_s": 2.0, "early_scratch_max_mfe_bps": 1.0, "post_exit_cooldown_s": 60.0, "soft_gate_hours_utc": [21, 22, 23], "soft_gate_hour_size_mult": 0.5, "long_size_mult": 0.5}, "tp_mode": "maker", "confirm_bars": 2, "min_hold_s": 10.0, "stop_floor_mult": 1.0, "consec_stops": 0, "note": "PRODUCTION v1.9.3-fsmerge: full gates + maker-entry + resting maker-TP (blended round trip ~6.1 bps vs 9.5 taker), confirm-2 entries, min-hold 10s, noise-scaled bracket (stop ~1\u03c3 horizon, rr 1.5), breakeven-floored trail, VOL LOCKOUT + EV ORACLE + per-side EV brake + TAPE GATES (drift/cadence/flow) + breakeven ratchet + 30s thesis-dead scratch + escalating stand-down breaker + v1.9.0 scratch ladder/boot warm-up/host vetoes + v1.9.1 drift-exhaustion/flow-chop/regime-honest oracle + v1.9.3 FS-MERGE: honest-IC block (r<=0 stands down), taker-flow vetoes (ti5/run/maxq), Hawkes arrival-chaos veto, fee-inclusive sizing, stop-below-cost guard, capped logs, markout counterfactual journal, L2 shadow observability. Standing down when the model's odds are proven dishonest is CORRECT behavior."}
+{"ts": "2026-12-09T01:29:59.073755+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.964, "imb_z": null, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:29:59.079996+00:00", "ev": "heartbeat", "uptime_s": 0.3, "equity": 10003.08, "in_pos": false, "n_quotes": 1, "n_tape": 200, "consec_stops": 0, "cooldown_left_s": 0.0}
+{"ts": "2026-12-09T01:30:09.085223+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.1182, "imb_z": null, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:30:19.126713+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.5397, "imb_z": null, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:30:29.681267+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.034, "imb_z": null, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:30:40.236595+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.9081, "imb_z": -1.404, "wall_gap_bps": 0.14, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:30:50.891579+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.5343, "imb_z": 0.943, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:30:59.672523+00:00", "ev": "heartbeat", "uptime_s": 60.9, "equity": 10003.08, "in_pos": false, "n_quotes": 94, "n_tape": 2677, "consec_stops": 0, "cooldown_left_s": 0.0}
+{"ts": "2026-12-09T01:31:01.663045+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.37, "imb_z": -0.547, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:31:12.948665+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.0175, "imb_z": 0.178, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:31:23.682250+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.8062, "imb_z": -1.216, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:31:34.468007+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.9108, "imb_z": -1.342, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:31:45.432706+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.8259, "imb_z": -1.19, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:31:56.082871+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.5545, "imb_z": 1.149, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:32:00.043213+00:00", "ev": "heartbeat", "uptime_s": 121.2, "equity": 10003.08, "in_pos": false, "n_quotes": 183, "n_tape": 4529, "consec_stops": 0, "cooldown_left_s": 0.0}
+{"ts": "2026-12-09T01:32:06.714195+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.4144, "imb_z": 0.824, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:32:17.946745+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.1887, "imb_z": 0.44, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:32:28.660558+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.8227, "imb_z": -1.221, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:32:39.570746+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.903, "imb_z": 1.656, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:32:50.524433+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.5538, "imb_z": 1.064, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:33:00.649700+00:00", "ev": "heartbeat", "uptime_s": 181.8, "equity": 10003.08, "in_pos": false, "n_quotes": 272, "n_tape": 6348, "consec_stops": 0, "cooldown_left_s": 0.0}
+{"ts": "2026-12-09T01:33:01.332478+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.8394, "imb_z": -1.279, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:33:12.181145+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.8389, "imb_z": -1.259, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:33:23.221167+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.8042, "imb_z": -1.226, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:33:34.255482+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.2813, "imb_z": 0.611, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:33:45.322992+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.5777, "imb_z": -0.849, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:33:56.503092+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.8975, "imb_z": 1.641, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:34:00.719160+00:00", "ev": "heartbeat", "uptime_s": 241.9, "equity": 10003.08, "in_pos": false, "n_quotes": 359, "n_tape": 8835, "consec_stops": 0, "cooldown_left_s": 0.0}
+{"ts": "2026-12-09T01:34:07.660929+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.0536, "imb_z": 0.216, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:34:18.621712+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.5507, "imb_z": 1.065, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:34:29.983331+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.2111, "imb_z": -0.235, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:34:41.020776+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.9568, "imb_z": 1.746, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:34:52.059911+00:00", "ev": "l2_shadow", "ok": true, "imb": -0.927, "imb_z": -1.473, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:35:00.943764+00:00", "ev": "heartbeat", "uptime_s": 302.1, "equity": 10003.08, "in_pos": false, "n_quotes": 446, "n_tape": 11403, "consec_stops": 0, "cooldown_left_s": 0.0}
+{"ts": "2026-12-09T01:35:03.328623+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.3708, "imb_z": 0.755, "wall_gap_bps": 0.01, "spread_bps": 0.02}
+{"ts": "2026-12-09T01:35:14.518614+00:00", "ev": "l2_shadow", "ok": true, "imb": 0.2206, "imb_z": 0.498, "wall_gap_bps": 0.43, "spread_bps": 0.02}

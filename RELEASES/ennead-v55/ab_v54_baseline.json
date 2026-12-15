@@ -1,0 +1,305 @@
+{
+ "BTCUSDT": {
+  "A_v44_baseline": {
+   "symbol": "BTCUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 765,
+    "blocked_cost": 194,
+    "blocked_z": 728,
+    "blocked_edge": 103,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 0,
+    "sl_hits": 0,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 0,
+    "migrations": 0
+   }
+  },
+  "B_v45_scalp": {
+   "symbol": "BTCUSDT",
+   "trades": 8,
+   "wins": 5,
+   "wr": 0.625,
+   "net": 3.7655,
+   "fees": 11.9291,
+   "worst": -9.629030870293315,
+   "best": 5.923780760517584,
+   "avg_r": 0.02311856173172312,
+   "tph": 0.2909090909090909,
+   "exit_reasons": {
+    "tp": 5,
+    "sl": 3
+   },
+   "fovea": {
+    "vrc_candidates": 765,
+    "blocked_cost": 194,
+    "blocked_z": 728,
+    "blocked_edge": 103,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 5,
+    "sl_hits": 3,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 1,
+    "migrations": 1
+   }
+  }
+ },
+ "ETHUSDT": {
+  "A_v44_baseline": {
+   "symbol": "ETHUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 263,
+    "blocked_cost": 559,
+    "blocked_z": 696,
+    "blocked_edge": 161,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 0,
+    "sl_hits": 0,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 0,
+    "migrations": 0
+   }
+  },
+  "B_v45_scalp": {
+   "symbol": "ETHUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 263,
+    "blocked_cost": 559,
+    "blocked_z": 696,
+    "blocked_edge": 161,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 0,
+    "sl_hits": 0,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 0,
+    "migrations": 0
+   }
+  }
+ },
+ "SOLUSDT": {
+  "A_v44_baseline": {
+   "symbol": "SOLUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 418,
+    "blocked_cost": 375,
+    "blocked_z": 699,
+    "blocked_edge": 160,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 0,
+    "sl_hits": 0,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 0,
+    "migrations": 0
+   }
+  },
+  "B_v45_scalp": {
+   "symbol": "SOLUSDT",
+   "trades": 4,
+   "wins": 2,
+   "wr": 0.5,
+   "net": -11.7224,
+   "fees": 6.322,
+   "worst": -10.99776613048063,
+   "best": 5.579506310603184,
+   "avg_r": -0.16296587482559877,
+   "tph": 0.14545454545454545,
+   "exit_reasons": {
+    "thesis_decay": 1,
+    "sl": 2,
+    "tp": 1
+   },
+   "fovea": {
+    "vrc_candidates": 418,
+    "blocked_cost": 375,
+    "blocked_z": 699,
+    "blocked_edge": 160,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 1,
+    "sl_hits": 2,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 3,
+    "migrations": 5
+   }
+  }
+ },
+ "XRPUSDT": {
+  "A_v44_baseline": {
+   "symbol": "XRPUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 420,
+    "blocked_cost": 454,
+    "blocked_z": 691,
+    "blocked_edge": 177,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 0,
+    "sl_hits": 0,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 0,
+    "migrations": 0
+   }
+  },
+  "B_v45_scalp": {
+   "symbol": "XRPUSDT",
+   "trades": 4,
+   "wins": 2,
+   "wr": 0.5,
+   "net": -10.6191,
+   "fees": 7.8106,
+   "worst": -11.244374708797817,
+   "best": 5.217191806178374,
+   "avg_r": -0.17079252821497876,
+   "tph": 0.14545454545454545,
+   "exit_reasons": {
+    "tp": 2,
+    "sl": 2
+   },
+   "fovea": {
+    "vrc_candidates": 420,
+    "blocked_cost": 454,
+    "blocked_z": 691,
+    "blocked_edge": 177,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 2,
+    "sl_hits": 2,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 1,
+    "migrations": 1
+   }
+  }
+ },
+ "DOGEUSDT": {
+  "A_v44_baseline": {
+   "symbol": "DOGEUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 320,
+    "blocked_cost": 566,
+    "blocked_z": 744,
+    "blocked_edge": 136,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 0,
+    "sl_hits": 0,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 0,
+    "migrations": 0
+   }
+  },
+  "B_v45_scalp": {
+   "symbol": "DOGEUSDT",
+   "trades": 4,
+   "wins": 3,
+   "wr": 0.75,
+   "net": -3.7493,
+   "fees": 7.2191,
+   "worst": -11.228071699876022,
+   "best": 4.820484723250847,
+   "avg_r": -0.03773802972583042,
+   "tph": 0.14545454545454545,
+   "exit_reasons": {
+    "sl": 2,
+    "tp": 2
+   },
+   "fovea": {
+    "vrc_candidates": 320,
+    "blocked_cost": 566,
+    "blocked_z": 744,
+    "blocked_edge": 136,
+    "blocked_ic": 0
+   },
+   "breath": {
+    "tp_hits": 2,
+    "sl_hits": 2,
+    "shocks": 0,
+    "favorable_shocks": 0,
+    "profit_locks": 2,
+    "migrations": 4
+   }
+  }
+ }
+}

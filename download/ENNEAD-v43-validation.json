@@ -1,0 +1,192 @@
+{
+ "BTCUSDT": {
+  "A_v42_geometry": {
+   "symbol": "BTCUSDT",
+   "trades": 21,
+   "wins": 7,
+   "wr": 0.3333333333333333,
+   "net": -25.1066,
+   "fees": 40.9376,
+   "worst": -10.021482613506091,
+   "avg_r": -0.1193198168796074,
+   "tph": 0.7636363636363637,
+   "vetoed_cost": 0
+  },
+  "B_v43_geometry": {
+   "symbol": "BTCUSDT",
+   "trades": 6,
+   "wins": 3,
+   "wr": 0.5,
+   "net": -15.0957,
+   "fees": 8.8203,
+   "worst": -10.005257959558904,
+   "avg_r": -0.2515323797271538,
+   "tph": 0.21818181818181817,
+   "vetoed_cost": 0
+  },
+  "C_v43_quality": {
+   "symbol": "BTCUSDT",
+   "trades": 23,
+   "wins": 10,
+   "wr": 0.43478260869565216,
+   "net": 3.5062,
+   "fees": 33.8416,
+   "worst": -10.02099643612729,
+   "avg_r": 0.015478295613468807,
+   "tph": 0.8363636363636363,
+   "vetoed_cost": 0
+  }
+ },
+ "ETHUSDT": {
+  "A_v42_geometry": {
+   "symbol": "ETHUSDT",
+   "trades": 2,
+   "wins": 0,
+   "wr": 0.0,
+   "net": -17.6211,
+   "fees": 4.1639,
+   "worst": -9.987631104000572,
+   "avg_r": -0.881436901852428,
+   "tph": 0.07272727272727272,
+   "vetoed_cost": 0
+  },
+  "B_v43_geometry": {
+   "symbol": "ETHUSDT",
+   "trades": 2,
+   "wins": 0,
+   "wr": 0.0,
+   "net": -7.098,
+   "fees": 2.9431,
+   "worst": -6.44478577103095,
+   "avg_r": -0.35492102033591655,
+   "tph": 0.07272727272727272,
+   "vetoed_cost": 0
+  },
+  "C_v43_quality": {
+   "symbol": "ETHUSDT",
+   "trades": 1,
+   "wins": 0,
+   "wr": 0.0,
+   "net": -7.3185,
+   "fees": 1.4733,
+   "worst": -7.318473796313524,
+   "avg_r": -0.7318473796313524,
+   "tph": 0.03636363636363636,
+   "vetoed_cost": 0
+  }
+ },
+ "SOLUSDT": {
+  "A_v42_geometry": {
+   "symbol": "SOLUSDT",
+   "trades": 3,
+   "wins": 1,
+   "wr": 0.3333333333333333,
+   "net": -12.9072,
+   "fees": 6.2557,
+   "worst": -10.00183341846508,
+   "avg_r": -0.43032337896370354,
+   "tph": 0.10909090909090909,
+   "vetoed_cost": 0
+  },
+  "B_v43_geometry": {
+   "symbol": "SOLUSDT",
+   "trades": 8,
+   "wins": 4,
+   "wr": 0.5,
+   "net": -13.6571,
+   "fees": 11.7631,
+   "worst": -10.016674417330009,
+   "avg_r": -0.17057746557070533,
+   "tph": 0.2909090909090909,
+   "vetoed_cost": 0
+  },
+  "C_v43_quality": {
+   "symbol": "SOLUSDT",
+   "trades": 7,
+   "wins": 3,
+   "wr": 0.42857142857142855,
+   "net": -12.8497,
+   "fees": 10.2914,
+   "worst": -10.015515196208895,
+   "avg_r": -0.18342620519715055,
+   "tph": 0.2545454545454545,
+   "vetoed_cost": 0
+  }
+ },
+ "XRPUSDT": {
+  "A_v42_geometry": {
+   "symbol": "XRPUSDT",
+   "trades": 5,
+   "wins": 0,
+   "wr": 0.0,
+   "net": -29.6967,
+   "fees": 9.7915,
+   "worst": -9.986776952709352,
+   "avg_r": -0.594599329860342,
+   "tph": 0.18181818181818182,
+   "vetoed_cost": 0
+  },
+  "B_v43_geometry": {
+   "symbol": "XRPUSDT",
+   "trades": 4,
+   "wins": 0,
+   "wr": 0.0,
+   "net": -23.8376,
+   "fees": 5.8772,
+   "worst": -9.990794386923886,
+   "avg_r": -0.5964366558336534,
+   "tph": 0.14545454545454545,
+   "vetoed_cost": 0
+  },
+  "C_v43_quality": {
+   "symbol": "XRPUSDT",
+   "trades": 1,
+   "wins": 0,
+   "wr": 0.0,
+   "net": -6.2984,
+   "fees": 1.4728,
+   "worst": -6.298432383262629,
+   "avg_r": -0.6298432383262629,
+   "tph": 0.03636363636363636,
+   "vetoed_cost": 0
+  }
+ },
+ "DOGEUSDT": {
+  "A_v42_geometry": {
+   "symbol": "DOGEUSDT",
+   "trades": 8,
+   "wins": 3,
+   "wr": 0.375,
+   "net": -25.197,
+   "fees": 16.2825,
+   "worst": -10.001336308934514,
+   "avg_r": -0.3150615880732169,
+   "tph": 0.2909090909090909,
+   "vetoed_cost": 0
+  },
+  "B_v43_geometry": {
+   "symbol": "DOGEUSDT",
+   "trades": 6,
+   "wins": 2,
+   "wr": 0.3333333333333333,
+   "net": -28.8168,
+   "fees": 8.8203,
+   "worst": -10.002744611249765,
+   "avg_r": -0.4807115211217589,
+   "tph": 0.21818181818181817,
+   "vetoed_cost": 0
+  },
+  "C_v43_quality": {
+   "symbol": "DOGEUSDT",
+   "trades": 4,
+   "wins": 1,
+   "wr": 0.25,
+   "net": -20.8135,
+   "fees": 5.8807,
+   "worst": -10.002744611249765,
+   "avg_r": -0.5206173376081309,
+   "tph": 0.14545454545454545,
+   "vetoed_cost": 0
+  }
+ }
+}

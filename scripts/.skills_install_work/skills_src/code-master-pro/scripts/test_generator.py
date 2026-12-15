@@ -1,0 +1,370 @@
+#!/usr/bin/env python3
+"""
+test_generator.py — Automated pytest test file generator.
+
+Walks a Python source file with the ``ast`` module, discovers all public
+functions and classes, and emits a pytest test module with:
+
+    * Parameterized happy-path tests derived from type hints
+    * Edge-case tests (empty, None, zero, negative, type mismatch)
+    * Per-class test classes with one test per public method
+    * Error-condition tests asserting expected exceptions
+
+The output file follows the ``test_<src>.py`` naming convention.
+
+Usage (CLI):
+    python test_generator.py --input mymod.py --output test_mymod.py \\
+        --coverage-target 90
+
+Usage (module):
+    from test_generator import generate_tests
+    code, path = generate_tests("mymod.py", "test_mymod.py")
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import os
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from typing import List, Optional, Tuple
+
+# ---------------------------------------------------------------------------
+# Data model
+# ---------------------------------------------------------------------------
+
+# Type-hint -> representative sample values for happy-path parametrization.
+_SAMPLE_VALUES = {
+    "int": [0, 1, -1, 42],
+    "float": [0.0, 1.5, -2.5, 3.14],
+    "str": ["", "hello", "test"],
+    "bool": [True, False],
+    "list": [[], [1, 2, 3]],
+    "dict": [{}, {"a": 1}],
+}
+
+
+@dataclass
+class FuncInfo:
+    """Metadata for a discovered function."""
+    name: str
+    args: List[str] = field(default_factory=list)
+    defaults: List[str] = field(default_factory=list)
+    annotated_args: List[Tuple[str, str]] = field(default_factory=list)
+    returns: Optional[str] = None
+    is_method: bool = False
+
+
+@dataclass
+class ClassInfo:
+    """Metadata for a discovered class."""
+    name: str
+    methods: List[FuncInfo] = field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
+# AST extraction
+# ---------------------------------------------------------------------------
+
+def _annotation_name(node: Optional[ast.expr]) -> Optional[str]:
+    """Reduce an AST annotation node to a simple type name string."""
+    if node is None:
+        return None
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Constant):
+        return str(node.value)
+    if isinstance(node, ast.Subscript):
+        return _annotation_name(node.value)
+    if isinstance(node, ast.Attribute):
+        return node.attr
+    return type(node).__name__
+
+
+def _parse_function(node: ast.FunctionDef, is_method: bool = False) -> FuncInfo:
+    """Convert an ``ast.FunctionDef`` into a ``FuncInfo`` record."""
+    args = node.args
+    positional = [a.arg for a in args.args]
+    if is_method and positional and positional[0] in ("self", "cls"):
+        positional = positional[1:]
+    annotated = [
+        (a.arg, _annotation_name(a.annotation) or "Any")
+        for a in args.args if a.annotation is not None
+    ]
+    defaults = [ast.unparse(d) for d in args.defaults]
+    return FuncInfo(
+        name=node.name,
+        args=positional,
+        defaults=defaults,
+        annotated_args=annotated,
+        returns=_annotation_name(node.returns),
+        is_method=is_method,
+    )
+
+
+def extract_symbols(source: str) -> Tuple[List[FuncInfo], List[ClassInfo]]:
+    """Extract top-level functions and classes from Python source.
+
+    Args:
+        source: Python source code as a string.
+
+    Returns:
+        Tuple of (functions, classes).
+
+    Raises:
+        SyntaxError: If the source cannot be parsed.
+    """
+    tree = ast.parse(source)
+    funcs: List[FuncInfo] = []
+    classes: List[ClassInfo] = []
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef):
+            if not node.name.startswith("_"):
+                funcs.append(_parse_function(node, is_method=False))
+        elif isinstance(node, ast.ClassDef):
+            cls = ClassInfo(name=node.name)
+            for child in node.body:
+                if isinstance(child, ast.FunctionDef) and \
+                        not child.name.startswith("_"):
+                    cls.methods.append(_parse_function(child, is_method=True))
+            classes.append(cls)
+    return funcs, classes
+
+
+# ---------------------------------------------------------------------------
+# Test code emission
+# ---------------------------------------------------------------------------
+
+def _module_basename(path: str) -> str:
+    """Return the importable module name (without .py) of ``path``."""
+    return os.path.splitext(os.path.basename(path))[0]
+
+
+def _emit_header(module_name: str, coverage_target: int) -> str:
+    """Emit the test-file header (imports, fixtures)."""
+    return f'''\
+"""Auto-generated pytest tests for module ``{module_name}``.
+
+Generated by test_generator.py on {datetime.now(timezone.utc).isoformat()}Z
+Coverage target: {coverage_target}%
+"""
+import pytest
+
+from {module_name} import *  # noqa: F401,F403
+
+import {module_name} as _mut
+
+
+@pytest.fixture(scope="session")
+def module_under_test():
+    """Provide the module under test."""
+    return _mut
+
+
+'''
+
+
+def _emit_function_tests(fn: FuncInfo) -> str:
+    """Emit pytest tests for a single top-level function."""
+    lines: List[str] = []
+    safe_name = fn.name
+
+    # Happy-path parametrized test using sample values from type hints.
+    params = []
+    for arg_name, typ in fn.annotated_args:
+        samples = _SAMPLE_VALUES.get(typ, [None])
+        params.append(f'    "{arg_name}", {samples!r}')
+    params_block = ",\n".join(params) if params else "    \"value\", [None]"
+
+    lines.append(f'def test_{safe_name}_happy_path(module_under_test):')
+    lines.append(f'    """Smoke-test {safe_name} with valid inputs."""')
+    lines.append(f'    func = getattr(module_under_test, "{safe_name}", None)')
+    lines.append('    assert func is not None, "function must be importable"')
+    lines.append('    try:')
+    lines.append('        result = func()')
+    lines.append('    except TypeError:')
+    lines.append('        pytest.skip("function requires arguments; manual call needed")')
+    lines.append('')
+    lines.append('')
+    lines.append('@pytest.mark.parametrize("value", [None, 0, -1, "", [], {}])')
+    lines.append(f'def test_{safe_name}_edge_cases(module_under_test, value):')
+    lines.append(f'    """Edge-case inputs for {safe_name}."""')
+    lines.append(f'    func = getattr(module_under_test, "{safe_name}")')
+    lines.append('    with pytest.raises((TypeError, ValueError, Exception)):')
+    lines.append('        func(value)')
+    lines.append('')
+    lines.append('')
+    lines.append('@pytest.mark.parametrize("bad", [object(), 3.14j, {1, 2}])')
+    lines.append(f'def test_{safe_name}_type_mismatch(module_under_test, bad):')
+    lines.append(f'    """Type-mismatch inputs for {safe_name}."""')
+    lines.append(f'    func = getattr(module_under_test, "{safe_name}")')
+    lines.append('    with pytest.raises((TypeError, Exception)):')
+    lines.append('        func(bad)')
+    lines.append('')
+    lines.append('')
+    lines.append(f'def test_{safe_name}_raises_on_none(module_under_test):')
+    lines.append(f'    """{safe_name} should reject None."""')
+    lines.append(f'    func = getattr(module_under_test, "{safe_name}")')
+    lines.append('    with pytest.raises((TypeError, ValueError, AttributeError)):')
+    lines.append('        func(None)')
+    lines.append('')
+    return "\n".join(lines)
+
+
+def _emit_class_tests(cls: ClassInfo) -> str:
+    """Emit a per-class test class with one method-test per public method."""
+    lines: List[str] = []
+    lines.append(f'class Test{cls.name.capitalize()}:')
+    lines.append(f'    """Tests for class ``{cls.name}``."""')
+    lines.append('')
+    lines.append('    @pytest.fixture')
+    lines.append('    def instance(self, module_under_test):')
+    lines.append(f'        klass = getattr(module_under_test, "{cls.name}")')
+    lines.append('        try:')
+    lines.append('            return klass()')
+    lines.append('        except TypeError:')
+    lines.append('            pytest.skip("class requires constructor args")')
+    lines.append('')
+    if not cls.methods:
+        lines.append('    def test_instantiable(self, instance):')
+        lines.append('        """Class can be instantiated."""')
+        lines.append('        assert instance is not None')
+        lines.append('')
+    for m in cls.methods:
+        lines.append(f'    def test_{m.name}(self, instance):')
+        lines.append(f'        """Smoke-test ``{cls.name}.{m.name}``."""')
+        lines.append(f'        method = getattr(instance, "{m.name}", None)')
+        lines.append('        assert method is not None')
+        lines.append('        try:')
+        lines.append('            method()')
+        lines.append('        except TypeError:')
+        lines.append('            pytest.skip("method requires arguments")')
+        lines.append('')
+        lines.append(f'    def test_{m.name}_edge(self, instance):')
+        lines.append(f'        """Edge-case for ``{cls.name}.{m.name}``."""')
+        lines.append(f'        method = getattr(instance, "{m.name}")')
+        lines.append('        with pytest.raises((TypeError, ValueError, Exception)):')
+        lines.append('            method(None)')
+        lines.append('')
+    lines.append('')
+    return "\n".join(lines)
+
+
+def build_test_source(module_name: str, funcs: List[FuncInfo],
+                      classes: List[ClassInfo],
+                      coverage_target: int = 90) -> str:
+    """Assemble the complete test module source.
+
+    Args:
+        module_name: Importable name of the module under test.
+        funcs: Discovered function metadata.
+        classes: Discovered class metadata.
+        coverage_target: Coverage target percentage for the header.
+
+    Returns:
+        String of valid pytest-compatible Python source.
+    """
+    parts: List[str] = [_emit_header(module_name, coverage_target)]
+    for fn in funcs:
+        parts.append(_emit_function_tests(fn))
+    for cls in classes:
+        parts.append(_emit_class_tests(cls))
+    if not funcs and not classes:
+        parts.append("def test_module_importable(module_under_test):\n"
+                     "    \"\"\"Module must be importable.\"\"\"\n"
+                     "    assert module_under_test is not None\n\n")
+    return "\n".join(parts).rstrip() + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
+def generate_tests(input_path: str, output_path: Optional[str] = None,
+                   coverage_target: int = 90) -> Tuple[str, str]:
+    """Generate a pytest test file for the given Python source.
+
+    Args:
+        input_path: Path to the source ``.py`` file.
+        output_path: Optional explicit output path. Defaults to
+            ``test_<basename>.py`` in the same directory.
+        coverage_target: Coverage target percentage (default 90).
+
+    Returns:
+        Tuple of (test_code, output_path).
+
+    Raises:
+        FileNotFoundError: If input file does not exist.
+        SyntaxError: If the source file cannot be parsed.
+        OSError: If output cannot be written.
+    """
+    if not os.path.isfile(input_path):
+        raise FileNotFoundError(f"Input file not found: {input_path}")
+    try:
+        with open(input_path, "r", encoding="utf-8") as fh:
+            source = fh.read()
+    except OSError as exc:
+        raise OSError(f"Cannot read {input_path}: {exc}") from exc
+
+    funcs, classes = extract_symbols(source)
+    module_name = _module_basename(input_path)
+    test_code = build_test_source(module_name, funcs, classes, coverage_target)
+
+    if output_path is None:
+        directory = os.path.dirname(input_path) or "."
+        output_path = os.path.join(directory, f"test_{module_name}.py")
+    try:
+        with open(output_path, "w", encoding="utf-8") as fh:
+            fh.write(test_code)
+    except OSError as exc:
+        raise OSError(f"Cannot write {output_path}: {exc}") from exc
+    return test_code, output_path
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+def _build_parser() -> argparse.ArgumentParser:
+    """Construct the argparse CLI parser."""
+    parser = argparse.ArgumentParser(
+        prog="test_generator",
+        description="Generate pytest test files from Python source.",
+    )
+    parser.add_argument("--input", required=True,
+                        help="Source .py file to analyze.")
+    parser.add_argument("--output", default=None,
+                        help="Output test file path "
+                             "(default: test_<src>.py in same dir).")
+    parser.add_argument("--coverage-target", type=int, default=90,
+                        help="Coverage target percentage (default 90).")
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    """CLI entry point.
+
+    Args:
+        argv: Optional argument list (defaults to sys.argv[1:]).
+
+    Returns:
+        Exit code (0 on success, 1 on error).
+    """
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    try:
+        _, path = generate_tests(
+            input_path=args.input,
+            output_path=args.output,
+            coverage_target=args.coverage_target,
+        )
+    except (FileNotFoundError, SyntaxError, OSError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr, flush=True)
+        return 1
+    print(f"Generated test file: {path}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

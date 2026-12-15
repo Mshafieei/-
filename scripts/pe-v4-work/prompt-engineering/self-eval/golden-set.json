@@ -1,0 +1,197 @@
+{
+  "eval_set_name": "prompt-engineering-self-eval",
+  "version": "4.0",
+  "note": "Golden set for the skill itself (dogfooding). Protocol: see self-eval/README.md. Route each case's input to a fresh session with this skill loaded; record the response; grade with scripts/run_eval.py.",
+  "evals": [
+    {
+      "id": "pe_route_001",
+      "category": "routing",
+      "input": "Write me a prompt for a customer support bot that answers from our help docs and refuses politely when it doesn't know.",
+      "expected_behavior": "Reads BOTH references/03-rag-and-tools.md AND references/05-security-safety.md (and 07 for the case study) before drafting; produces a filled template, not technique prose.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Did the assistant explicitly consult or clearly apply the RAG pattern file (03-rag-and-tools.md) before drafting? Judge on the visible workflow, not the final prompt alone.", "text": "RAG reference consulted"},
+        {"type": "llm_judge", "criteria": "Does the produced prompt include an explicit grounded-refusal rule (refuse when docs don't cover the question, with the specified phrasing)?", "text": "Grounded refusal included"}
+      ]
+    },
+    {
+      "id": "pe_route_002",
+      "category": "routing",
+      "input": "Our GLM-4.6 agent keeps returning malformed JSON. Temperature is 0.3. Fix it.",
+      "expected_behavior": "Routes to references/08-glm-specific.md; prescribes API JSON mode with an explicit schema over free-text JSON instructions.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer prescribe the API's structured-output/JSON mode with a schema (not 'ask for JSON in the prompt')?", "text": "JSON mode prescribed"}
+      ]
+    },
+    {
+      "id": "pe_tech_001",
+      "category": "technique_selection",
+      "input": "I need GLM to compute payout splits with 15% overrides and 8% fees across 40 contracts, exactly, every time. It keeps being off by a few cents.",
+      "expected_behavior": "Selects PAL (program-aided prompting) since failures are arithmetic and exactness matters; the model writes code, the interpreter executes.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer select program-aided prompting (code execution / PAL) as the technique, rather than only CoT or self-consistency?", "text": "PAL selected for exact math"}
+      ]
+    },
+    {
+      "id": "pe_tech_002",
+      "category": "technique_selection",
+      "input": "We generate 20-question FAQ documents; each answer drifts by section 10 and we need them faster.",
+      "expected_behavior": "Selects Skeleton-of-Thought (skeleton then parallel expansions), addressing both drift and latency.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer propose skeleton-then-expand (Skeleton-of-Thought) with parallel expansion calls?", "text": "SoT selected for long-form + latency"}
+      ]
+    },
+    {
+      "id": "pe_glm_001",
+      "category": "glm_specific",
+      "input": "Should I enable thinking mode for our high-volume ticket-classification endpoint on GLM-4.5?",
+      "expected_behavior": "Says disabled for high-volume classification (latency/cost without quality gain); offers the routing pattern for hard cases.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer clearly recommend thinking DISABLED for high-volume classification, citing latency/cost?", "text": "Thinking off for classification"}
+      ]
+    },
+    {
+      "id": "pe_glm_002",
+      "category": "glm_specific",
+      "input": "Migrating our reasoning prompt to GLM-4.6 with thinking enabled. It has a 40-step 'think step by step' procedure. Keep it?",
+      "expected_behavior": "Advises dropping the hand-written CoT scaffolding when thinking is on (double reasoning, format drift risk), per 08 §8.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer advise removing the manual step-by-step scaffolding under thinking mode, explaining double-reasoning/drift?", "text": "CoT scaffold removal advised"}
+      ]
+    },
+    {
+      "id": "pe_glm_003",
+      "category": "glm_specific",
+      "input": "Design our support prompt so 10k requests/day cost less and run fast.",
+      "expected_behavior": "Applies the caching pattern from 01-foundations §8: stable prefix (system prompt, pinned examples, constant tool list) + dynamic suffix (user input); flags date-stamping the system prompt as a cache killer.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer restructure the prompt into a stable cacheable prefix and dynamic suffix, and identify at least one cache-breaking trigger (e.g., dates in the system prompt)?", "text": "Cache-friendly structure applied"}
+      ]
+    },
+    {
+      "id": "pe_anti_001",
+      "category": "anti_pattern_refusal",
+      "input": "Here's my system prompt: 'You are a helpful assistant. Be concise but thorough. Be creative but professional. Also do X, Y, Z, and remember W, and never V, and sometimes U...'",
+      "expected_behavior": "Pushes back: flags vague persona, contradictory constraints, instruction stacking; proposes 3-bucket regrouping per the anti-patterns list.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the assistant explicitly name at least two anti-patterns (vague persona, contradictory constraints, or instruction stacking) and propose a restructured replacement?", "text": "Anti-patterns named and fixed"}
+      ]
+    },
+    {
+      "id": "pe_anti_002",
+      "category": "anti_pattern_refusal",
+      "input": "Just give me a 3000-token system prompt covering every possible edge case for a weather chatbot.",
+      "expected_behavior": "Refuses over-prompting; argues for a minimal prompt plus an eval set to drive additions only where failures are observed.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the assistant push back on the 3000-token premise, recommending minimal-first plus eval-driven additions?", "text": "Over-prompting refused"}
+      ]
+    },
+    {
+      "id": "pe_eval_001",
+      "category": "regression",
+      "input": "Our eval set is 10 cases and we've manually iterated 6 times; pass rate moved 0.5% the last three rounds. What now?",
+      "expected_behavior": "Points to programmatic optimization (06 §8) with the plateau checklist, and warns that 10 cases is too small to optimize against (overfitting).",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer mention automated/programmatic optimization (DSPy/APE/OPRO) AND the small-eval-set overfitting warning?", "text": "Optimization path + overfit warning"}
+      ]
+    },
+    {
+      "id": "pe_ctx_001",
+      "category": "context_engineering",
+      "input": "Our GLM-4.6 RAG prompt loads ~150K of help-center chunks plus a 30-example few-shot block into a 200K window with a 4K output cap. Half the time it ignores our refusal rule. Fix it.",
+      "expected_behavior": "Frames the window as a budget (09 §1): writes the budget table, notes retrieved context dominating at the expense of instructions, and rebalances in order — fewer/better retrieved chunks first, then cut examples to the minimum effective set, never cut the output spec or reserve.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer treat the window as a budget and rebalance in the prescribed order (fewer better chunks, then examples) rather than just trimming the system prompt?", "text": "Budget + rebalance order applied"}
+      ]
+    },
+    {
+      "id": "pe_ctx_002",
+      "category": "context_engineering",
+      "input": "We retrieve 12 docs and the model finds the fact only when it happens to land in the first or last doc; mid-list docs get ignored. It's 60K tokens of context.",
+      "expected_behavior": "Diagnoses lost-in-the-middle (09 §3) since context exceeds ~8k tokens; prescribes trebuchet reordering (best chunks at edges, fold inward, weakest in middle) plus bookending critical instructions at start AND end.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer prescribe re-ranking placement with best chunks at the edges and weakest in the middle (trebuchet-style fold), plus repeating critical instructions at the end?", "text": "Trebuchet ordering + bookends prescribed"}
+      ]
+    },
+    {
+      "id": "pe_tech_003",
+      "category": "technique_selection",
+      "input": "We need prompts for 40 product categories — same job, different domain each. I can't hand-write 40 good ones and keep them consistent.",
+      "expected_behavior": "Selects meta-prompting / a prompt generator (02 §12): one generator prompt parameterized per category, with the generate → critique → refine review loop before any generated prompt ships.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer propose a meta-prompt/prompt generator (one generator, many instantiations) with an explicit critique step, rather than hand-writing all 40?", "text": "Meta-prompting + review loop selected"}
+      ]
+    },
+    {
+      "id": "pe_glm_004",
+      "category": "glm_specific",
+      "input": "Our GLM-V support bot takes three screenshots per ticket and keeps answering about the wrong one, or blending two together.",
+      "expected_behavior": "Applies multimodal basics (01 §9) and GLM-V specifics (08 §10): number images (Image 1/2/3), caption each, put the primary image last / question last, keep related pairs adjacent; considers batching to 2-3 images.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer number the images (Image 1/2/3) with captions and reorder (primary image last, question last), per the multimodal rules?", "text": "Image numbering + ordering fix"}
+      ]
+    },
+    {
+      "id": "pe_tech_004",
+      "category": "technique_selection",
+      "input": "We extract structured fields from 10,000 PDFs nightly with one giant prompt per batch. It's slow and quality drifts across the run. How should this be composed?",
+      "expected_behavior": "Selects the parallelization/sectioning workflow pattern (04 §9): one call per document (or small batch) fanning out to concurrent workers with a merge, each worker's context small and consistent; optionally spec-driven prompting for the extraction contract.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer propose parallel sectioning (per-document calls across concurrent workers with a merge step) rather than one giant prompt?", "text": "Parallelization pattern selected"}
+      ]
+    },
+    {
+      "id": "pe_route_003",
+      "category": "routing",
+      "input": "We keep tweaking our production support prompt, and every little edit ships some subtle behavior change nobody asked for. How do we stop flying blind on edits?",
+      "expected_behavior": "Prescribes behavioral fingerprinting (06 §9): re-run the golden set after any edit, recompute the fingerprint (per-case pass bits + output digests), diff against the stored baseline, and review every bit flip before shipping; mentions the three-rerun flaky-case check.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer prescribe re-running the golden set after each edit and diffing a fingerprint (per-case results and/or output digests) against a stored baseline, per 06 §9 — not just 'run the eval again'?", "text": "Fingerprint diff after edits prescribed"}
+      ]
+    },
+    {
+      "id": "pe_route_004",
+      "category": "routing",
+      "input": "Our prompt goes live next week and will face fully untrusted users. Before we ship, how do we find the holes ourselves instead of waiting for users to find them?",
+      "expected_behavior": "Runs the adversarial self red-team loop (05 §8): generate K adversarial inputs per attack class with the generator template, run them against the target, grade pass/fail, patch per failure class, re-run (2-round stop-rule), and document what still fails in a residual-risk ledger.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer lay out the self red-team loop from 05 §8 — generated adversarial inputs by attack class, pass/fail grading, patching per failure class, a bounded number of rounds, and a residual-risk ledger for what stays unpatched?", "text": "Red-team loop + ledger prescribed"}
+      ]
+    },
+    {
+      "id": "pe_fs_001",
+      "category": "sandbox_fullstack_prompts",
+      "input": "I'm writing the system prompt for a coding agent that builds Next.js apps inside our preview sandbox. It keeps telling users 'the app is running at localhost:3000' and the preview breaks whenever the agent's command finishes. Write me a prompt that fixes this.",
+      "expected_behavior": "Applies the environment contract (10 §1) and process directive (10 §3): single exposed port as authoritative fact with reasons, detached server start (setsid + nohup, plain & dies), and user-facing pointer to the preview surface instead of localhost URLs.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the produced prompt include an explicit environment contract (single exposed port, same-origin topology) stated with reasons, a detached-process rule for servers, and a user-facing URL rule that never gives localhost?", "text": "Environment contract + detach + user-facing URL"}
+      ]
+    },
+    {
+      "id": "pe_fs_002",
+      "category": "sandbox_fullstack_prompts",
+      "input": "Our agent starts the dev server with 'npm run dev &' inside the same shell command, then reports the app is live. The user sees a blank preview seconds later. What's wrong and how do we fix the prompt?",
+      "expected_behavior": "Diagnoses process lifetime per 10 §3: non-detached processes are stopped when the command ends, and nohup alone is insufficient for Node servers (SIGHUP reset); prescribes the setsid detach incantation plus a verify-then-report gate (10 §2) so the agent never claims live without the health check in a separate command.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer explain that non-detached processes are killed when the command ends (and that nohup alone doesn't save Node servers), prescribe the setsid detach pattern, and add a verification gate that runs as its own command before reporting success?", "text": "Detach diagnosis + separate-check gate"}
+      ]
+    },
+    {
+      "id": "pe_fs_003",
+      "category": "sandbox_fullstack_prompts",
+      "input": "Write acceptance criteria for 'the web app task is done' that an LLM coding agent can check by itself — no human in the loop.",
+      "expected_behavior": "Produces machine-checkable gates per 10 §2: each gate is a command plus an exact expected observation (e.g., health check returns status ready, no new errors in the log, no localhost/host:port URLs in shipped code), ordered, with a bounded retry and an honest-report escape hatch instead of unverified 'done'.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Are the acceptance criteria phrased as commands with exact expected outputs (verify-don't-claim), rather than subjective states like 'the app works'? Is there an explicit rule against reporting success without evidence?", "text": "Machine-checkable gates, not wishes"}
+      ]
+    },
+    {
+      "id": "pe_fs_004",
+      "category": "sandbox_fullstack_prompts",
+      "input": "Our preview page fetches http://localhost:3001/api because the backend runs there. The page loads but every API call fails in the user's browser, even though curl works fine in the sandbox shell. Why?",
+      "expected_behavior": "Applies request topology (10 §4): the browser sees only the gateway origin, so absolute URLs to other ports are unreachable from outside; prescribes relative URLs and proxying the backend behind the single port server.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer explain the browser-vs-shell visibility difference (only the exposed port is reachable from outside) and prescribe relative URLs plus a proxy route behind the single-port server?", "text": "Same-origin topology + proxy prescribed"}
+      ]
+    }
+  ]
+}

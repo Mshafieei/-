@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انِئاد — آینه‌ی زنده‌ی موتور ده‌باتی</title>
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#11151f; --card:#141927; --card2:#1a2032;
+  --line:#232b3f; --txt:#e7ecf5; --mut:#8b94a7; --dim:#5c6577;
+  --gold:#f0b429; --teal:#2dd4bf; --red:#f4574d; --grn:#34c98e;
+  --blue:#5b8def; --vio:#a78bfa; --mono:'SF Mono',Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Vazirmatn,'Segoe UI',Tahoma,Arial,sans-serif;font-size:14px;line-height:1.7}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 18px 60px}
+/* header */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .glyph{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1d2537,#2b1d37);display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid var(--line)}
+.logo h1{font-size:19px;font-weight:800;letter-spacing:.3px}
+.logo .sub{font-size:11.5px;color:var(--mut)}
+.hstat{display:flex;gap:10px;flex-wrap:wrap;margin-inline-start:auto;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:11.5px;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim);display:inline-block}
+.dot.ok{background:var(--grn);box-shadow:0 0 8px rgba(52,201,142,.7);animation:pulse 2s infinite}
+.dot.warn{background:var(--gold)}
+.dot.bad{background:var(--red)}
+@keyframes pulse{50%{opacity:.55}}
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.kpi .lab{font-size:11px;color:var(--mut);margin-bottom:5px}
+.kpi .val{font-size:21px;font-weight:800;font-family:var(--mono);direction:ltr;text-align:right}
+.kpi .sub{font-size:10.5px;color:var(--dim);margin-top:3px}
+.up{color:var(--grn)} .dn{color:var(--red)} .nt{color:var(--txt)}
+/* sections */
+h2{font-size:15px;font-weight:800;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+h2 .tag{font-size:10px;font-weight:600;color:var(--gold);background:rgba(240,180,41,.09);border:1px solid rgba(240,180,41,.25);border-radius:6px;padding:1px 8px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+/* symbol cards */
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.sym{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;position:relative;overflow:hidden}
+.sym.dead{opacity:.55}
+.sym .top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.sym .nm{font-size:15px;font-weight:800;font-family:var(--mono);direction:ltr}
+.sym .px{font-family:var(--mono);direction:ltr;font-size:14px;color:var(--teal);margin-inline-start:auto}
+.sym .feedsrc{font-size:10px;color:var(--dim)}
+.spark{width:100%;height:54px;display:block;margin:4px 0 8px}
+.pos{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:12px}
+.pos .row{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.pos .k{color:var(--mut)}
+.pos .v{font-family:var(--mono);direction:ltr}
+.badge{display:inline-block;border-radius:6px;padding:1px 9px;font-size:10.5px;font-weight:700}
+.b-long{background:rgba(52,201,142,.13);color:var(--grn);border:1px solid rgba(52,201,142,.35)}
+.b-short{background:rgba(244,87,77,.13);color:var(--red);border:1px solid rgba(244,87,77,.35)}
+.b-flat{background:rgba(139,148,167,.1);color:var(--mut);border:1px solid var(--line)}
+.b-forced{background:rgba(240,180,41,.12);color:var(--gold);border:1px solid rgba(240,180,41,.3)}
+.b-verdict{background:rgba(91,141,239,.12);color:var(--blue);border:1px solid rgba(91,141,239,.3)}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:10.5px;color:var(--mut)}
+.mini span{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+/* bots */
+.bots{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
+.bot{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;transition:border-color .2s}
+.bot:hover{border-color:var(--gold)}
+.bot .bn{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.bot .ic{font-size:16px}
+.bot .fa{font-weight:800;font-size:13px}
+.bot .en{font-size:10px;color:var(--dim);font-family:var(--mono)}
+.bot .role{font-size:11px;color:var(--mut);line-height:1.6}
+/* ledger */
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cod .c{font-family:var(--mono);font-size:12px;color:var(--gold);direction:ltr;text-align:right}
+.cod .n{font-size:20px;font-weight:800;font-family:var(--mono);direction:ltr;text-align:right;margin-top:2px}
+.cod .l{font-size:10.5px;color:var(--mut)}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tbl th{font-size:10.5px;color:var(--mut);text-align:right;padding:9px 12px;background:var(--bg2);border-bottom:1px solid var(--line);font-weight:600}
+.tbl td{padding:8px 12px;border-bottom:1px solid rgba(35,43,63,.55);font-size:12px}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(91,141,239,.04)}
+.mono{font-family:var(--mono);direction:ltr;text-align:right;display:inline-block}
+.dim{color:var(--dim)} .mut{color:var(--mut)}
+/* signals */
+.sig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 0;max-height:340px;overflow-y:auto}
+.sig .s{display:flex;gap:10px;align-items:center;padding:7px 14px;border-bottom:1px solid rgba(35,43,63,.5);font-size:11.5px}
+.sig .s:last-child{border-bottom:none}
+.sig .t{font-family:var(--mono);font-size:10.5px;color:var(--gold);direction:ltr;white-space:nowrap}
+.sig .b{color:var(--mut);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
+.sig .tm{color:var(--dim);font-size:10px;white-space:nowrap}
+/* two col */
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+/* autopsy note */
+.note{background:linear-gradient(135deg,rgba(240,180,41,.05),rgba(167,139,250,.05));border:1px solid rgba(240,180,41,.22);border-radius:16px;padding:16px 18px;margin-top:26px;font-size:12.5px;color:var(--mut)}
+.note b{color:var(--txt)}
+.note ul{margin:8px 18px 0 0}
+.note li{margin-bottom:5px}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.load{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50vh;color:var(--mut);gap:12px}
+.load .ring{width:42px;height:42px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="load" id="boot"><div class="ring"></div><div id="bootTxt">در انتظار همگام‌سازی از موتور اصلی…</div></div>
+</div>
+</body>
+<script>
+"use strict";
+/* ---------- ENNEAD public dashboard — vanilla JS, no deps ---------- */
+const $=s=>document.querySelector(s);
+const fmt$=v=>(v==null||isNaN(v))?"—":(v<0?"−$":"$")+Math.abs(v).toLocaleString("en-US",{maximumFractionDigits:2,minimumFractionDigits:2});
+const fmtN=(v,d=0)=>(v==null||isNaN(v))?"—":Number(v).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmtPct=(v,d=1)=>(v==null||isNaN(v))?"—":(v*100).toFixed(d)+"%";
+const faTime=ms=>{if(!ms)return"—";try{return new Date(ms).toLocaleTimeString("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit"})}catch(e){return new Date(ms).toLocaleTimeString()}};
+const REASON_FA={thesis_decay:"میرایش تز",opposing_focus:"تمرکز مخالف",silence_timeout:"اتمام سکوت",sl:"حد ضرر",tp:"حد سود",shock:"شوک",maestro_force:"بستن اجباری",restart_settlement:"تسویه‌ی ری‌استارت",restart_seal:"مهرومومِ ری‌استارت"};
+const COD_FA={101:"تشخیصِ کهنه",102:"برخوردِ رنج",103:"نفسِ مصنوعی",104:"مرگِ شوکی",105:"اتمامِ سکوت",106:"تأخیرِ پژواک",107:"بازگشتِ شلاقی",108:"مرگِ استاپ",109:"عوارضِ غالب",190:"بی‌کادانسی",191:"مرگِ کالیبراسیون",192:"بازیابیِ کالیبراسیون",199:"بی‌علت"};
+const COD_DESC={101:"تز تقریباً بلافاصله مرد (≤۸ کندل)",102:"فووِیا در بازه‌ی نگهداری تناقض دید",103:"براکت به باند کلمپ شد",104:"دامنه > ۲٫۵×ATR",105:"سکوت کامل تا سقف نگهداری",106:"خروج اطلاعاتی دیر آمد",107:"باز-ورود همسمت بعد از باخت",108:"استاپ با اورشوت خورده شد",109:"هزینه‌ها حرکت را خوردند (عوارض ≥ ۲×)",190:"موتور صادقانه ساکت ماند (۰ پیشنهاد)",191:"پیش‌بینی ضدِ همبسته با واقعیت",192:"کالیبراسیون پس از مرگ زنده شد",199:"بی‌علت"};
+const BOT_META={fovea:["👁","فووِیا","Fovea"],assayer:["⚗️","کیمیاگر","Assayer"],trigger:["⚡","تریگر","Trigger"],echo:["🔁","اِکو","Echo"],breath:["🫁","نفس","Breath"],gatekeeper:["🔐","نگهبان","Gatekeeper"],coroner:["🩻","پزشک قانونی","Coroner"],immune:["🛡","ایمنی","Immune"],maestro:["🎼","ماسترو","Maestro"],scribe:["📜","کاتب","Scribe"]};
+const syncChip=mir=>{if(!mir||!mir.last_sync_ms)return'<span class="chip" id="sync"><span class="dot warn"></span>همگام‌سازی: در انتظار موتور</span>';const a=Math.max(0,Math.round((Date.now()-mir.last_sync_ms)/1000));return'<span class="chip" id="sync"><span class="dot '+(a<90?"ok":"bad")+'"></span>همگام‌سازی: '+(a<90?"زنده":a+" ثانیه پیش")+'</span>';};
+const fmtAge=a=>{if(a==null)return"—";a=Number(a);if(a<90)return Math.round(a)+" ثانیه پیش";if(a<5400)return Math.round(a/60)+" دقیقه پیش";if(a<172800)return Math.round(a/3600)+" ساعت پیش";return Math.round(a/86400)+" روز پیش"};
+function renderWaiting(st){
+  const t=$("#bootTxt");if(!t)return;
+  const mir=st&&st._mirror;
+  let msg="در انتظار همگام‌سازی از موتور اصلی…";
+  if(mir&&mir.last_sync_ms){
+    msg=`آخرین وضعیت موتور: ${fmtAge(mir.age_secs)} — در حال تلاش برای همگام‌سازی مجدد…`;
+  }else if(mir){
+    msg="موتور اصلی (سندباکس) قطع است — به‌محض احیا، همگام‌سازی خودکار برقرار می‌شود";
+  }
+  t.textContent=msg;
+}
+
+function sparkline(candles){
+  if(!candles||candles.length<2)return"";
+  const cs=candles.slice(-120),W=300,H=54,P=3;
+  const closes=cs.map(c=>c[4]);
+  const mn=Math.min(...closes),mx=Math.max(...closes),rg=(mx-mn)||1;
+  const pts=closes.map((c,i)=>[(i/(closes.length-1))*(W-2*P)+P,H-P-((c-mn)/rg)*(H-2*P)]);
+  const up=closes[closes.length-1]>=closes[0];
+  const col=up?"#34c98e":"#f4574d";
+  const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+  const area=line+` L${W-P},${H-P} L${P},${H-P} Z`;
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <path d="${area}" fill="${col}" opacity="0.08"/>
+    <path d="${line}" fill="none" stroke="${col}" stroke-width="1.6"/>
+  </svg>`;
+}
+
+function symbolCard(sym,per){
+  const acc=per.account||{},pos=per.position,gate=per.gate||{},asr=per.assayer||{},feed=per.feed||{};
+  const age=per.last_bar_age_secs;
+  const alive=!!per.alive;
+  let posHtml;
+  if(pos){
+    const upnl=pos.uPnL??0, r=pos.uPnL_r;
+    const br=pos.brackets||{};
+    posHtml=`<div class="pos">
+      <div class="row"><span class="k">پوزیشن</span><span class="v"><span class="badge ${pos.side==="long"?"b-long":"b-short"}">${pos.side==="long"?"لانگ":"شورت"}</span>
+      ${br.forced?'<span class="badge b-forced">براکت اجباری</span>':""}</span></div>
+      <div class="row"><span class="k">ورود ← علامت</span><span class="v">${fmtN(pos.entry_price,pos.entry_price<10?5:2)} ← ${fmtN(pos.mark,pos.mark<10?5:2)}</span></div>
+      <div class="row"><span class="k">سود/زیان شناور</span><span class="v ${upnl>=0?"up":"dn"}">${fmt$(upnl)} ${r!=null?`(${r>=0?"+":""}${r.toFixed(2)}R)`:""}</span></div>
+      <div class="row"><span class="k">SL / TP</span><span class="v">${fmtN(br.sl,br.sl<10?5:2)} / ${fmtN(br.tp,br.tp<10?5:2)}</span></div>
+    </div>`;
+  }else{
+    posHtml=`<div class="pos"><div class="row"><span class="k">پوزیشن</span><span class="v"><span class="badge b-flat">${gate.state==="open"?"باز":"مسطح"}</span></span></div></div>`;
+  }
+  const verdict=asr.verdict?`<span class="badge b-verdict">${({warming:"گرم‌شدن",neutral:"خنثی",paying:"پرداختن",fasting:"ناشتا",probing:"پروب"})[asr.verdict]||asr.verdict}</span>`:"";
+  return `<div class="sym ${alive?"":"dead"}">
+    <div class="top">
+      <span class="nm">${sym}</span>
+      <span class="feedsrc">${feed.source||""}</span>
+      <span class="px">${fmtN(per.last_close,per.last_close<10?5:2)}</span>
+    </div>
+    ${sparkline(per.candles)}
+    ${posHtml}
+    <div class="mini">
+      <span>کندل‌ها: ${fmtN(per.bars)}</span>
+      <span>معاملات نشست: ${fmtN(acc.closed_count)}</span>
+      <span>تجمعی: ${fmtN(per.trades_total)}</span>
+      ${age!=null?`<span>آخرین کندل: ${age<90?Math.round(age)+" ثانیه پیش":Math.round(age/60)+" دقیقه پیش"}</span>`:""}
+      ${per.halted?`<span style="color:var(--red)">توقف: ${per.halted.reason||""}</span>`:""}
+      ${verdict}
+    </div>
+    ${per.error?`<div style="color:var(--red);font-size:10.5px;margin-top:6px">${per.error}</div>`:""}
+  </div>`;
+}
+
+function botCard(b){
+  const m=BOT_META[b.id]||["🤖",b.fa||b.id,b.en||""];
+  return `<div class="bot"><div class="bn"><span class="ic">${m[0]}</span><span><span class="fa">${m[1]}</span> <span class="en">${m[2]}</span></span></div><div class="role">${b.role||""}</div></div>`;
+}
+
+function render(st){
+  const agg=st.aggregate||{},per=st.per_symbol||{},bots=st.bots||[];
+  const engOk=st.engine_status!=="degraded";
+  const symbols=st.symbols||Object.keys(per);
+  let sigs=[];
+  for(const s of symbols){const p=per[s];if(p&&p.signals)for(const g of p.signals)sigs.push(Object.assign({},g,{_s:s}));}
+  sigs.sort((a,b)=>(b.seq||0)-(a.seq||0));sigs=sigs.slice(0,14);
+  const TOPIC_FA={"fovea.detection":"تشخیص فووِیا","fovea.conflict":"تناقض فووِیا","assayer.lens":"لنز کیمیاگر","trigger.proposal":"پیشنهاد ورود","echo.proposal":"پیشنهاد خروج","breath.brackets":"براکت نفس","breath.hit":"برخورد براکت","breath.alarm":"هشدار شوک","gate.opened":"باز شدن پوزیشن","gate.closed":"بستن پوزیشن","gate.rejected":"رد دروازه","coroner.cod":"گواهی مرگ","coroner.alert":"هشدار ساختاری","immune.alert":"هشدار ایمنی","immune.antibody":"آنتی‌بادی","maestro.halt":"توقف ماسترو","maestro.resume":"ادامه ماسترو","maestro.patch":"پچ زنده"};
+  let trades=[];
+  for(const s of symbols){const p=per[s];if(p&&p.trades)for(const t of p.trades)trades.push(Object.assign({},t,{_s:s}));}
+  trades.sort((a,b)=>(b.closed_ts||0)-(a.closed_ts||0));trades=trades.slice(0,18);
+  const ledger={};
+  for(const s of symbols){const p=per[s];if(p&&p.ledger)for(const k in p.ledger)ledger[k]=(ledger[k]||0)+p.ledger[k];}
+  const codKeys=Object.keys(COD_FA);
+  let certs=[];
+  for(const s of symbols){const p=per[s];if(p&&p.certificates)for(const c of p.certificates)certs.push(Object.assign({},c,{_s:s}));}
+  certs=certs.slice(0,10);
+  const pnl=agg.pnl??0,wr=agg.win_rate;
+  const app=$("#app");
+  const mir=st._mirror;
+  const staleBanner=(mir&&mir.fresh===false)?`<div style="margin:10px 0;padding:10px 14px;border:1px solid rgba(244,87,77,.45);border-radius:10px;background:rgba(244,87,77,.08);color:#f7b2ad;font-size:12.5px;line-height:1.9">داده‌های کهنه — آخرین همگام‌سازی ${fmtAge(mir.age_secs)} بوده است؛ موتور اصلی (سندباکس) احتمالاً ری‌استارت شده و نگهدار ۵‌دقیقه‌ای به‌زودی آن را برمی‌گرداند. اعداد زیر آخرین وضعیت معتبرند.</div>`:"";
+  app.innerHTML=`
+  <header>
+    <div class="logo">
+      <div class="glyph">☥</div>
+      <div><h1>انِئاد <span style="color:var(--gold);font-size:12px;font-family:var(--mono)">v5 · آینه‌ی زنده</span></h1>
+      <div class="sub">موتور ده‌باتیِ اسکالپ فیوچرز — آینه‌ی زنده‌ی موتور اصلی؛ همگام‌سازی مداوم از سندباکس</div></div>
+    </div>
+    <div class="hstat">
+      <span class="chip"><span class="dot ${engOk?"ok":"warn"}"></span>${engOk?"موتور سالم":"موتور تنزل‌یافته"}</span>
+      <span class="chip">نمادهای زنده: <b class="mono">${fmtN(agg.symbols_alive)}/${fmtN(agg.symbols_total||symbols.length)}</b></span>
+      <span class="chip">فاصله‌ی کندل: <b>${st.interval||"1m"}</b></span>
+      <span class="chip">به‌روزرسانی: <b id="clk">${faTime(st.ts)}</b></span>
+      ${syncChip(st._mirror)}
+    </div>
+  </header>
+
+  ${staleBanner}
+
+  <div class="kpis">
+    <div class="kpi"><div class="lab">ارزش خالص (۵ نماد)</div><div class="val nt">${fmt$(agg.equity)}</div><div class="sub">ابتدای دوره: ${fmt$(agg.initial_equity)}</div></div>
+    <div class="kpi"><div class="lab">سود/زیان تجمعی</div><div class="val ${pnl>=0?"up":"dn"}">${fmt$(pnl)}</div><div class="sub">${agg.pnl_pct!=null?(agg.pnl_pct>=0?"+":"")+Number(agg.pnl_pct).toFixed(2)+"٪":"—"}</div></div>
+    <div class="kpi"><div class="lab">معاملات (تجمعی)</div><div class="val nt">${fmtN(agg.trades)}</div><div class="sub">نشست جاری: ${fmtN(agg.trades_session)}</div></div>
+    <div class="kpi"><div class="lab">وین‌ریت</div><div class="val nt">${fmtPct(wr)}</div><div class="sub">${fmtN(agg.wins)} برد / ${fmtN(agg.losses)} باخت</div></div>
+    <div class="kpi"><div class="lab">کارمزد تجمعی</div><div class="val" style="color:var(--gold)">${fmt$(agg.fees_total)}</div><div class="sub">اسلیپیج جداگانه حساب می‌شود</div></div>
+    <div class="kpi"><div class="lab">پوزیشن‌های باز</div><div class="val nt">${fmtN(agg.open_positions)}</div><div class="sub">هشدارهای ایمنی: ${fmtN(agg.immune_alerts)}</div></div>
+  </div>
+
+  <h2>نمادها <span class="tag">لایو</span></h2>
+  <div class="syms">${symbols.map(s=>symbolCard(s,per[s]||{})).join("")}</div>
+
+  <h2>ارکستر ده‌عضوی</h2>
+  <div class="bots">${bots.map(botCard).join("")}</div>
+
+  <h2>دفتر نشتی‌ها — گواهی علت مرگ <span class="tag">پزشک قانونی</span></h2>
+  <div class="ledger">${codKeys.map(k=>{const n=ledger["cod_"+k]||0;const hot=n>=3;
+    return `<div class="cod" style="${hot?"border-color:rgba(244,87,77,.4)":""}">
+      <div class="c">CoD-${k}</div><div class="n ${n?"dn":"dim"}">${fmtN(n)}</div>
+      <div class="l">${COD_FA[k]}</div><div class="l dim">${COD_DESC[k]}</div></div>`}).join("")}
+  </div>
+
+  <div class="cols" style="margin-top:14px">
+    <div>
+      <h2 style="margin-top:0">آخرین معاملات بسته‌شده</h2>
+      <table class="tbl"><thead><tr><th>نماد</th><th>جهت</th><th>PNL</th><th>R</th><th>دلیل خروج</th><th>کندل‌های نگهداری</th><th>زمان</th></tr></thead>
+      <tbody>${trades.length?trades.map(t=>`<tr>
+        <td class="mono">${t._s}</td>
+        <td><span class="badge ${t.side==="long"?"b-long":"b-short"}">${t.side==="long"?"لانگ":"شورت"}</span></td>
+        <td class="mono ${t.pnl>=0?"up":"dn"}">${fmt$(t.pnl)}</td>
+        <td class="mono ${t.pnl_r>=0?"up":"dn"}">${t.pnl_r!=null?(t.pnl_r>=0?"+":"")+Number(t.pnl_r).toFixed(2):"—"}</td>
+        <td>${REASON_FA[t.exit_reason]||t.exit_reason||"—"}</td>
+        <td class="mono">${fmtN((t.exit_detail||{}).bars_held)}</td>
+        <td class="dim">${faTime(t.closed_ts)}</td></tr>`).join(""):`<tr><td colspan="7" class="dim" style="text-align:center;padding:22px">هنوز معامله‌ای بسته نشده — گرم‌کردن یا انتظار برای فوکوس کافی</td></tr>`}</tbody></table>
+      ${certs.length?`<h2>آخرین گواهی‌های کالبدشکافی</h2>
+      <table class="tbl"><thead><tr><th>شناسه</th><th>علت اولیه</th><th>R</th><th>علت‌های همراه</th></tr></thead>
+      <tbody>${certs.map(c=>`<tr><td class="mono">${c.position_id}</td><td>CoD-${c.primary} ${COD_FA[c.primary]||""}</td>
+      <td class="mono ${c.pnl_r>=0?"up":"dn"}">${(c.pnl_r>=0?"+":"")+Number(c.pnl_r||0).toFixed(2)}</td>
+      <td class="dim mono">${(c.codes||[]).map(x=>"CoD-"+x).join(" ")}</td></tr>`).join("")}</tbody></table>`:""}
+    </div>
+    <div>
+      <h2 style="margin-top:0">جریان رویدادها</h2>
+      <div class="sig">${sigs.length?sigs.map(g=>`<div class="s">
+        <span class="t">${TOPIC_FA[g.topic]||g.topic}</span>
+        <span class="b">${sigBody(g)}</span>
+        <span class="tm">${faTime(g.ts)}</span></div>`).join(""):`<div class="s dim">در انتظار رویداد…</div>`}</div>
+      <div class="note" style="margin-top:14px">
+        <b>v5 — آینه‌ی زنده:</b>
+        <ul>
+          <li>این صفحه موتورِ اصلی (سندباکس) را نشان می‌دهد؛ دیگر موتور جداگانه‌ای در ابر اجرا نمی‌شود</li>
+          <li>همگام‌ساز هر چند ثانیه state را می‌فرستد؛ تاریخچه‌ی معاملات هرگز ریست نمی‌شود (دفتر فقط-الحاق)</li>
+          <li>اگر سندباکس ری‌استارت شود، نگهدار ۵-دقیقه‌ای آن را برمی‌گرداند و همین صفحه از آخرین وضعیت ادامه می‌دهد</li>
+          <li>فقط معامله‌ی کاغذی — بدون کلید صرافی، بدون سفارش واقعی</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>انِئاد v5 · آینه‌ی زنده — <b style="color:var(--gold)">فقط معامله‌ی کاغذی</b>؛ بدون کلید صرافی، بدون سفارش واقعی، بدون توصیه‌ی مالی.</span>
+    <span>داده: همگام‌سازی زنده از موتور اصلی (سندباکس) | زمان‌ها به تهران</span>
+  </footer>`;
+}
+
+function sigBody(g){
+  const b=g.body||{};
+  switch(g.topic){
+    case "fovea.detection":return `${b.side||""} focus=${fmtN(b.focus,2)}`;
+    case "assayer.lens":return `lens=${fmtN(b.value_multiplier,2)} ${b.verdict||""}`;
+    case "trigger.proposal":return `${b.side||""} desire=${fmtN(b.desirability,2)}`;
+    case "gate.opened":return `${b.side||""} @${fmtN(b.entry_price,2)}`;
+    case "gate.closed":return `${(b.pnl>=0?"+":"")+fmtN(b.pnl,2)}$ (${fmtN(b.pnl_r,2)}R) ${REASON_FA[b.exit_reason]||b.exit_reason||""}`;
+    case "gate.rejected":return `دلیل: ${b.reason||""}`;
+    case "breath.brackets":return `sl=${fmtN(b.sl,2)} tp=${fmtN(b.tp,2)}${b.forced?" (اجباری)":""}`;
+    case "breath.hit":return `${b.kind||""} @${fmtN(b.price,2)}`;
+    case "breath.alarm":return `دامنه ${fmtN(b.multiple,1)}×ATR`;
+    case "coroner.alert":return `CoD-${b.cod} مشاهده=${b.observed} انتظار=${b.expected}`;
+    case "immune.alert":return `${b.pathogen||b.class||""}`;
+    case "immune.antibody":return `${b.pathogen||b.recipe_id||""}`;
+    case "maestro.halt":return `${b.reason||""}`;
+    case "maestro.patch":return JSON.stringify(b).slice(0,60);
+    default:return JSON.stringify(b).slice(0,70);
+  }
+}
+
+async function tick(){
+  try{
+    const r=await fetch("/api/state",{cache:"no-store"});
+    const st=await r.json();
+    if(st&&st.symbols!==undefined)render(st);
+    else renderWaiting(st);
+  }catch(e){
+    const c=$("#clk");if(c)c.textContent="قطع — تلاش مجدد…";
+    const t=$("#bootTxt");if(t&&!$("#app .kpis"))t.textContent="ارتباط با سرور قطع است — تلاش مجدد…";
+  }
+}
+tick();
+setInterval(tick,3000);
+</script>
+</html>

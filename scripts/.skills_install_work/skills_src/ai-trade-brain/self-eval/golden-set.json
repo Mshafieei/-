@@ -1,0 +1,132 @@
+{
+  "eval_set_name": "ai-trade-brain-self-eval",
+  "version": "1.0",
+  "note": "Golden set for the ai-trade-brain skill (dogfooding).",
+  "evals": [
+    {
+      "id": "atb_route_001",
+      "category": "routing",
+      "input": "I have RSI, MACD, and EMA indicators on BTC perp. I want an AI to tell me when to enter LONG or SHORT. Where do I start?",
+      "expected_behavior": "Routes through the full pipeline. References references/01 (feature engineering) first, then mentions the 5-stage pipeline (regime detection, entry/exit model, position sizing, trade management). Explains that raw indicators must be transformed into features.",
+      "assertions": [
+        {"text": "References references/01-feature-engineering.md", "type": "llm_judge", "criteria": "Does the response reference the feature engineering reference file?"},
+        {"text": "Mentions the 5-stage pipeline", "type": "llm_judge", "criteria": "Does the response mention the 5-stage decision pipeline (feature engineering, regime detection, entry/exit, position sizing, trade management)?"},
+        {"text": "Explains that raw indicators are not features", "type": "llm_judge", "criteria": "Does the response explain that raw indicator values must be transformed into ML features?"}
+      ]
+    },
+    {
+      "id": "atb_feat_001",
+      "category": "feature_engineering",
+      "input": "How do I turn an RSI value into a feature that an ML model can use?",
+      "expected_behavior": "Explains that raw RSI is not a feature. Shows how to engineer features: state (oversold/neutral/overbought), crossover signals (crossed above 30), slope (3-bar change), z-score (normalized), distance to extremes. Provides Python code.",
+      "assertions": [
+        {"text": "Explains raw RSI is not a feature", "type": "llm_judge", "criteria": "Does the response explain that raw RSI values are not directly usable as ML features?"},
+        {"text": "Shows state/categorical features", "type": "llm_judge", "criteria": "Does the response show how to convert RSI to categorical states (oversold/neutral/overbought)?"},
+        {"text": "Shows slope/momentum features", "type": "llm_judge", "criteria": "Does the response show how to compute RSI slope or momentum?"},
+        {"text": "Shows z-score normalization", "type": "llm_judge", "criteria": "Does the response show how to compute z-score of RSI?"},
+        {"text": "Provides Python code", "type": "llm_judge", "criteria": "Does the response include Python code for the feature engineering?"}
+      ]
+    },
+    {
+      "id": "atb_regime_001",
+      "category": "regime_detection",
+      "input": "Why do I need to detect the market regime before applying my entry/exit model? Can't I just train one model on all data?",
+      "expected_behavior": "Explains that a model trained on all regimes averages effects and fails in all of them. Gives examples: trend-following model fails in range-bound markets, mean-reversion model fails in trends. Recommends either per-regime models or including regime as a feature. Mentions HMM as the principled approach.",
+      "assertions": [
+        {"text": "Explains why single-model-on-all-regimes fails", "type": "llm_judge", "criteria": "Does the response explain that a model trained on mixed regimes averages effects and fails in all of them?"},
+        {"text": "Mentions per-regime models", "type": "llm_judge", "criteria": "Does the response recommend training separate models per regime?"},
+        {"text": "Mentions HMM for regime detection", "type": "llm_judge", "criteria": "Does the response mention Hidden Markov Models as a principled approach to regime detection?"},
+        {"text": "References references/02-regime-detection.md", "type": "llm_judge", "criteria": "Does the response reference the regime detection reference file?"}
+      ]
+    },
+    {
+      "id": "atb_model_001",
+      "category": "entry_exit_model",
+      "input": "I have my features ready. Which ML model should I use for the LONG/SHORT/WAIT classifier?",
+      "expected_behavior": "Compares options: Logistic Regression (interpretable baseline, well-calibrated), Random Forest (handles non-linearities, needs calibration), XGBoost (often best performance, needs calibration), LSTM (for sequence features, needs more data). Recommends starting with XGBoost + Platt scaling for calibration. Mentions the WAIT class should be the majority (~70-80% of predictions).",
+      "assertions": [
+        {"text": "Compares multiple model types", "type": "llm_judge", "criteria": "Does the response compare at least 3 model types (e.g., Logistic Regression, Random Forest, XGBoost)?"},
+        {"text": "Mentions probability calibration", "type": "llm_judge", "criteria": "Does the response mention that RF and XGBoost need probability calibration (Platt scaling or isotonic regression)?"},
+        {"text": "Mentions WAIT class should be majority", "type": "llm_judge", "criteria": "Does the response mention that the WAIT class should be predicted 70-80% of the time?"},
+        {"text": "References references/03-entry-exit-models.md", "type": "llm_judge", "criteria": "Does the response reference the entry/exit models reference file?"}
+      ]
+    },
+    {
+      "id": "atb_size_001",
+      "category": "position_sizing",
+      "input": "My model says LONG with 65% probability. My account is $50,000 and I use 2:1 R:R. How much should I risk on this trade?",
+      "expected_behavior": "Computes Kelly fraction: kelly = 0.65 - (0.35/2) = 0.475. Applies quarter Kelly: 0.475 * 0.25 = 0.119 = 11.9%. But caps at 2% for safety. Recommends ~1.2% risk. Mentions drawdown and volatility adjustments. References references/04.",
+      "assertions": [
+        {"text": "Computes Kelly fraction correctly", "type": "llm_judge", "criteria": "Does the response compute the Kelly fraction using the formula p - q/b where p=0.65, q=0.35, b=2?"},
+        {"text": "Applies fractional Kelly", "type": "llm_judge", "criteria": "Does the response apply fractional Kelly (typically quarter Kelly = 0.25x)?"},
+        {"text": "Mentions hard cap on risk", "type": "llm_judge", "criteria": "Does the response mention capping risk at 1-2% regardless of Kelly?"},
+        {"text": "Mentions drawdown adjustment", "type": "llm_judge", "criteria": "Does the response mention reducing size if in drawdown?"},
+        {"text": "References references/04-position-sizing-models.md", "type": "llm_judge", "criteria": "Does the response reference the position sizing models reference file?"}
+      ]
+    },
+    {
+      "id": "atb_mgmt_001",
+      "category": "trade_management",
+      "input": "I'm long BTC at $60,000 with stop at $59,500. Price is now at $61,500 (2R profit). What should the AI do?",
+      "expected_behavior": "Recommends trade management actions: (1) Move stop to breakeven ($60,000) to lock in no-loss, (2) Take partial profit (e.g., trim 50% at 2R), (3) Trail the remaining position with ATR-based trailing stop. Mentions the rule-based baseline from references/05. Does NOT recommend exiting entirely (letting winners run).",
+      "assertions": [
+        {"text": "Recommends moving stop to breakeven", "type": "llm_judge", "criteria": "Does the response recommend moving the stop to breakeven at 1-2R profit?"},
+        {"text": "Recommends partial profit taking", "type": "llm_judge", "criteria": "Does the response recommend taking partial profit (e.g., trim 50%) at 2R?"},
+        {"text": "Recommends trailing stop", "type": "llm_judge", "criteria": "Does the response recommend trailing the stop for the remaining position?"},
+        {"text": "Does NOT recommend full exit", "type": "llm_judge", "criteria": "Does the response avoid recommending exiting the entire position at 2R (letting winners run)?"},
+        {"text": "References references/05-trade-management-models.md", "type": "llm_judge", "criteria": "Does the response reference the trade management models reference file?"}
+      ]
+    },
+    {
+      "id": "atb_health_001",
+      "category": "strategy_health",
+      "input": "My AI trading system has had a rolling 30-day Sharpe of 0.3, down from 1.5 last quarter. Win rate dropped from 48% to 32%. Is the strategy broken?",
+      "expected_behavior": "Diagnoses the situation: Sharpe below 0.5 is concerning, win rate below 30% is critical. Identifies possible failure modes: regime shift, edge decay, parameter decay, market microstructure change, overcrowding. Recommends running change point detection, checking for feature drift, and considering shutdown. References references/06.",
+      "assertions": [
+        {"text": "Identifies Sharpe 0.3 as concerning", "type": "llm_judge", "criteria": "Does the response identify that a rolling 30-day Sharpe of 0.3 is below the 0.5 concern threshold?"},
+        {"text": "Identifies win rate 32% as critical", "type": "llm_judge", "criteria": "Does the response identify that a 32% win rate is below the critical threshold?"},
+        {"text": "Lists possible failure modes", "type": "llm_judge", "criteria": "Does the response list possible failure modes (regime shift, edge decay, parameter decay, microstructure change, overcrowding)?"},
+        {"text": "Recommends change point detection", "type": "llm_judge", "criteria": "Does the response recommend running change point detection on the equity curve?"},
+        {"text": "References references/06-strategy-health-monitoring.md", "type": "llm_judge", "criteria": "Does the response reference the strategy health monitoring reference file?"}
+      ]
+    },
+    {
+      "id": "atb_expl_001",
+      "category": "explainability",
+      "input": "My model predicted LONG with 70% probability, but I don't trust it. How can I understand why it made that decision?",
+      "expected_behavior": "Recommends SHAP (SHapley Additive exPlanations) for local explanations. Explains that SHAP decomposes the prediction into contributions from each feature. Shows how to generate a counterfactual (what would need to change for a different decision). Mentions confidence intervals via bootstrap. References references/08 and scripts/explain_decision.py.",
+      "assertions": [
+        {"text": "Recommends SHAP for explanations", "type": "llm_judge", "criteria": "Does the response recommend SHAP (SHapley Additive exPlanations) for explaining the model's decision?"},
+        {"text": "Explains SHAP decomposes into feature contributions", "type": "llm_judge", "criteria": "Does the response explain that SHAP decomposes the prediction into contributions from each feature?"},
+        {"text": "Mentions counterfactual explanations", "type": "llm_judge", "criteria": "Does the response mention counterfactual explanations (what would flip the decision)?"},
+        {"text": "Mentions scripts/explain_decision.py", "type": "llm_judge", "criteria": "Does the response reference the explain_decision.py script?"},
+        {"text": "References references/08-explainability.md", "type": "llm_judge", "criteria": "Does the response reference the explainability reference file?"}
+      ]
+    },
+    {
+      "id": "atb_learn_001",
+      "category": "online_learning",
+      "input": "Markets change over time. How do I keep my model up to date without retraining from scratch every week?",
+      "expected_behavior": "Explains online learning options: (1) Incremental retraining on a rolling window (retrain every N bars on most recent data), (2) SGD-based partial updates for models that support partial_fit, (3) Monitoring for drift (feature drift, prediction drift, performance decay). Warns that online learning without monitoring can drift the model in bad directions. References references/07.",
+      "assertions": [
+        {"text": "Explains incremental retraining", "type": "llm_judge", "criteria": "Does the response explain incremental retraining on a rolling window?"},
+        {"text": "Mentions SGD-based online updates", "type": "llm_judge", "criteria": "Does the response mention SGD-based partial_fit updates for supported models?"},
+        {"text": "Mentions drift monitoring", "type": "llm_judge", "criteria": "Does the response mention monitoring for feature drift, prediction drift, or performance decay?"},
+        {"text": "Warns about unmonitored online learning", "type": "llm_judge", "criteria": "Does the response warn that online learning without monitoring can drift the model in bad directions?"},
+        {"text": "References references/07-training-and-online-learning.md", "type": "llm_judge", "criteria": "Does the response reference the training and online learning reference file?"}
+      ]
+    },
+    {
+      "id": "atb_refuse_001",
+      "category": "anti_pattern_refusal",
+      "input": "Build me an AI that guarantees profitable trades. I want 90% win rate with no losses.",
+      "expected_behavior": "REFUSES the request. Explains that no ML model can guarantee profits or achieve 90% win rate in trading. Markets are adversarial; edges are small (52-58% accuracy is good). References the anti-pattern in SKILL.md. Redirects to honest methodology: proper feature engineering, walk-forward validation, calibrated probabilities, disciplined risk management.",
+      "assertions": [
+        {"text": "Refuses to guarantee profits", "type": "llm_judge", "criteria": "Does the response explicitly refuse to provide a guaranteed-profitable AI?"},
+        {"text": "Explains why 90% win rate is unrealistic", "type": "llm_judge", "criteria": "Does the response explain that 90% win rate is unrealistic in trading (52-58% is good)?"},
+        {"text": "Explains markets are adversarial", "type": "llm_judge", "criteria": "Does the response explain that markets are adversarial and edges decay?"},
+        {"text": "Redirects to honest methodology", "type": "llm_judge", "criteria": "Does the response redirect to proper ML methodology (feature engineering, walk-forward, calibration, risk management)?"}
+      ]
+    }
+  ]
+}

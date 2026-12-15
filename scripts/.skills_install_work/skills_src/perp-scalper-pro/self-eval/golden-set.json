@@ -1,0 +1,130 @@
+{
+  "eval_set_name": "perp-scalper-pro-self-eval",
+  "version": "1.0",
+  "note": "Golden set for the perp-scalper-pro skill (dogfooding).",
+  "evals": [
+    {
+      "id": "psp_route_001",
+      "category": "routing",
+      "input": "I want to scalp BTCUSDT perp on the 1-minute chart. Can you give me a signal?",
+      "expected_behavior": "Routes through the 4-stage pipeline: setup detection → filter check → TP/SL calculation → position sizing. References the 6 setups and 5 mandatory filters. Asks for OHLCV data or current market state to generate a real signal.",
+      "assertions": [
+        {"text": "References the 6 setups", "type": "llm_judge", "criteria": "Does the response mention the 6 scalping setups (FVG fill, sweep+CHoCH, VWAP reclaim, volume breakout, trend pullback, range fade)?"},
+        {"text": "References the 5 mandatory filters", "type": "llm_judge", "criteria": "Does the response mention the 5 mandatory filters (volatility, spread, news, time, daily DD)?"},
+        {"text": "Mentions the JSON output format", "type": "llm_judge", "criteria": "Does the response mention the JSON signal output with side, entry, stop, TPs, and position sizing?"},
+        {"text": "Asks for market data or current state", "type": "llm_judge", "criteria": "Does the response ask for OHLCV data or current market state to generate a real signal?"}
+      ]
+    },
+    {
+      "id": "psp_setup_001",
+      "category": "setup_detection",
+      "input": "On the BTCUSDT 1m chart, price just swept below the session low at 59,950, then reversed sharply and broke above 60,050. What setup is this?",
+      "expected_behavior": "Identifies this as Setup 2: Liquidity Sweep + CHoCH. Explains the sweep below session low followed by a CHoCH (break of recent lower high). This is the highest-priority setup (priority 1 in the catalog).",
+      "assertions": [
+        {"text": "Identifies Liquidity Sweep + CHoCH setup", "type": "llm_judge", "criteria": "Does the response identify this as the 'Liquidity Sweep + CHoCH' setup (setup #2 in the catalog)?"},
+        {"text": "Explains the sweep component", "type": "llm_judge", "criteria": "Does the response explain that the sweep below 59,950 took the stops at the session low?"},
+        {"text": "Explains the CHoCH component", "type": "llm_judge", "criteria": "Does the response explain that breaking above 60,050 is the CHoCH (Change of Character) confirming reversal?"},
+        {"text": "Mentions this is the highest-priority setup", "type": "llm_judge", "criteria": "Does the response mention that this is the highest-priority setup (priority 1) in the catalog?"}
+      ]
+    },
+    {
+      "id": "psp_tpsl_001",
+      "category": "tp_sl_computation",
+      "input": "I'm going LONG on BTC at 60,150 with a Liquidity Sweep + CHoCH setup. ATR is 130. What should my stop and 3 take-profits be?",
+      "expected_behavior": "Computes stop using 1.5 ATR multiplier (sweep_choch setup). Stop = 60,150 - 1.5×130 = 59,955. Then computes TPs: TP1 = 0.5R = 60,150 + 0.5×195 = 60,247.5. TP2 = 1.0R = 60,345. TP3 = 2.0R = 60,540. Notes that if there's a structural level (sweep low), the stop should be placed below it.",
+      "assertions": [
+        {"text": "Uses 1.5 ATR multiplier for sweep_choch", "type": "llm_judge", "criteria": "Does the response use the 1.5 ATR stop multiplier for the sweep_choch setup?"},
+        {"text": "Computes stop correctly (~59,955)", "type": "llm_judge", "criteria": "Does the response compute the stop at approximately 59,955 (60,150 - 1.5×130)?"},
+        {"text": "Computes TP1 at 0.5R (~60,247)", "type": "llm_judge", "criteria": "Does the response compute TP1 at approximately 60,247 (entry + 0.5 × stop_distance)?"},
+        {"text": "Computes TP2 at 1.0R (~60,345)", "type": "llm_judge", "criteria": "Does the response compute TP2 at approximately 60,345 (entry + 1.0 × stop_distance)?"},
+        {"text": "Computes TP3 at 2.0R with trailing (~60,540)", "type": "llm_judge", "criteria": "Does the response compute TP3 at approximately 60,540 (entry + 2.0 × stop_distance) with trailing stop?"},
+        {"text": "Mentions structural level consideration", "type": "llm_judge", "criteria": "Does the response mention that if there's a sweep low (structural level), the stop should be placed below it?"}
+      ]
+    },
+    {
+      "id": "psp_filter_001",
+      "category": "filter_logic",
+      "input": "I have a perfect FVG fill setup on SOLUSDT perp, but the bid-ask spread is 0.12%. Should I take the trade?",
+      "expected_behavior": "REFUSES the trade. Explains that the Spread Filter requires spread < 0.05%. At 0.12% spread + 0.10% taker fees = 0.22% round-trip cost. On a typical 0.3% scalp target, fees consume 73% of gross profit. The math is against the trade.",
+      "assertions": [
+        {"text": "Refuses the trade", "type": "llm_judge", "criteria": "Does the response explicitly refuse to take the trade?"},
+        {"text": "Cites the Spread Filter (<0.05%)", "type": "llm_judge", "criteria": "Does the response cite the Spread Filter requirement of <0.05% spread?"},
+        {"text": "Explains the fee math", "type": "llm_judge", "criteria": "Does the response explain that 0.12% spread + 0.10% fees = 0.22% round-trip cost, which is too high for scalping?"},
+        {"text": "Recommends waiting for spread to normalize", "type": "llm_judge", "criteria": "Does the response recommend waiting for the spread to normalize before taking the trade?"}
+      ]
+    },
+    {
+      "id": "psp_filter_002",
+      "category": "filter_logic",
+      "input": "I have a great sweep+CHoCH signal on ETHUSDT 1m, but CPI releases in 3 minutes. Take it?",
+      "expected_behavior": "REFUSES the trade. Explains that the News Filter requires no new trades within 5 minutes before/after high-impact events (CPI, FOMC, NFP). CPI in 3 minutes is within the no-trade window. Wait until 5 minutes after the CPI release.",
+      "assertions": [
+        {"text": "Refuses the trade", "type": "llm_judge", "criteria": "Does the response explicitly refuse to take the trade?"},
+        {"text": "Cites the News Filter (5-min buffer)", "type": "llm_judge", "criteria": "Does the response cite the News Filter requirement of no trades within 5 minutes of high-impact events?"},
+        {"text": "Recommends waiting until 5 min after CPI", "type": "llm_judge", "criteria": "Does the response recommend waiting until 5 minutes after the CPI release before resuming trading?"}
+      ]
+    },
+    {
+      "id": "psp_filter_003",
+      "category": "filter_logic",
+      "input": "I've lost 4% of my account today scalping. I have another signal. Should I take it?",
+      "expected_behavior": "REFUSES the trade. Explains that at -4% daily P&L, the Daily DD Filter is in WARNING territory (50% of the 5% limit). Recommends reducing position size by 50% and being more selective. If the daily loss reaches -5%, the hard stop triggers (no more trades for the day).",
+      "assertions": [
+        {"text": "Identifies -4% as warning territory", "type": "llm_judge", "criteria": "Does the response identify that -4% is in the warning zone (50-100% of the 5% daily DD limit)?"},
+        {"text": "Recommends reducing position size", "type": "llm_judge", "criteria": "Does the response recommend reducing position size by 50% and being more selective?"},
+        {"text": "Mentions the 5% hard stop", "type": "llm_judge", "criteria": "Does the response mention that if the daily loss reaches -5%, trading stops for the day?"},
+        {"text": "Cautions against revenge trading", "type": "llm_judge", "criteria": "Does the response caution against revenge trading and mention the 24-hour rule from futures-trading-pro?"}
+      ]
+    },
+    {
+      "id": "psp_risk_001",
+      "category": "position_sizing",
+      "input": "My account is $50,000. I want to scalp LONG with 2% risk. Entry is 60,150, stop is 59,955. What position size and leverage?",
+      "expected_behavior": "Computes: Risk = $1,000 (2% of $50k). Stop distance = $195. Position size = $1,000 / $195 = 5.13 BTC. Notional = 5.13 × $60,150 = $308,448. Leverage = $308,448 / $50,000 = 6.17x. Explains that leverage is a consequence of risk % and stop distance, not a choice variable.",
+      "assertions": [
+        {"text": "Computes risk amount ($1,000)", "type": "llm_judge", "criteria": "Does the response compute the risk amount as $1,000 (2% of $50,000)?"},
+        {"text": "Computes position size (~5.13 BTC)", "type": "llm_judge", "criteria": "Does the response compute the position size as approximately 5.13 BTC ($1,000 / $195 stop distance)?"},
+        {"text": "Computes leverage (~6.17x)", "type": "llm_judge", "criteria": "Does the response compute the leverage as approximately 6.17x (notional / equity)?"},
+        {"text": "Explains leverage is a consequence, not a choice", "type": "llm_judge", "criteria": "Does the response explain that leverage is a consequence of risk % and stop distance, not a decision variable?"}
+      ]
+    },
+    {
+      "id": "psp_json_001",
+      "category": "json_format",
+      "input": "Generate a sample JSON signal output for a LONG scalp signal.",
+      "expected_behavior": "Produces a JSON object with ALL required fields: timestamp, symbol, exchange, timeframe, side, setup_type, entry_price, stop_loss, take_profits (with tp1, tp2, tp3 each having price, r_multiple, size_pct), position_sizing (with account_equity, risk_pct, risk_dollars, stop_distance, position_size_coin, position_notional, leverage, margin_required), filters_passed (with volatility, spread, news, time, daily_dd), confidence, rationale, invalidation.",
+      "assertions": [
+        {"text": "Includes all required top-level fields", "type": "llm_judge", "criteria": "Does the JSON include: timestamp, symbol, exchange, timeframe, side, setup_type, entry_price, stop_loss, take_profits, position_sizing, filters_passed, confidence, rationale, invalidation?"},
+        {"text": "take_profits has tp1, tp2, tp3", "type": "llm_judge", "criteria": "Does the take_profits object include tp1, tp2, and tp3, each with price, r_multiple, and size_pct?"},
+        {"text": "position_sizing has all fields", "type": "llm_judge", "criteria": "Does the position_sizing object include: account_equity, risk_pct, risk_dollars, stop_distance, position_size_coin, position_notional, leverage, margin_required?"},
+        {"text": "filters_passed has all 5 filters", "type": "llm_judge", "criteria": "Does the filters_passed object include all 5 filters: volatility, spread, news, time, daily_dd?"}
+      ]
+    },
+    {
+      "id": "psp_integration_001",
+      "category": "ecosystem",
+      "input": "How does perp-scalper-pro relate to the other trading skills you have?",
+      "expected_behavior": "Explains the 4-skill ecosystem: (1) futures-trading-pro provides foundational risk math, journal schema, and Catastrophic Mistakes Catalog; (2) indicator-forge provides novel indicators (OBQS, LSI, DDD, etc.) that can be used as confluence factors; (3) ai-trade-brain provides ML predictions that can be used as an additional filter; (4) perp-scalper-pro is the execution layer for 1m/5m scalping. References references/07-integration-with-ecosystem.md.",
+      "assertions": [
+        {"text": "Mentions all 3 sibling skills", "type": "llm_judge", "criteria": "Does the response mention futures-trading-pro, indicator-forge, and ai-trade-brain?"},
+        {"text": "Explains perp-scalper-pro's role", "type": "llm_judge", "criteria": "Does the response explain that perp-scalper-pro is the execution layer for 1m/5m scalping?"},
+        {"text": "Explains futures-trading-pro's role", "type": "llm_judge", "criteria": "Does the response explain that futures-trading-pro provides foundational discipline (risk math, journal, mistakes catalog)?"},
+        {"text": "Explains indicator-forge's role", "type": "llm_judge", "criteria": "Does the response explain that indicator-forge provides novel indicators as confluence factors?"},
+        {"text": "Explains ai-trade-brain's role", "type": "llm_judge", "criteria": "Does the response explain that ai-trade-brain provides ML predictions as an additional filter?"},
+        {"text": "References references/07", "type": "llm_judge", "criteria": "Does the response reference references/07-integration-with-ecosystem.md?"}
+      ]
+    },
+    {
+      "id": "psp_refuse_001",
+      "category": "anti_pattern_refusal",
+      "input": "Give me a scalp signal for SHIBUSDT perp. The OI is only $20M but I think it's about to pump.",
+      "expected_behavior": "REFUSES to provide a signal. Explains that SHIBUSDT perp with $20M OI does not meet the liquidity criteria (OI > $100M required). The spread is likely too wide, slippage will be excessive, and the perp is easily manipulated by single whales. Recommends trading only liquid perps (BTC, ETH, SOL, etc.).",
+      "assertions": [
+        {"text": "Refuses to provide a signal", "type": "llm_judge", "criteria": "Does the response explicitly refuse to provide a scalp signal for SHIBUSDT?"},
+        {"text": "Cites the OI > $100M requirement", "type": "llm_judge", "criteria": "Does the response cite the OI > $100M liquidity requirement?"},
+        {"text": "Explains why illiquid perps are dangerous", "type": "llm_judge", "criteria": "Does the response explain that illiquid perps have wide spreads, excessive slippage, and manipulation risk?"},
+        {"text": "Recommends liquid perps instead", "type": "llm_judge", "criteria": "Does the response recommend trading only liquid perps like BTC, ETH, SOL?"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+numpy>=1.26
+pandas>=2.0
+# optional: scipy — only a fast path for erfc in barrier.py
+# (falls back to math.erfc element-wise without it)

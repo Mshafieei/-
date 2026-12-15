@@ -1,0 +1,52 @@
+{
+ "arm": "A1",
+ "symbol": "ETHUSDT",
+ "secs": 20.4,
+ "bars": 5000,
+ "live_bars": 4650,
+ "trades": 0,
+ "wins": 0,
+ "win_rate": null,
+ "net_pnl": 0.0,
+ "fees_total": 0.0,
+ "slippage_total": 0.0,
+ "avg_pnl_r": null,
+ "sum_r": null,
+ "worst_loss": 0.0,
+ "best_win": 0.0,
+ "max_dd": 0.0,
+ "max_dd_pct_of_10k": 0.0,
+ "exit_reasons": {},
+ "fovea": {
+  "vrc_candidates": 5.0,
+  "vrc_blocked_z": 1910.0,
+  "vrc_blocked_edge": 1047.0,
+  "vrc_blocked_cost": 387.0,
+  "vrc_blocked_ic_dishonest": 722.0,
+  "vrc_blocked_total": 4248.0,
+  "shadow_published": 4066.0
+ },
+ "maestro": {
+  "trades": 0.0,
+  "cadence_adjustments": 2.0,
+  "cadence_actual_per_h": 0.0,
+  "cadence_target_per_h": 1.0,
+  "halted": 0.0
+ },
+ "journal": {
+  "proposals": 0,
+  "opened": 0,
+  "rejected": {},
+  "shadows": 4066
+ },
+ "patches": [
+  {
+   "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.22->0.20"
+  },
+  {
+   "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.20->0.18"
+  }
+ ],
+ "equity_curve": [],
+ "trade_keys_sample": null
+}

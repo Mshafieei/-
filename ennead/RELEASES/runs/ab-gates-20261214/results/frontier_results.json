@@ -1,0 +1,575 @@
+{
+ "BR1": {
+  "BTCUSDT": {
+   "arm": "BR1",
+   "symbol": "BTCUSDT",
+   "secs": 21.7,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 0,
+   "wins": 0,
+   "win_rate": null,
+   "net_pnl": 0.0,
+   "fees_total": 0.0,
+   "slippage_total": 0.0,
+   "avg_pnl_r": null,
+   "sum_r": null,
+   "worst_loss": 0.0,
+   "best_win": 0.0,
+   "max_dd": 0.0,
+   "max_dd_pct_of_10k": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 24.0,
+    "vrc_blocked_z": 1226.0,
+    "vrc_blocked_edge": 730.0,
+    "vrc_blocked_cost": 2114.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 4315.0,
+    "shadow_published": 4070.0
+   },
+   "maestro": {
+    "trades": 0.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 2,
+    "opened": 0,
+    "rejected": {
+     "missing_brackets": 2
+    },
+    "shadows": 4070
+   },
+   "patches": [],
+   "equity_curve": [],
+   "trade_keys_sample": null
+  },
+  "ETHUSDT": {
+   "arm": "BR1",
+   "symbol": "ETHUSDT",
+   "secs": 22.0,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 0,
+   "wins": 0,
+   "win_rate": null,
+   "net_pnl": 0.0,
+   "fees_total": 0.0,
+   "slippage_total": 0.0,
+   "avg_pnl_r": null,
+   "sum_r": null,
+   "worst_loss": 0.0,
+   "best_win": 0.0,
+   "max_dd": 0.0,
+   "max_dd_pct_of_10k": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 16.0,
+    "vrc_blocked_z": 1265.0,
+    "vrc_blocked_edge": 667.0,
+    "vrc_blocked_cost": 2122.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 4237.0,
+    "shadow_published": 4054.0
+   },
+   "maestro": {
+    "trades": 0.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 0,
+    "opened": 0,
+    "rejected": {},
+    "shadows": 4054
+   },
+   "patches": [],
+   "equity_curve": [],
+   "trade_keys_sample": null
+  },
+  "SOLUSDT": {
+   "arm": "BR1",
+   "symbol": "SOLUSDT",
+   "secs": 21.8,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 0,
+   "wins": 0,
+   "win_rate": null,
+   "net_pnl": 0.0,
+   "fees_total": 0.0,
+   "slippage_total": 0.0,
+   "avg_pnl_r": null,
+   "sum_r": null,
+   "worst_loss": 0.0,
+   "best_win": 0.0,
+   "max_dd": 0.0,
+   "max_dd_pct_of_10k": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 144.0,
+    "vrc_blocked_z": 1138.0,
+    "vrc_blocked_edge": 559.0,
+    "vrc_blocked_cost": 2070.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 3962.0,
+    "shadow_published": 3767.0
+   },
+   "maestro": {
+    "trades": 0.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 1,
+    "opened": 0,
+    "rejected": {
+     "missing_brackets": 1
+    },
+    "shadows": 3767
+   },
+   "patches": [],
+   "equity_curve": [],
+   "trade_keys_sample": null
+  },
+  "XRPUSDT": {
+   "arm": "BR1",
+   "symbol": "XRPUSDT",
+   "secs": 22.1,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 0,
+   "wins": 0,
+   "win_rate": null,
+   "net_pnl": 0.0,
+   "fees_total": 0.0,
+   "slippage_total": 0.0,
+   "avg_pnl_r": null,
+   "sum_r": null,
+   "worst_loss": 0.0,
+   "best_win": 0.0,
+   "max_dd": 0.0,
+   "max_dd_pct_of_10k": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 91.0,
+    "vrc_blocked_z": 1236.0,
+    "vrc_blocked_edge": 620.0,
+    "vrc_blocked_cost": 2071.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 4181.0,
+    "shadow_published": 3927.0
+   },
+   "maestro": {
+    "trades": 0.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 2,
+    "opened": 0,
+    "rejected": {
+     "warmup": 1,
+     "missing_brackets": 1
+    },
+    "shadows": 3927
+   },
+   "patches": [],
+   "equity_curve": [],
+   "trade_keys_sample": null
+  },
+  "DOGEUSDT": {
+   "arm": "BR1",
+   "symbol": "DOGEUSDT",
+   "secs": 21.8,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 0,
+   "wins": 0,
+   "win_rate": null,
+   "net_pnl": 0.0,
+   "fees_total": 0.0,
+   "slippage_total": 0.0,
+   "avg_pnl_r": null,
+   "sum_r": null,
+   "worst_loss": 0.0,
+   "best_win": 0.0,
+   "max_dd": 0.0,
+   "max_dd_pct_of_10k": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 131.0,
+    "vrc_blocked_z": 1395.0,
+    "vrc_blocked_edge": 600.0,
+    "vrc_blocked_cost": 2045.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 4268.0,
+    "shadow_published": 4040.0
+   },
+   "maestro": {
+    "trades": 0.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 5,
+    "opened": 0,
+    "rejected": {
+     "warmup": 1,
+     "missing_brackets": 4
+    },
+    "shadows": 4040
+   },
+   "patches": [],
+   "equity_curve": [],
+   "trade_keys_sample": null
+  }
+ },
+ "BR2": {
+  "BTCUSDT": {
+   "arm": "BR2",
+   "symbol": "BTCUSDT",
+   "secs": 22.7,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 0,
+   "wins": 0,
+   "win_rate": null,
+   "net_pnl": 0.0,
+   "fees_total": 0.0,
+   "slippage_total": 0.0,
+   "avg_pnl_r": null,
+   "sum_r": null,
+   "worst_loss": 0.0,
+   "best_win": 0.0,
+   "max_dd": 0.0,
+   "max_dd_pct_of_10k": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 458.0,
+    "vrc_blocked_z": 1226.0,
+    "vrc_blocked_edge": 730.0,
+    "vrc_blocked_cost": 1680.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 3881.0,
+    "shadow_published": 3636.0
+   },
+   "maestro": {
+    "trades": 0.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 7,
+    "opened": 0,
+    "rejected": {
+     "missing_brackets": 7
+    },
+    "shadows": 3636
+   },
+   "patches": [],
+   "equity_curve": [],
+   "trade_keys_sample": null
+  },
+  "ETHUSDT": {
+   "arm": "BR2",
+   "symbol": "ETHUSDT",
+   "secs": 22.6,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 0,
+   "wins": 0,
+   "win_rate": null,
+   "net_pnl": 0.0,
+   "fees_total": 0.0,
+   "slippage_total": 0.0,
+   "avg_pnl_r": null,
+   "sum_r": null,
+   "worst_loss": 0.0,
+   "best_win": 0.0,
+   "max_dd": 0.0,
+   "max_dd_pct_of_10k": 0.0,
+   "exit_reasons": {},
+   "fovea": {
+    "vrc_candidates": 499.0,
+    "vrc_blocked_z": 1265.0,
+    "vrc_blocked_edge": 667.0,
+    "vrc_blocked_cost": 1639.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 3754.0,
+    "shadow_published": 3571.0
+   },
+   "maestro": {
+    "trades": 0.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 3,
+    "opened": 0,
+    "rejected": {
+     "missing_brackets": 3
+    },
+    "shadows": 3571
+   },
+   "patches": [],
+   "equity_curve": [],
+   "trade_keys_sample": null
+  },
+  "SOLUSDT": {
+   "arm": "BR2",
+   "symbol": "SOLUSDT",
+   "secs": 21.9,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 1,
+   "wins": 0,
+   "win_rate": 0.0,
+   "net_pnl": -8.4273,
+   "fees_total": 1.4981,
+   "slippage_total": 0.0,
+   "avg_pnl_r": -0.8294,
+   "sum_r": -0.8294,
+   "worst_loss": -8.4273,
+   "best_win": -8.4273,
+   "max_dd": 8.4273,
+   "max_dd_pct_of_10k": 0.0843,
+   "exit_reasons": {
+    "sl": 1
+   },
+   "fovea": {
+    "vrc_candidates": 766.0,
+    "vrc_blocked_z": 1138.0,
+    "vrc_blocked_edge": 559.0,
+    "vrc_blocked_cost": 1448.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 3340.0,
+    "shadow_published": 3145.0
+   },
+   "maestro": {
+    "trades": 1.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 7,
+    "opened": 1,
+    "rejected": {
+     "warmup": 1,
+     "missing_brackets": 5
+    },
+    "shadows": 3145
+   },
+   "patches": [],
+   "equity_curve": [
+    {
+     "ts": null,
+     "cum": -8.4273,
+     "pnl": -8.4273,
+     "pnl_r": -0.8293774475020101,
+     "exit_reason": "sl",
+     "side": "long",
+     "bars_held": null
+    }
+   ],
+   "trade_keys_sample": [
+    "brackets",
+    "closed_ts",
+    "cod",
+    "entry_idx",
+    "entry_price",
+    "exit_detail",
+    "exit_idx",
+    "exit_price",
+    "exit_reason",
+    "fees",
+    "id",
+    "opened_ts",
+    "pnl",
+    "pnl_r",
+    "qty",
+    "risk_amount",
+    "side",
+    "slippage_cost",
+    "thesis_snapshot"
+   ]
+  },
+  "XRPUSDT": {
+   "arm": "BR2",
+   "symbol": "XRPUSDT",
+   "secs": 22.5,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 1,
+   "wins": 1,
+   "win_rate": 1.0,
+   "net_pnl": 3.0911,
+   "fees_total": 1.7223,
+   "slippage_total": 0.0,
+   "avg_pnl_r": 0.3698,
+   "sum_r": 0.3698,
+   "worst_loss": 3.0911,
+   "best_win": 3.0911,
+   "max_dd": 0.0,
+   "max_dd_pct_of_10k": 0.0,
+   "exit_reasons": {
+    "tp": 1
+   },
+   "fovea": {
+    "vrc_candidates": 889.0,
+    "vrc_blocked_z": 1236.0,
+    "vrc_blocked_edge": 620.0,
+    "vrc_blocked_cost": 1273.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 3383.0,
+    "shadow_published": 3129.0
+   },
+   "maestro": {
+    "trades": 1.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 17,
+    "opened": 1,
+    "rejected": {
+     "warmup": 2,
+     "missing_brackets": 14
+    },
+    "shadows": 3129
+   },
+   "patches": [],
+   "equity_curve": [
+    {
+     "ts": null,
+     "cum": 3.0911,
+     "pnl": 3.0911,
+     "pnl_r": 0.3697526505302514,
+     "exit_reason": "tp",
+     "side": "short",
+     "bars_held": null
+    }
+   ],
+   "trade_keys_sample": [
+    "brackets",
+    "closed_ts",
+    "cod",
+    "entry_idx",
+    "entry_price",
+    "exit_detail",
+    "exit_idx",
+    "exit_price",
+    "exit_reason",
+    "fees",
+    "id",
+    "opened_ts",
+    "pnl",
+    "pnl_r",
+    "qty",
+    "risk_amount",
+    "side",
+    "slippage_cost",
+    "thesis_snapshot"
+   ]
+  },
+  "DOGEUSDT": {
+   "arm": "BR2",
+   "symbol": "DOGEUSDT",
+   "secs": 22.1,
+   "bars": 5000,
+   "live_bars": 4650,
+   "trades": 1,
+   "wins": 1,
+   "win_rate": 1.0,
+   "net_pnl": 1.8891,
+   "fees_total": 1.2043,
+   "slippage_total": 0.0,
+   "avg_pnl_r": 0.207,
+   "sum_r": 0.207,
+   "worst_loss": 1.8891,
+   "best_win": 1.8891,
+   "max_dd": 0.0,
+   "max_dd_pct_of_10k": 0.0,
+   "exit_reasons": {
+    "tp": 1
+   },
+   "fovea": {
+    "vrc_candidates": 970.0,
+    "vrc_blocked_z": 1395.0,
+    "vrc_blocked_edge": 600.0,
+    "vrc_blocked_cost": 1206.0,
+    "vrc_blocked_ic_dishonest": null,
+    "vrc_blocked_total": 3429.0,
+    "shadow_published": 3201.0
+   },
+   "maestro": {
+    "trades": 1.0,
+    "cadence_adjustments": 0.0,
+    "cadence_actual_per_h": 0.0,
+    "cadence_target_per_h": 0.0,
+    "halted": 0.0
+   },
+   "journal": {
+    "proposals": 21,
+    "opened": 1,
+    "rejected": {
+     "warmup": 1,
+     "missing_brackets": 19
+    },
+    "shadows": 3201
+   },
+   "patches": [],
+   "equity_curve": [
+    {
+     "ts": null,
+     "cum": 1.8891,
+     "pnl": 1.8891,
+     "pnl_r": 0.20700333018154093,
+     "exit_reason": "tp",
+     "side": "long",
+     "bars_held": null
+    }
+   ],
+   "trade_keys_sample": [
+    "brackets",
+    "closed_ts",
+    "cod",
+    "entry_idx",
+    "entry_price",
+    "exit_detail",
+    "exit_idx",
+    "exit_price",
+    "exit_reason",
+    "fees",
+    "id",
+    "opened_ts",
+    "pnl",
+    "pnl_r",
+    "qty",
+    "risk_amount",
+    "side",
+    "slippage_cost",
+    "thesis_snapshot"
+   ]
+  }
+ }
+}

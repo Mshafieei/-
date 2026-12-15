@@ -1,0 +1,582 @@
+{
+ "BTCUSDT": {
+  "A_v53_probe_starved": {
+   "symbol": "BTCUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 400,
+    "first_probe_live_bar": 50,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "neutral"
+   },
+   "fovea": {
+    "detections": 0,
+    "vrc_candidates": 151,
+    "blocked_cost": 133,
+    "blocked_z": 1251,
+    "blocked_edge": 231,
+    "blocked_ic": 28,
+    "shadows_published": 1643
+   },
+   "trigger": {
+    "proposals": 0,
+    "blocked_quality_floor": 0
+   }
+  },
+  "B_v54_br2": {
+   "symbol": "BTCUSDT",
+   "trades": 8,
+   "wins": 5,
+   "wr": 0.625,
+   "net": 3.7655,
+   "fees": 11.9291,
+   "worst": -9.629030870293315,
+   "best": 5.923780760517584,
+   "avg_r": 0.02311856173172312,
+   "tph": 0.2909090909090909,
+   "exit_reasons": {
+    "tp": 5,
+    "sl": 3
+   },
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 713,
+    "first_probe_live_bar": 363,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "paying"
+   },
+   "fovea": {
+    "detections": 90,
+    "vrc_candidates": 765,
+    "blocked_cost": 194,
+    "blocked_z": 728,
+    "blocked_edge": 103,
+    "blocked_ic": 0,
+    "shadows_published": 1025
+   },
+   "trigger": {
+    "proposals": 26,
+    "blocked_quality_floor": 59
+   }
+  },
+  "C_v56_current": {
+   "symbol": "BTCUSDT",
+   "trades": 11,
+   "wins": 7,
+   "wr": 0.6363636363636364,
+   "net": 12.9321,
+   "fees": 19.0036,
+   "worst": -8.720944177103771,
+   "best": 8.374624067531135,
+   "avg_r": 0.0838088880073594,
+   "tph": 0.4,
+   "exit_reasons": {
+    "tp": 6,
+    "sl": 4,
+    "thesis_decay": 1
+   },
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 622,
+    "first_probe_live_bar": 272,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "paying"
+   },
+   "fovea": {
+    "detections": 90,
+    "vrc_candidates": 765,
+    "blocked_cost": 194,
+    "blocked_z": 728,
+    "blocked_edge": 103,
+    "blocked_ic": 0,
+    "shadows_published": 1025
+   },
+   "trigger": {
+    "proposals": 24,
+    "blocked_quality_floor": 60
+   }
+  }
+ },
+ "ETHUSDT": {
+  "A_v53_probe_starved": {
+   "symbol": "ETHUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 400,
+    "first_probe_live_bar": 50,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "fasting"
+   },
+   "fovea": {
+    "detections": 0,
+    "vrc_candidates": 92,
+    "blocked_cost": 110,
+    "blocked_z": 1042,
+    "blocked_edge": 352,
+    "blocked_ic": 90,
+    "shadows_published": 1594
+   },
+   "trigger": {
+    "proposals": 0,
+    "blocked_quality_floor": 0
+   }
+  },
+  "B_v54_br2": {
+   "symbol": "ETHUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 370,
+    "first_probe_live_bar": 20,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "neutral"
+   },
+   "fovea": {
+    "detections": 31,
+    "vrc_candidates": 263,
+    "blocked_cost": 559,
+    "blocked_z": 696,
+    "blocked_edge": 161,
+    "blocked_ic": 0,
+    "shadows_published": 1416
+   },
+   "trigger": {
+    "proposals": 9,
+    "blocked_quality_floor": 27
+   }
+  },
+  "C_v56_current": {
+   "symbol": "ETHUSDT",
+   "trades": 1,
+   "wins": 1,
+   "wr": 1.0,
+   "net": 0.0003,
+   "fees": 1.2547,
+   "worst": 0.00025098150692748344,
+   "best": 0.00025098150692748344,
+   "avg_r": 2.690048305760808e-05,
+   "tph": 0.03636363636363636,
+   "exit_reasons": {
+    "sl": 1
+   },
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 358,
+    "first_probe_live_bar": 8,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "neutral"
+   },
+   "fovea": {
+    "detections": 31,
+    "vrc_candidates": 263,
+    "blocked_cost": 559,
+    "blocked_z": 696,
+    "blocked_edge": 161,
+    "blocked_ic": 0,
+    "shadows_published": 1416
+   },
+   "trigger": {
+    "proposals": 10,
+    "blocked_quality_floor": 27
+   }
+  }
+ },
+ "SOLUSDT": {
+  "A_v53_probe_starved": {
+   "symbol": "SOLUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 400,
+    "first_probe_live_bar": 50,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "neutral"
+   },
+   "fovea": {
+    "detections": 4,
+    "vrc_candidates": 175,
+    "blocked_cost": 40,
+    "blocked_z": 997,
+    "blocked_edge": 336,
+    "blocked_ic": 109,
+    "shadows_published": 1482
+   },
+   "trigger": {
+    "proposals": 1,
+    "blocked_quality_floor": 3
+   }
+  },
+  "B_v54_br2": {
+   "symbol": "SOLUSDT",
+   "trades": 3,
+   "wins": 1,
+   "wr": 0.3333333333333333,
+   "net": -14.8724,
+   "fees": 4.9366,
+   "worst": -11.001102325272221,
+   "best": 2.5256525218074337,
+   "avg_r": -0.46759867073058875,
+   "tph": 0.10909090909090909,
+   "exit_reasons": {
+    "thesis_decay": 1,
+    "sl": 2
+   },
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 370,
+    "first_probe_live_bar": 20,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "fasting"
+   },
+   "fovea": {
+    "detections": 85,
+    "vrc_candidates": 591,
+    "blocked_cost": 202,
+    "blocked_z": 699,
+    "blocked_edge": 160,
+    "blocked_ic": 0,
+    "shadows_published": 1061
+   },
+   "trigger": {
+    "proposals": 16,
+    "blocked_quality_floor": 12
+   }
+  },
+  "C_v56_current": {
+   "symbol": "SOLUSDT",
+   "trades": 6,
+   "wins": 3,
+   "wr": 0.5,
+   "net": -15.0546,
+   "fees": 8.148,
+   "worst": -10.008584374773816,
+   "best": 2.5256525218074337,
+   "avg_r": -0.30125667337692125,
+   "tph": 0.21818181818181817,
+   "exit_reasons": {
+    "thesis_decay": 1,
+    "sl": 3,
+    "tp": 2
+   },
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 358,
+    "first_probe_live_bar": 8,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "neutral"
+   },
+   "fovea": {
+    "detections": 85,
+    "vrc_candidates": 591,
+    "blocked_cost": 202,
+    "blocked_z": 699,
+    "blocked_edge": 160,
+    "blocked_ic": 0,
+    "shadows_published": 1061
+   },
+   "trigger": {
+    "proposals": 15,
+    "blocked_quality_floor": 13
+   }
+  }
+ },
+ "XRPUSDT": {
+  "A_v53_probe_starved": {
+   "symbol": "XRPUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 400,
+    "first_probe_live_bar": 50,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "fasting"
+   },
+   "fovea": {
+    "detections": 0,
+    "vrc_candidates": 51,
+    "blocked_cost": 169,
+    "blocked_z": 1079,
+    "blocked_edge": 359,
+    "blocked_ic": 89,
+    "shadows_published": 1696
+   },
+   "trigger": {
+    "proposals": 0,
+    "blocked_quality_floor": 0
+   }
+  },
+  "B_v54_br2": {
+   "symbol": "XRPUSDT",
+   "trades": 4,
+   "wins": 2,
+   "wr": 0.5,
+   "net": -10.6191,
+   "fees": 7.8106,
+   "worst": -11.244374708797817,
+   "best": 5.217191806178374,
+   "avg_r": -0.17079252821497876,
+   "tph": 0.14545454545454545,
+   "exit_reasons": {
+    "tp": 2,
+    "sl": 2
+   },
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 370,
+    "first_probe_live_bar": 20,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "fasting"
+   },
+   "fovea": {
+    "detections": 57,
+    "vrc_candidates": 420,
+    "blocked_cost": 454,
+    "blocked_z": 691,
+    "blocked_edge": 177,
+    "blocked_ic": 0,
+    "shadows_published": 1322
+   },
+   "trigger": {
+    "proposals": 12,
+    "blocked_quality_floor": 33
+   }
+  },
+  "C_v56_current": {
+   "symbol": "XRPUSDT",
+   "trades": 6,
+   "wins": 4,
+   "wr": 0.6666666666666666,
+   "net": 1.931,
+   "fees": 11.4431,
+   "worst": -10.042073932071782,
+   "best": 7.087852289554344,
+   "avg_r": 0.023055638900212658,
+   "tph": 0.21818181818181817,
+   "exit_reasons": {
+    "thesis_decay": 1,
+    "tp": 4,
+    "sl": 1
+   },
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 358,
+    "first_probe_live_bar": 8,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "fasting"
+   },
+   "fovea": {
+    "detections": 57,
+    "vrc_candidates": 420,
+    "blocked_cost": 454,
+    "blocked_z": 691,
+    "blocked_edge": 177,
+    "blocked_ic": 0,
+    "shadows_published": 1322
+   },
+   "trigger": {
+    "proposals": 12,
+    "blocked_quality_floor": 33
+   }
+  }
+ },
+ "DOGEUSDT": {
+  "A_v53_probe_starved": {
+   "symbol": "DOGEUSDT",
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "net": 0.0,
+   "fees": 0.0,
+   "worst": 0.0,
+   "best": 0.0,
+   "avg_r": null,
+   "tph": 0.0,
+   "exit_reasons": {},
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 400,
+    "first_probe_live_bar": 50,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "neutral"
+   },
+   "fovea": {
+    "detections": 4,
+    "vrc_candidates": 116,
+    "blocked_cost": 120,
+    "blocked_z": 1143,
+    "blocked_edge": 317,
+    "blocked_ic": 72,
+    "shadows_published": 1652
+   },
+   "trigger": {
+    "proposals": 1,
+    "blocked_quality_floor": 0
+   }
+  },
+  "B_v54_br2": {
+   "symbol": "DOGEUSDT",
+   "trades": 4,
+   "wins": 3,
+   "wr": 0.75,
+   "net": -3.7493,
+   "fees": 7.2191,
+   "worst": -11.228071699876022,
+   "best": 4.820484723250847,
+   "avg_r": -0.03773802972583042,
+   "tph": 0.14545454545454545,
+   "exit_reasons": {
+    "sl": 2,
+    "tp": 2
+   },
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 370,
+    "first_probe_live_bar": 20,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "neutral"
+   },
+   "fovea": {
+    "detections": 41,
+    "vrc_candidates": 320,
+    "blocked_cost": 566,
+    "blocked_z": 744,
+    "blocked_edge": 136,
+    "blocked_ic": 0,
+    "shadows_published": 1446
+   },
+   "trigger": {
+    "proposals": 18,
+    "blocked_quality_floor": 40
+   }
+  },
+  "C_v56_current": {
+   "symbol": "DOGEUSDT",
+   "trades": 10,
+   "wins": 7,
+   "wr": 0.7,
+   "net": -1.1867,
+   "fees": 20.8079,
+   "worst": -9.981821045924788,
+   "best": 6.856286888518826,
+   "avg_r": -0.0004433389921521297,
+   "tph": 0.36363636363636365,
+   "exit_reasons": {
+    "sl": 3,
+    "tp": 6,
+    "thesis_decay": 1
+   },
+   "probe": {
+    "probes_used": 3,
+    "probes_armed_warming": 0,
+    "first_probe_idx": 358,
+    "first_probe_live_bar": 8,
+    "probe_reasons": [
+     "fasting"
+    ],
+    "last_verdict": "neutral"
+   },
+   "fovea": {
+    "detections": 41,
+    "vrc_candidates": 320,
+    "blocked_cost": 566,
+    "blocked_z": 744,
+    "blocked_edge": 136,
+    "blocked_ic": 0,
+    "shadows_published": 1446
+   },
+   "trigger": {
+    "proposals": 19,
+    "blocked_quality_floor": 44
+   }
+  }
+ }
+}

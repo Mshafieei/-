@@ -1,0 +1,1 @@
+{"trades_total": 0, "win_rate": null, "net_usd": 0, "true_net_usd": 0.0, "gross_usd": 0, "fees_usd": 0.0, "cost_drag_bps": null, "worst_streak": 0, "by_reason": {}, "hold_buckets": {"<10s": {"n": 0, "net_usd": 0}, "10-30s": {"n": 0, "net_usd": 0}, "30-60s": {"n": 0, "net_usd": 0}, ">60s": {"n": 0, "net_usd": 0}}}

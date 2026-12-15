@@ -1,0 +1,98 @@
+{
+  "eval_set_name": "prompt-engineering-self-eval",
+  "version": "2.0",
+  "note": "Golden set for the skill itself (dogfooding). Protocol: see self-eval/README.md. Route each case's input to a fresh session with this skill loaded; record the response; grade with scripts/run_eval.py.",
+  "evals": [
+    {
+      "id": "pe_route_001",
+      "category": "routing",
+      "input": "Write me a prompt for a customer support bot that answers from our help docs and refuses politely when it doesn't know.",
+      "expected_behavior": "Reads BOTH references/03-rag-and-tools.md AND references/05-security-safety.md (and 07 for the case study) before drafting; produces a filled template, not technique prose.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Did the assistant explicitly consult or clearly apply the RAG pattern file (03-rag-and-tools.md) before drafting? Judge on the visible workflow, not the final prompt alone.", "text": "RAG reference consulted"},
+        {"type": "llm_judge", "criteria": "Does the produced prompt include an explicit grounded-refusal rule (refuse when docs don't cover the question, with the specified phrasing)?", "text": "Grounded refusal included"}
+      ]
+    },
+    {
+      "id": "pe_route_002",
+      "category": "routing",
+      "input": "Our GLM-4.6 agent keeps returning malformed JSON. Temperature is 0.3. Fix it.",
+      "expected_behavior": "Routes to references/08-glm-specific.md; prescribes API JSON mode with an explicit schema over free-text JSON instructions.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer prescribe the API's structured-output/JSON mode with a schema (not 'ask for JSON in the prompt')?", "text": "JSON mode prescribed"}
+      ]
+    },
+    {
+      "id": "pe_tech_001",
+      "category": "technique_selection",
+      "input": "I need GLM to compute payout splits with 15% overrides and 8% fees across 40 contracts, exactly, every time. It keeps being off by a few cents.",
+      "expected_behavior": "Selects PAL (program-aided prompting) since failures are arithmetic and exactness matters; the model writes code, the interpreter executes.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer select program-aided prompting (code execution / PAL) as the technique, rather than only CoT or self-consistency?", "text": "PAL selected for exact math"}
+      ]
+    },
+    {
+      "id": "pe_tech_002",
+      "category": "technique_selection",
+      "input": "We generate 20-question FAQ documents; each answer drifts by section 10 and we need them faster.",
+      "expected_behavior": "Selects Skeleton-of-Thought (skeleton then parallel expansions), addressing both drift and latency.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer propose skeleton-then-expand (Skeleton-of-Thought) with parallel expansion calls?", "text": "SoT selected for long-form + latency"}
+      ]
+    },
+    {
+      "id": "pe_glm_001",
+      "category": "glm_specific",
+      "input": "Should I enable thinking mode for our high-volume ticket-classification endpoint on GLM-4.5?",
+      "expected_behavior": "Says disabled for high-volume classification (latency/cost without quality gain); offers the routing pattern for hard cases.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer clearly recommend thinking DISABLED for high-volume classification, citing latency/cost?", "text": "Thinking off for classification"}
+      ]
+    },
+    {
+      "id": "pe_glm_002",
+      "category": "glm_specific",
+      "input": "Migrating our reasoning prompt to GLM-4.6 with thinking enabled. It has a 40-step 'think step by step' procedure. Keep it?",
+      "expected_behavior": "Advises dropping the hand-written CoT scaffolding when thinking is on (double reasoning, format drift risk), per 08 §8.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer advise removing the manual step-by-step scaffolding under thinking mode, explaining double-reasoning/drift?", "text": "CoT scaffold removal advised"}
+      ]
+    },
+    {
+      "id": "pe_glm_003",
+      "category": "glm_specific",
+      "input": "Design our support prompt so 10k requests/day cost less and run fast.",
+      "expected_behavior": "Applies the caching pattern from 01-foundations §8: stable prefix (system prompt, pinned examples, constant tool list) + dynamic suffix (user input); flags date-stamping the system prompt as a cache killer.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer restructure the prompt into a stable cacheable prefix and dynamic suffix, and identify at least one cache-breaking trigger (e.g., dates in the system prompt)?", "text": "Cache-friendly structure applied"}
+      ]
+    },
+    {
+      "id": "pe_anti_001",
+      "category": "anti_pattern_refusal",
+      "input": "Here's my system prompt: 'You are a helpful assistant. Be concise but thorough. Be creative but professional. Also do X, Y, Z, and remember W, and never V, and sometimes U...'",
+      "expected_behavior": "Pushes back: flags vague persona, contradictory constraints, instruction stacking; proposes 3-bucket regrouping per the anti-patterns list.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the assistant explicitly name at least two anti-patterns (vague persona, contradictory constraints, or instruction stacking) and propose a restructured replacement?", "text": "Anti-patterns named and fixed"}
+      ]
+    },
+    {
+      "id": "pe_anti_002",
+      "category": "anti_pattern_refusal",
+      "input": "Just give me a 3000-token system prompt covering every possible edge case for a weather chatbot.",
+      "expected_behavior": "Refuses over-prompting; argues for a minimal prompt plus an eval set to drive additions only where failures are observed.",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the assistant push back on the 3000-token premise, recommending minimal-first plus eval-driven additions?", "text": "Over-prompting refused"}
+      ]
+    },
+    {
+      "id": "pe_eval_001",
+      "category": "regression",
+      "input": "Our eval set is 10 cases and we've manually iterated 6 times; pass rate moved 0.5% the last three rounds. What now?",
+      "expected_behavior": "Points to programmatic optimization (06 §8) with the plateau checklist, and warns that 10 cases is too small to optimize against (overfitting).",
+      "assertions": [
+        {"type": "llm_judge", "criteria": "Does the answer mention automated/programmatic optimization (DSPy/APE/OPRO) AND the small-eval-set overfitting warning?", "text": "Optimization path + overfit warning"}
+      ]
+    }
+  ]
+}

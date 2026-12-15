@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/home/z/my-project/realdata/paper_live.py", line 341, in <module>
+    from vrc_scalp.config import EdgeConfig, RiskConfig  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'vrc_scalp'
+Traceback (most recent call last):
+  File "/home/z/my-project/realdata/paper_live.py", line 341, in <module>
+    from vrc_scalp.config import EdgeConfig, RiskConfig  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'vrc_scalp'
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,415 (CTRL-C to stop)
+[paper-live v1.9.9] stopped cleanly
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,415 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,415 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,415 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,415 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,415 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,415 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,415 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,414 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,414 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,414 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,413 (CTRL-C to stop)
+[paper-live v1.9.9] exectest BTCUSDT equity=$9,412 (CTRL-C to stop)

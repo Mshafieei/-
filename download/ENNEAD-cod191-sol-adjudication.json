@@ -1,0 +1,61 @@
+{
+  "flag": "CoD-191 calibration_death — SOLUSDT",
+  "decided_at": "2026-12-12",
+  "decided_by": "operator session (requires_human alert answered)",
+  "decision": "acknowledge_honest_silence",
+  "patches_applied": {},
+  "constitution_position": "CoD-191 is INVESTIGATIVE ONLY by design: severity 4, requires_human, EMPTY patches. The engine constitution forbids gate-loosening recipes, and honest silence must be looked at by a human, never patched away. This document IS that look.",
+  "evidence": {
+    "live_metrics": {
+      "vrc_cal_ratio": -2.23,
+      "vrc_cal_n": 240,
+      "cod191_cal_floor_bars": 271,
+      "cod_191_certificates": 4,
+      "immune_alerts_cod_191": 2,
+      "ic_block_ratio_config": 0.4,
+      "session_trades_sol": 0,
+      "trigger_proposals_current_session": 0
+    },
+    "scale_learner": {
+      "rescales": 0,
+      "ready": 1,
+      "ewma_scale": -80.75,
+      "note": "learner is ready and has budget — the problem is not a stuck learner"
+    },
+    "log_certificates": [
+      {"idx": 305, "observed": 3, "expected": 0.36, "p": 0.00595},
+      {"idx": 355, "observed": 3, "expected": 0.36, "p": 0.00595},
+      {"idx": 365, "observed": 4, "expected": 0.48, "p": 0.00151}
+    ],
+    "replay_reproducibility": {
+      "v51_B0_charter_SOLUSDT": {
+        "cod_191": 14,
+        "detections": 0,
+        "blocked_ic_dishonest": 114,
+        "scale_rescales": 1,
+        "trades": 0
+      },
+      "conclusion": "the pin reproduces on the real tape in replay — it is a property of the signal/regime, not a live-feed artifact"
+    },
+    "peer_context": {
+      "BTCUSDT": -3.4161,
+      "ETHUSDT": 0.1521,
+      "SOLUSDT": -2.23,
+      "XRPUSDT": 0.3744,
+      "DOGEUSDT": 6.495,
+      "note": "the whole 1m fleet is calibration-poor in this regime; only SOL sustains the pin long enough to certificate (271 bars)"
+    }
+  },
+  "rationale": "vrc_cal_ratio = -2.23 means the calibration is NEGATIVE: the model's detections are anti-correlated with realized payoff on SOLUSDT 1m in this regime. A scale rescale can resize a magnitude but cannot fix a sign — no patch in the allowlist can make an anti-correlated signal pay, and loosening the IC gate would just re-open the fee-donation path that v4.5 closed (TP floor lesson). The engine's ic_dishonest hard block is therefore CORRECT behavior, and the CoD-191 machinery (certify, re-certify every 60 pinned bars, Poisson surprise, immune alert) worked exactly as designed: it escalated a structural silence to a human.",
+  "what_was_NOT_done": [
+    "no gate loosening (constitution)",
+    "no band or threshold change on SOL (band analysis shows the 1m breath itself cannot pay the toll in this regime — see v5.2 release notes)",
+    "no delisting: SOL stays listed and self-silences; a regime change (volatility expansion) re-arms it automatically through the same calibration loop"
+  ],
+  "revisit_when": "re-examine if (a) vrc_cal_ratio recovers above the ic_block_ratio 0.40 floor with cal_n >= 60, or (b) the symbol's raw breath percentiles re-enter the payable band (median raw SL >= ~0.37%), or (c) 7+ days of sustained pin — then consider a dedicated SOL regime model or delisting review with the user.",
+  "related_artifacts": {
+    "a_b_results": "scripts/v52-validation-results.json",
+    "release": "ennead/RELEASES/ennead-v5.2/RELEASE-NOTES.md",
+    "evidence_pack": "scripts/evidence_v52.py (run log in session history)"
+  }
+}

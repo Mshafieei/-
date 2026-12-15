@@ -1,0 +1,45 @@
+{
+ "arm": "BR1",
+ "symbol": "ETHUSDT",
+ "secs": 22.0,
+ "bars": 5000,
+ "live_bars": 4650,
+ "trades": 0,
+ "wins": 0,
+ "win_rate": null,
+ "net_pnl": 0.0,
+ "fees_total": 0.0,
+ "slippage_total": 0.0,
+ "avg_pnl_r": null,
+ "sum_r": null,
+ "worst_loss": 0.0,
+ "best_win": 0.0,
+ "max_dd": 0.0,
+ "max_dd_pct_of_10k": 0.0,
+ "exit_reasons": {},
+ "fovea": {
+  "vrc_candidates": 16.0,
+  "vrc_blocked_z": 1265.0,
+  "vrc_blocked_edge": 667.0,
+  "vrc_blocked_cost": 2122.0,
+  "vrc_blocked_ic_dishonest": null,
+  "vrc_blocked_total": 4237.0,
+  "shadow_published": 4054.0
+ },
+ "maestro": {
+  "trades": 0.0,
+  "cadence_adjustments": 0.0,
+  "cadence_actual_per_h": 0.0,
+  "cadence_target_per_h": 0.0,
+  "halted": 0.0
+ },
+ "journal": {
+  "proposals": 0,
+  "opened": 0,
+  "rejected": {},
+  "shadows": 4054
+ },
+ "patches": [],
+ "equity_curve": [],
+ "trade_keys_sample": null
+}

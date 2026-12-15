@@ -1,0 +1,144 @@
+{
+  "_doc": "پیکربندی پیش‌فرض انِئاد — همه‌ی کلیدها با خوانش زنده (HOT-READ) در لحظه‌ی استفاده خوانده می‌شوند؛ پچ‌های ماسترو بلافاصله اثر می‌کنند.",
+
+  "engine": {
+    "_doc": "تنظیمات موتور",
+    "heartbeat_every": 25
+  },
+
+  "account": {
+    "_doc": "حساب کاغذی — فقط تیکر (both fills) + اسلیپیج نامساعد",
+    "initial_equity": 10000,
+    "fee_bps": 5,
+    "slippage_bps": 3
+  },
+
+  "fovea": {
+    "_doc": "هسته‌ی تشخیص v2 (VRC-CORE) — شاهدهای VRC: انتقال-پاسخ، جذب، ادامه‌داری، فشار صف + قاضی‌های رژیمی vol/liq؛ گیت‌های edge/z/هزینه + حلقهٔ کالیبراسیون markout. core=classic مسیر v1 (EMA/flow/xtf) را برمی‌گرداند.",
+    "core": "vrc",
+    "window": 60,
+    "ema_fast": 9,
+    "ema_slow": 21,
+    "vwap_window": 60,
+    "atr_len": 14,
+    "pct_window": 200,
+    "flow_ema": 10,
+    "ideal_vol_pct": 0.55,
+    "xtf_bars": 5,
+    "focus_threshold": 0.62,
+    "ttl_bars": 20,
+    "cooldown_bars": 10,
+    "conflict_gap_bars": 5,
+    "vrc": {
+      "flow_window": 10,
+      "resp_window": 120,
+      "resp_horizon": 3,
+      "norm_window": 120,
+      "beta_ref_bps": 2.0,
+      "beta_eff_max": 2.0,
+      "absorb_floor_bps": 1.0,
+      "mom_lookback": 5,
+      "mom_scale_bps": 5.0,
+      "imb_ema": 5,
+      "term_deadband": 0.08,
+      "w_xfer": 0.8,
+      "w_absorb": 0.9,
+      "w_mom": 0.4,
+      "w_imb": 0.6,
+      "w_rev": 0.0,
+      "w_gap": 0.0,
+      "min_edge": 0.1,
+      "min_z": 1.0,
+      "z_window": 300,
+      "z_min_periods": 60,
+      "score_scale_bps": 35.0,
+      "cost_gate_mult": 1.0,
+      "cal_horizon_bars": 8,
+      "cal_window": 240,
+      "cal_min_samples": 60,
+      "cal_min": 0.25,
+      "cal_max": 2.0,
+      "capture_sl_bps": 55.0,
+      "capture_tp_bps": 115.0,
+      "orientation_guard_bars": 5,
+      "orientation_cost_mult": 2.0
+    }
+  },
+
+  "trigger": {
+    "_doc": "اشتیاق ورود — گیت اشمیت",
+    "decay": 0.88,
+    "w_fresh": 1.0,
+    "conflict_penalty": 0.4,
+    "opp_penalty": 0.5,
+    "theta_hi": 0.75,
+    "theta_lo": 0.25,
+    "refractory_bars": 12
+  },
+
+  "echo": {
+    "_doc": "خروج با میرایش اطلاعات",
+    "exit_support": 0.55,
+    "eval_period": 3,
+    "max_hold_bars": 90,
+    "freshness_bars": 5,
+    "stale_decay": 0.9
+  },
+
+  "breath": {
+    "_doc": "براکت تنفسی — راچت، هرگز باز نمی‌شود",
+    "window": 40,
+    "adverse_p": 97,
+    "favorable_p": 80,
+    "adverse_pad": 1.05,
+    "favorable_trim": 0.95,
+    "min_sl_pct": 0.15,
+    "max_sl_pct": 1.2,
+    "min_tp_pct": 0.25,
+    "max_tp_pct": 3.0,
+    "migrate_every": 8,
+    "shock_mult": 2.5,
+    "atr_len": 14
+  },
+
+  "gatekeeper": {
+    "_doc": "دروازه‌بان — قانون دوکلید؛ سایز از فاصله‌ی SL",
+    "max_proposal_age_bars": 3,
+    "risk_per_trade_pct": 0.75,
+    "min_qty": 0.001,
+    "max_notional_x": 5.0
+  },
+
+  "coroner": {
+    "_doc": "پزشک قانونی — گواهی علت مرگ + هشدار پواسون",
+    "poisson_window": 100,
+    "poisson_p": 0.01,
+    "min_signal": 3,
+    "cooldown_bars": 12,
+    "baseline_rates": {}
+  },
+
+  "immune": {
+    "_doc": "ایمنی — گشت‌زنی، آنتی‌بادی، حافظه‌ی واکسیناسیون",
+    "patrol_every": 10,
+    "heartbeat_max_age_bars": 30,
+    "max_open_bars": 200,
+    "catalog": {}
+  },
+
+  "maestro": {
+    "_doc": "رهبر — هالت ضرر روزانه، ضد-تیلت، مجوز پچ",
+    "daily_loss_halt_pct": 3.0,
+    "tilt_halt_losses": 3,
+    "tilt_cooldown_bars": 60,
+    "force_close_on_halt": true,
+    "patch_allowlist": ["fovea.", "trigger.", "echo.", "breath.", "gatekeeper.max_proposal_age_bars"]
+  },
+
+  "scribe": {
+    "_doc": "کاتب — ژورنال فقط-الحاق",
+    "journal_dir": "runs",
+    "memory_records": 1000,
+    "flush_every": 1
+  }
+}

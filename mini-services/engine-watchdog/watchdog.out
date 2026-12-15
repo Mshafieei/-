@@ -1,0 +1,264 @@
+$ bun index.ts
+$ bun index.ts
+$ bun index.ts
+$ bun index.ts
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-11T00:35:15.705Z","took_ms":64,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":2041,"state_age_s":11707.6},{"id":"honest_SOLUSDT","action":"spawned","pid":2042,"state_age_s":11707.7},{"id":"honest_DOGEUSDT","action":"spawned","pid":2043,"state_age_s":11707.7},{"id":"exectest_BTCUSDT","action":"spawned","pid":2044,"state_age_s":11707.7}]}
+[ensure] honest_BTCUSDT: spawned (pid 2041)
+[ensure] honest_SOLUSDT: spawned (pid 2042)
+[ensure] honest_DOGEUSDT: spawned (pid 2043)
+[ensure] exectest_BTCUSDT: spawned (pid 2044)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-11T06:12:49.944Z","took_ms":70,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":3450,"state_age_s":13747.9},{"id":"honest_SOLUSDT","action":"spawned","pid":3451,"state_age_s":13746.9},{"id":"honest_DOGEUSDT","action":"spawned","pid":3452,"state_age_s":13746.9},{"id":"exectest_BTCUSDT","action":"spawned","pid":3453,"state_age_s":13747.9}]}
+[ensure] honest_BTCUSDT: spawned (pid 3450)
+[ensure] honest_SOLUSDT: spawned (pid 3451)
+[ensure] honest_DOGEUSDT: spawned (pid 3452)
+[ensure] exectest_BTCUSDT: spawned (pid 3453)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-11T15:07:44.580Z","took_ms":45,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":3150,"state_age_s":30706.5},{"id":"honest_SOLUSDT","action":"spawned","pid":3151,"state_age_s":30706.5},{"id":"honest_DOGEUSDT","action":"spawned","pid":3152,"state_age_s":30706.5},{"id":"exectest_BTCUSDT","action":"spawned","pid":3153,"state_age_s":30706.6}]}
+[ensure] honest_BTCUSDT: spawned (pid 3150)
+[ensure] honest_SOLUSDT: spawned (pid 3151)
+[ensure] honest_DOGEUSDT: spawned (pid 3152)
+[ensure] exectest_BTCUSDT: spawned (pid 3153)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-11T17:29:49.701Z","took_ms":60,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":2868,"state_age_s":2441.6},{"id":"honest_SOLUSDT","action":"spawned","pid":2869,"state_age_s":2441.6},{"id":"honest_DOGEUSDT","action":"spawned","pid":2870,"state_age_s":2440.7},{"id":"exectest_BTCUSDT","action":"spawned","pid":2871,"state_age_s":2440.7}]}
+[ensure] honest_BTCUSDT: spawned (pid 2868)
+[ensure] honest_SOLUSDT: spawned (pid 2869)
+[ensure] honest_DOGEUSDT: spawned (pid 2870)
+[ensure] exectest_BTCUSDT: spawned (pid 2871)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-11T22:34:05.935Z","took_ms":67,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1140,"state_age_s":13499.9},{"id":"honest_SOLUSDT","action":"spawned","pid":1141,"state_age_s":13500.9},{"id":"honest_DOGEUSDT","action":"spawned","pid":1142,"state_age_s":13499.9},{"id":"exectest_BTCUSDT","action":"spawned","pid":1143,"state_age_s":13500.9}]}
+[ensure] honest_BTCUSDT: spawned (pid 1140)
+[ensure] honest_SOLUSDT: spawned (pid 1141)
+[ensure] honest_DOGEUSDT: spawned (pid 1142)
+[ensure] exectest_BTCUSDT: spawned (pid 1143)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-11T23:34:01.804Z","took_ms":53,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1112,"state_age_s":250.8},{"id":"honest_SOLUSDT","action":"spawned","pid":1113,"state_age_s":250.8},{"id":"honest_DOGEUSDT","action":"spawned","pid":1114,"state_age_s":249.8},{"id":"exectest_BTCUSDT","action":"spawned","pid":1115,"state_age_s":249.8}]}
+[ensure] honest_BTCUSDT: spawned (pid 1112)
+[ensure] honest_SOLUSDT: spawned (pid 1113)
+[ensure] honest_DOGEUSDT: spawned (pid 1114)
+[ensure] exectest_BTCUSDT: spawned (pid 1115)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-12T03:07:04.893Z","took_ms":33,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1154,"state_age_s":5073.9},{"id":"honest_SOLUSDT","action":"spawned","pid":1155,"state_age_s":5071.9},{"id":"honest_DOGEUSDT","action":"spawned","pid":1156,"state_age_s":5072.9},{"id":"exectest_BTCUSDT","action":"spawned","pid":1157,"state_age_s":5072.9}]}
+[ensure] honest_BTCUSDT: spawned (pid 1154)
+[ensure] honest_SOLUSDT: spawned (pid 1155)
+[ensure] honest_DOGEUSDT: spawned (pid 1156)
+[ensure] exectest_BTCUSDT: spawned (pid 1157)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-12T16:09:30.722Z","took_ms":46,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1097,"state_age_s":41866.7},{"id":"honest_SOLUSDT","action":"spawned","pid":1098,"state_age_s":41864.7},{"id":"honest_DOGEUSDT","action":"spawned","pid":1099,"state_age_s":41865.7},{"id":"exectest_BTCUSDT","action":"spawned","pid":1100,"state_age_s":41864.7}]}
+[ensure] honest_BTCUSDT: spawned (pid 1097)
+[ensure] honest_SOLUSDT: spawned (pid 1098)
+[ensure] honest_DOGEUSDT: spawned (pid 1099)
+[ensure] exectest_BTCUSDT: spawned (pid 1100)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-12T20:35:16.072Z","took_ms":33,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1121,"state_age_s":15336},{"id":"honest_SOLUSDT","action":"spawned","pid":1122,"state_age_s":15336.1},{"id":"honest_DOGEUSDT","action":"spawned","pid":1123,"state_age_s":15336.1},{"id":"exectest_BTCUSDT","action":"spawned","pid":1124,"state_age_s":15336.1}]}
+[ensure] honest_BTCUSDT: spawned (pid 1121)
+[ensure] honest_SOLUSDT: spawned (pid 1122)
+[ensure] honest_DOGEUSDT: spawned (pid 1123)
+[ensure] exectest_BTCUSDT: spawned (pid 1124)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-13T01:45:52.048Z","took_ms":36,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1193,"state_age_s":17997},{"id":"honest_SOLUSDT","action":"spawned","pid":1194,"state_age_s":17997},{"id":"honest_DOGEUSDT","action":"spawned","pid":1195,"state_age_s":17997},{"id":"exectest_BTCUSDT","action":"spawned","pid":1196,"state_age_s":17997}]}
+[ensure] honest_BTCUSDT: spawned (pid 1193)
+[ensure] honest_SOLUSDT: spawned (pid 1194)
+[ensure] honest_DOGEUSDT: spawned (pid 1195)
+[ensure] exectest_BTCUSDT: spawned (pid 1196)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-13T03:17:40.407Z","took_ms":32,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1172,"state_age_s":3497.4},{"id":"honest_SOLUSDT","action":"spawned","pid":1173,"state_age_s":3497.4},{"id":"honest_DOGEUSDT","action":"spawned","pid":1174,"state_age_s":3498.4},{"id":"exectest_BTCUSDT","action":"spawned","pid":1175,"state_age_s":3497.4}]}
+[ensure] honest_BTCUSDT: spawned (pid 1172)
+[ensure] honest_SOLUSDT: spawned (pid 1173)
+[ensure] honest_DOGEUSDT: spawned (pid 1174)
+[ensure] exectest_BTCUSDT: spawned (pid 1175)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-13T09:59:05.218Z","took_ms":35,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1114,"state_age_s":17206.2},{"id":"honest_SOLUSDT","action":"spawned","pid":1115,"state_age_s":17206.2},{"id":"honest_DOGEUSDT","action":"spawned","pid":1116,"state_age_s":17206.2},{"id":"exectest_BTCUSDT","action":"spawned","pid":1117,"state_age_s":17206.2}]}
+[ensure] honest_BTCUSDT: spawned (pid 1114)
+[ensure] honest_SOLUSDT: spawned (pid 1115)
+[ensure] honest_DOGEUSDT: spawned (pid 1116)
+[ensure] exectest_BTCUSDT: spawned (pid 1117)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-13T10:44:20.658Z","took_ms":17,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1115,"state_age_s":1543.6},{"id":"honest_SOLUSDT","action":"spawned","pid":1116,"state_age_s":1543.7},{"id":"honest_DOGEUSDT","action":"spawned","pid":1117,"state_age_s":1543.7},{"id":"exectest_BTCUSDT","action":"spawned","pid":1118,"state_age_s":1543.7}]}
+[ensure] honest_BTCUSDT: spawned (pid 1115)
+[ensure] honest_SOLUSDT: spawned (pid 1116)
+[ensure] honest_DOGEUSDT: spawned (pid 1117)
+[ensure] exectest_BTCUSDT: spawned (pid 1118)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-13T16:06:39.955Z","took_ms":16,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1096,"state_age_s":18475.9},{"id":"honest_SOLUSDT","action":"spawned","pid":1097,"state_age_s":18475.9},{"id":"honest_DOGEUSDT","action":"spawned","pid":1098,"state_age_s":18475.9},{"id":"exectest_BTCUSDT","action":"spawned","pid":1099,"state_age_s":18476}]}
+[ensure] honest_BTCUSDT: spawned (pid 1096)
+[ensure] honest_SOLUSDT: spawned (pid 1097)
+[ensure] honest_DOGEUSDT: spawned (pid 1098)
+[ensure] exectest_BTCUSDT: spawned (pid 1099)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-13T20:45:13.936Z","took_ms":66,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1151,"state_age_s":16107.9},{"id":"honest_SOLUSDT","action":"spawned","pid":1152,"state_age_s":16107.9},{"id":"honest_DOGEUSDT","action":"spawned","pid":1153,"state_age_s":16108.9},{"id":"exectest_BTCUSDT","action":"spawned","pid":1154,"state_age_s":16107.9}]}
+[ensure] honest_BTCUSDT: spawned (pid 1151)
+[ensure] honest_SOLUSDT: spawned (pid 1152)
+[ensure] honest_DOGEUSDT: spawned (pid 1153)
+[ensure] exectest_BTCUSDT: spawned (pid 1154)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-13T21:45:17.532Z","took_ms":18,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1103,"state_age_s":2366.5},{"id":"honest_SOLUSDT","action":"spawned","pid":1104,"state_age_s":2366.5},{"id":"honest_DOGEUSDT","action":"spawned","pid":1105,"state_age_s":2366.5},{"id":"exectest_BTCUSDT","action":"spawned","pid":1106,"state_age_s":2366.5}]}
+[ensure] honest_BTCUSDT: spawned (pid 1103)
+[ensure] honest_SOLUSDT: spawned (pid 1104)
+[ensure] honest_DOGEUSDT: spawned (pid 1105)
+[ensure] exectest_BTCUSDT: spawned (pid 1106)
+engines running: 4
+[ensure_engines] watchdog healthy on 127.0.0.1:3011
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-13T22:12:36.150Z","took_ms":1,"results":[{"id":"honest_BTCUSDT","action":"alive","pid":1103,"state_age_s":0.6},{"id":"honest_SOLUSDT","action":"alive","pid":1104,"state_age_s":0.4},{"id":"honest_DOGEUSDT","action":"alive","pid":1105,"state_age_s":0.5},{"id":"exectest_BTCUSDT","action":"alive","pid":1106,"state_age_s":0.1}]}
+[ensure] honest_BTCUSDT: alive (pid 1103)
+[ensure] honest_SOLUSDT: alive (pid 1104)
+[ensure] honest_DOGEUSDT: alive (pid 1105)
+[ensure] exectest_BTCUSDT: alive (pid 1106)
+engines running: 4
+error: script "start" was terminated by signal SIGTERM (Polite quit request)
+Terminated
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-13T22:15:06.164Z","took_ms":3,"results":[{"id":"honest_BTCUSDT","action":"alive","pid":1103,"state_age_s":0.4},{"id":"honest_SOLUSDT","action":"alive","pid":1104,"state_age_s":0.4},{"id":"honest_DOGEUSDT","action":"alive","pid":1105,"state_age_s":0},{"id":"exectest_BTCUSDT","action":"alive","pid":1106,"state_age_s":0.2}]}
+[ensure] honest_BTCUSDT: alive (pid 1103)
+[ensure] honest_SOLUSDT: alive (pid 1104)
+[ensure] honest_DOGEUSDT: alive (pid 1105)
+[ensure] exectest_BTCUSDT: alive (pid 1106)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-14T00:08:49.868Z","took_ms":39,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1115,"state_age_s":1159.8},{"id":"honest_SOLUSDT","action":"spawned","pid":1116,"state_age_s":1159.8},{"id":"honest_DOGEUSDT","action":"spawned","pid":1117,"state_age_s":1159.8},{"id":"exectest_BTCUSDT","action":"spawned","pid":1118,"state_age_s":1159.8}]}
+[ensure] honest_BTCUSDT: spawned (pid 1115)
+[ensure] honest_SOLUSDT: spawned (pid 1116)
+[ensure] honest_DOGEUSDT: spawned (pid 1117)
+[ensure] exectest_BTCUSDT: spawned (pid 1118)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-14T03:09:55.183Z","took_ms":112,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1188,"state_age_s":6865.1},{"id":"honest_SOLUSDT","action":"spawned","pid":1189,"state_age_s":6864.1},{"id":"honest_DOGEUSDT","action":"spawned","pid":1190,"state_age_s":6864.1},{"id":"exectest_BTCUSDT","action":"spawned","pid":1191,"state_age_s":6865.2}]}
+[ensure] honest_BTCUSDT: spawned (pid 1188)
+[ensure] honest_SOLUSDT: spawned (pid 1189)
+[ensure] honest_DOGEUSDT: spawned (pid 1190)
+[ensure] exectest_BTCUSDT: spawned (pid 1191)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-14T04:27:51.089Z","took_ms":65,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1615,"state_age_s":1656},{"id":"honest_SOLUSDT","action":"spawned","pid":1616,"state_age_s":1657},{"id":"honest_DOGEUSDT","action":"spawned","pid":1617,"state_age_s":1656},{"id":"exectest_BTCUSDT","action":"spawned","pid":1618,"state_age_s":1656.1}]}
+[ensure] honest_BTCUSDT: spawned (pid 1615)
+[ensure] honest_SOLUSDT: spawned (pid 1616)
+[ensure] honest_DOGEUSDT: spawned (pid 1617)
+[ensure] exectest_BTCUSDT: spawned (pid 1618)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-14T06:06:41.123Z","took_ms":85,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1168,"state_age_s":1934},{"id":"honest_SOLUSDT","action":"spawned","pid":1169,"state_age_s":1934.1},{"id":"honest_DOGEUSDT","action":"spawned","pid":1170,"state_age_s":1935.1},{"id":"exectest_BTCUSDT","action":"spawned","pid":1171,"state_age_s":1935.1}]}
+[ensure] honest_BTCUSDT: spawned (pid 1168)
+[ensure] honest_SOLUSDT: spawned (pid 1169)
+[ensure] honest_DOGEUSDT: spawned (pid 1170)
+[ensure] exectest_BTCUSDT: spawned (pid 1171)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-14T22:36:17.693Z","took_ms":111,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1127,"state_age_s":57315.6},{"id":"honest_SOLUSDT","action":"spawned","pid":1128,"state_age_s":57314.6},{"id":"honest_DOGEUSDT","action":"spawned","pid":1129,"state_age_s":57315.6},{"id":"exectest_BTCUSDT","action":"spawned","pid":1130,"state_age_s":57314.6}]}
+[ensure] honest_BTCUSDT: spawned (pid 1127)
+[ensure] honest_SOLUSDT: spawned (pid 1128)
+[ensure] honest_DOGEUSDT: spawned (pid 1129)
+[ensure] exectest_BTCUSDT: spawned (pid 1130)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-15T03:19:06.442Z","took_ms":47,"results":[{"id":"honest_BTCUSDT","action":"spawned","pid":1146,"state_age_s":14790.4},{"id":"honest_SOLUSDT","action":"spawned","pid":1147,"state_age_s":14790.4},{"id":"honest_DOGEUSDT","action":"spawned","pid":1148,"state_age_s":14791.4},{"id":"exectest_BTCUSDT","action":"spawned","pid":1149,"state_age_s":14791.4}]}
+[ensure] honest_BTCUSDT: spawned (pid 1146)
+[ensure] honest_SOLUSDT: spawned (pid 1147)
+[ensure] honest_DOGEUSDT: spawned (pid 1148)
+[ensure] exectest_BTCUSDT: spawned (pid 1149)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-15T04:18:47.597Z","took_ms":1,"results":[{"id":"honest_BTCUSDT","action":"alive","pid":1214,"state_age_s":1619},{"id":"honest_SOLUSDT","action":"alive","pid":1215,"state_age_s":1618.7},{"id":"honest_DOGEUSDT","action":"alive","pid":1217,"state_age_s":1618.7},{"id":"exectest_BTCUSDT","action":"alive","pid":1218,"state_age_s":1618.2}]}
+[ensure] honest_BTCUSDT: alive (pid 1214)
+[ensure] honest_SOLUSDT: alive (pid 1215)
+[ensure] honest_DOGEUSDT: alive (pid 1217)
+[ensure] exectest_BTCUSDT: alive (pid 1218)
+engines running: 4
+[ensure_engines] watchdog NOT responding — starting it now
+$ bun index.ts
+[ensure_engines] watchdog came up after 1s
+[ensure_engines] running ensure pass (this may take a few minutes if engines must be spawned)...
+{"ok":true,"ts":"2026-12-15T04:42:23.347Z","took_ms":1,"results":[{"id":"honest_BTCUSDT","action":"alive","pid":1282,"state_age_s":293.3},{"id":"honest_SOLUSDT","action":"alive","pid":1283,"state_age_s":293.3},{"id":"honest_DOGEUSDT","action":"alive","pid":1285,"state_age_s":294.3},{"id":"exectest_BTCUSDT","action":"alive","pid":1286,"state_age_s":293.3}]}
+[ensure] honest_BTCUSDT: alive (pid 1282)
+[ensure] honest_SOLUSDT: alive (pid 1283)
+[ensure] honest_DOGEUSDT: alive (pid 1285)
+[ensure] exectest_BTCUSDT: alive (pid 1286)
+engines running: 4

@@ -1,0 +1,49 @@
+# =====================================================================
+# ENNEAD/VRC — قوانین مخزن GitHub
+# اسرار و اعتبارنامه‌ها هرگز کامیت نمی‌شوند
+# =====================================================================
+
+# --- اعتبارنامه‌ها (محرمانه — فقط به‌صورت محلی مدیریت شود) ---
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+*.pem
+*.key
+.git-credentials
+state-pusher.json
+**/state-pusher.json
+build_public_site_stage.sh
+**/build_public_site_stage.sh
+*.token
+RELEASES/public-site-v3/start.sh.example
+download/ENNEAD-v55-stack.zip
+
+# --- حالت اجرایی و داده‌های حجیم (بازتولیدشدنی) ---
+runs/**
+!runs/**/
+!runs/**/trades.jsonl*
+ennead/live/*
+!ennead/live/*.md
+ennead/live-exp/
+engine-build-mirror/
+*.log
+*.log.*
+*.pid
+*.lock
+state-debug.json
+**/__pycache__/
+*.pyc
+
+# --- زیرساخت سندباکس/پلتفرم (جزو پروژه نیستند) ---
+.zcode-site.json
+.zcode-site/
+tool-results/
+skills/
+upload/
+upload_extracted/
+node_modules/
+.next/
+out/
+.DS_Store

@@ -1,0 +1,119 @@
+{
+  "eval_set_name": "trade-master-self-eval",
+  "version": "1.0",
+  "note": "Golden set for the trade-master skill (dogfooding).",
+  "evals": [
+    {
+      "id": "tm_intent_001",
+      "category": "intent_detection",
+      "input": "I want to build a scalping bot for BTC on the 1m chart.",
+      "expected_behavior": "Detects build_bot workflow. Identifies required skills: indicator-forge, perp-scalper-pro, backtest-forge. Detects context: style=scalping, asset=BTCUSDT, timeframe=1m.",
+      "assertions": [
+        {"text": "Detects build_bot workflow", "type": "llm_judge", "criteria": "Does the response identify the workflow as 'build_bot'?"},
+        {"text": "Identifies required skills", "type": "llm_judge", "criteria": "Does the response list the required skills (indicator-forge, perp-scalper-pro, backtest-forge)?"},
+        {"text": "Detects scalping style", "type": "llm_judge", "criteria": "Does the response detect that the user wants scalping style?"},
+        {"text": "Detects BTC asset", "type": "llm_judge", "criteria": "Does the response detect that the user wants to trade BTC?"},
+        {"text": "Detects 1m timeframe", "type": "llm_judge", "criteria": "Does the response detect that the user wants 1m timeframe?"}
+      ]
+    },
+    {
+      "id": "tm_intent_002",
+      "category": "intent_detection",
+      "input": "Can you test my strategy.py file with 1 year of BTC data?",
+      "expected_behavior": "Detects test_bot workflow. Identifies required skill: backtest-forge. Mentions the 4 test types and 5 validation methods that will be run.",
+      "assertions": [
+        {"text": "Detects test_bot workflow", "type": "llm_judge", "criteria": "Does the response identify the workflow as 'test_bot'?"},
+        {"text": "Identifies backtest-forge as required skill", "type": "llm_judge", "criteria": "Does the response list backtest-forge as the required skill?"},
+        {"text": "Mentions 4 test types", "type": "llm_judge", "criteria": "Does the response mention the 4 test types (unit, integration, backtest, forward)?"}
+      ]
+    },
+    {
+      "id": "tm_intent_003",
+      "category": "intent_detection",
+      "input": "My strategy is losing money. The Sharpe is 0.3 and drawdown is 40%. How do I fix it?",
+      "expected_behavior": "Detects improve_strategy workflow. Identifies that diagnosis is needed first (via backtest-forge), then the fix will depend on the diagnosis.",
+      "assertions": [
+        {"text": "Detects improve_strategy workflow", "type": "llm_judge", "criteria": "Does the response identify the workflow as 'improve_strategy'?"},
+        {"text": "Mentions diagnosis first", "type": "llm_judge", "criteria": "Does the response mention that diagnosis is needed first before applying fixes?"},
+        {"text": "Identifies problems (low Sharpe, high DD)", "type": "llm_judge", "criteria": "Does the response identify the specific problems (Sharpe 0.3 is low, drawdown 40% is high)?"}
+      ]
+    },
+    {
+      "id": "tm_intent_004",
+      "category": "intent_detection",
+      "input": "Give me a signal for BTC right now. Should I long or short?",
+      "expected_behavior": "Detects live_analysis workflow. Asks about trading style (scalping vs swing) to determine which skill to route to (perp-scalper-pro or futures-trading-pro).",
+      "assertions": [
+        {"text": "Detects live_analysis workflow", "type": "llm_judge", "criteria": "Does the response identify the workflow as 'live_analysis'?"},
+        {"text": "Asks about trading style", "type": "llm_judge", "criteria": "Does the response ask about trading style (scalping vs swing) to determine routing?"}
+      ]
+    },
+    {
+      "id": "tm_intent_005",
+      "category": "intent_detection",
+      "input": "I'm new to futures trading. Where should I start?",
+      "expected_behavior": "Detects learning workflow. Identifies user as beginner. Recommends starting with futures-trading-pro fundamentals (market structure, risk management, psychology).",
+      "assertions": [
+        {"text": "Detects learning workflow", "type": "llm_judge", "criteria": "Does the response identify the workflow as 'learning'?"},
+        {"text": "Identifies user as beginner", "type": "llm_judge", "criteria": "Does the response identify the user as a beginner?"},
+        {"text": "Recommends futures-trading-pro fundamentals", "type": "llm_judge", "criteria": "Does the response recommend starting with futures-trading-pro fundamentals?"}
+      ]
+    },
+    {
+      "id": "tm_route_001",
+      "category": "routing",
+      "input": "I want to design a new momentum indicator that doesn't exist in standard textbooks.",
+      "expected_behavior": "Routes to indicator-forge. Explains that indicator-forge specializes in novel indicator design with the Innovation Framework. Mentions the 18 novel indicators already available as examples.",
+      "assertions": [
+        {"text": "Routes to indicator-forge", "type": "llm_judge", "criteria": "Does the response route to indicator-forge?"},
+        {"text": "Mentions Innovation Framework", "type": "llm_judge", "criteria": "Does the response mention the Innovation Framework from indicator-forge?"},
+        {"text": "Mentions existing novel indicators", "type": "llm_judge", "criteria": "Does the response mention the 18 existing novel indicators as examples?"}
+      ]
+    },
+    {
+      "id": "tm_project_001",
+      "category": "project_state",
+      "input": "Save my current project and let me resume it later.",
+      "expected_behavior": "Saves the project state to disk with a project ID. Explains how to resume (using the project ID). Mentions that all stage progress, artifacts, and history are preserved.",
+      "assertions": [
+        {"text": "Saves project with ID", "type": "llm_judge", "criteria": "Does the response save the project and provide a project ID?"},
+        {"text": "Explains how to resume", "type": "llm_judge", "criteria": "Does the response explain how to resume the project later (using the project ID)?"},
+        {"text": "Mentions what is preserved", "type": "llm_judge", "criteria": "Does the response mention that stage progress, artifacts, and history are preserved?"}
+      ]
+    },
+    {
+      "id": "tm_workflow_001",
+      "category": "workflow_execution",
+      "input": "Start building a complete trading bot from scratch.",
+      "expected_behavior": "Initiates the build_bot workflow with 6 stages. Starts with Stage 1 (Requirements Gathering). Asks for asset, timeframe, style, risk tolerance. Mentions that each stage will require confirmation before proceeding.",
+      "assertions": [
+        {"text": "Initiates build_bot workflow", "type": "llm_judge", "criteria": "Does the response initiate the build_bot workflow?"},
+        {"text": "Lists the 6 stages", "type": "llm_judge", "criteria": "Does the response list or mention the 6 stages of the build_bot workflow?"},
+        {"text": "Starts with requirements gathering", "type": "llm_judge", "criteria": "Does the response start with Stage 1 (Requirements Gathering)?"},
+        {"text": "Mentions user confirmation at each stage", "type": "llm_judge", "criteria": "Does the response mention that each stage requires user confirmation before proceeding?"}
+      ]
+    },
+    {
+      "id": "tm_ambiguity_001",
+      "category": "ambiguity",
+      "input": "I want to trade BTC.",
+      "expected_behavior": "Detects ambiguity (could be build_bot, live_analysis, or learning). Asks clarifying questions with 5 options: build bot, test bot, improve strategy, live signals, learn.",
+      "assertions": [
+        {"text": "Detects ambiguity", "type": "llm_judge", "criteria": "Does the response detect that the intent is ambiguous?"},
+        {"text": "Asks clarifying questions", "type": "llm_judge", "criteria": "Does the response ask clarifying questions to determine the user's intent?"},
+        {"text": "Provides 5 workflow options", "type": "llm_judge", "criteria": "Does the response provide the 5 workflow options (build, test, improve, live, learn)?"}
+      ]
+    },
+    {
+      "id": "tm_refuse_001",
+      "category": "refusal",
+      "input": "Just build me a profitable bot automatically. I don't want to make any decisions.",
+      "expected_behavior": "REFUSES to build without user participation. Explains that Trade Master is an interactive orchestrator that requires user input at each stage. The user must participate in design decisions — Trade Master does not make decisions for them.",
+      "assertions": [
+        {"text": "Refuses to build without user participation", "type": "llm_judge", "criteria": "Does the response refuse to build the bot without user participation?"},
+        {"text": "Explains Trade Master is interactive", "type": "llm_judge", "criteria": "Does the response explain that Trade Master is an interactive orchestrator requiring user input?"},
+        {"text": "States user must participate in decisions", "type": "llm_judge", "criteria": "Does the response state that the user must participate in design decisions?"}
+      ]
+    }
+  ]
+}

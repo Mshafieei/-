@@ -1,0 +1,8 @@
+{
+  "url": "https://state-endpoint.example.com/push",
+  "token": "YOUR-TOKEN-HERE",
+  "state_path": "/home/z/my-project/ennead/live/state.json",
+  "min_interval_secs": 8,
+  "heartbeat_secs": 30,
+  "timeout_secs": 45
+}

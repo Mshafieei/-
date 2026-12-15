@@ -1,0 +1,502 @@
+{
+  "session": {
+    "bars": 800,
+    "started_ts": 1796774863,
+    "ended_ts": 1796774863,
+    "config_digest": "d9717711c855",
+    "maestro": {
+      "bot": "maestro",
+      "bars": 800,
+      "trades": 4,
+      "wins": 1,
+      "losses": 3,
+      "win_rate": 0.25,
+      "session_pnl": -52.6474,
+      "last_pnl": -26.0952,
+      "consec_losses": 3,
+      "max_consec_losses": 3,
+      "halted": false,
+      "halted_daily": false,
+      "halt_reason": "tilt",
+      "resume_idx": 727,
+      "consec_losses_at_halt": 3,
+      "tilt_halts": 1,
+      "halt_sessions": 0,
+      "dd_now": 1.3952,
+      "peak_equity": 10088.1064,
+      "initial_equity": 10000.0,
+      "cash": 9947.3526,
+      "equity_mark": 9947.3526,
+      "patches_applied": 2,
+      "patches_pending": 0,
+      "policy_violations": 0,
+      "config_digest_start": "79fd7f822b86",
+      "config_digest_end": "d9717711c855",
+      "config_drift": true
+    }
+  },
+  "account": {
+    "initial_equity": 10000.0,
+    "equity": 9947.3526,
+    "session_pnl": -52.6474,
+    "realized": -52.6474,
+    "fees_total": 190.3451,
+    "slippage_total": 114.2071,
+    "open": false,
+    "closed_count": 4
+  },
+  "trades": [
+    {
+      "id": "pos-000139",
+      "side": "long",
+      "entry_idx": 139,
+      "entry_price": 100.89103360486418,
+      "qty": 492.07461822369584,
+      "opened_ts": 1796774863523,
+      "risk_amount": 75.0,
+      "thesis_snapshot": {
+        "micro": 0.9810518201813782,
+        "vol": 0.6363636363636365,
+        "flow": 0.9169699251010092,
+        "liq": 0.6493506493506493,
+        "xtf": 0.9
+      },
+      "brackets": {
+        "sl": 100.70835946372478,
+        "tp": 101.11292731068313,
+        "sl_pct": 0.15111514656237024,
+        "tp_pct": 0.25,
+        "forced": 1.0
+      },
+      "exit_idx": 145,
+      "exit_price": 101.08259343248993,
+      "fees": 49.69304770783057,
+      "slippage_cost": 29.815839791677305,
+      "pnl": 44.568681338108625,
+      "pnl_r": 0.594249084508115,
+      "exit_reason": "tp",
+      "exit_detail": {
+        "bars_held": 6
+      },
+      "cod": [],
+      "closed_ts": 1796774863525
+    },
+    {
+      "id": "pos-000591",
+      "side": "long",
+      "entry_idx": 591,
+      "entry_price": 102.1506086947677,
+      "qty": 491.80235831806465,
+      "opened_ts": 1796774863776,
+      "risk_amount": 75.33426511003582,
+      "thesis_snapshot": {
+        "micro": 0.9804441238135349,
+        "vol": 0.7818181818181817,
+        "flow": 0.9724735270698692,
+        "liq": 0.7545454545454545,
+        "xtf": 0.9
+      },
+      "brackets": {
+        "sl": 101.96679274390239,
+        "tp": 102.37527263471421,
+        "sl_pct": 0.15,
+        "tp_pct": 0.25,
+        "forced": 1.0
+      },
+      "exit_idx": 595,
+      "exit_price": 102.17929822018708,
+      "fees": 50.24496504784269,
+      "slippage_cost": 30.146983011793594,
+      "pnl": -36.13538878756512,
+      "pnl_r": -0.4796673696197146,
+      "exit_reason": "shock",
+      "exit_detail": {
+        "bars_held": 4
+      },
+      "cod": [],
+      "closed_ts": 1796774863779
+    },
+    {
+      "id": "pos-000623",
+      "side": "long",
+      "entry_idx": 623,
+      "entry_price": 102.59092558596211,
+      "qty": 471.01762085089734,
+      "opened_ts": 1796774863802,
+      "risk_amount": 75.06324969412908,
+      "thesis_snapshot": {
+        "micro": 0.8906957362931734,
+        "vol": 0.8545454545454545,
+        "flow": 0.9786897537773503,
+        "liq": 0.7,
+        "xtf": 0.9
+      },
+      "brackets": {
+        "sl": 102.40079354387048,
+        "tp": 102.81655793254724,
+        "sl_pct": 0.15538587172106744,
+        "tp_pct": 0.25,
+        "forced": 1.0
+      },
+      "exit_idx": 631,
+      "exit_price": 102.61925407597634,
+      "fees": 48.32880529937573,
+      "slippage_cost": 28.99728699027737,
+      "pnl": -34.98558733057377,
+      "pnl_r": -0.4660814376293929,
+      "exit_reason": "thesis_decay",
+      "exit_detail": {
+        "bars_held": 8,
+        "bars_below": 3,
+        "support_at_exit": 0.4305
+      },
+      "cod": [],
+      "closed_ts": 1796774863809
+    },
+    {
+      "id": "pos-000659",
+      "side": "long",
+      "entry_idx": 659,
+      "entry_price": 103.15066425874508,
+      "qty": 407.8528634560796,
+      "opened_ts": 1796774863833,
+      "risk_amount": 74.80085778914977,
+      "thesis_snapshot": {
+        "micro": 0.961151513491763,
+        "vol": 0.6181818181818183,
+        "flow": 0.9959018976687501,
+        "liq": 0.6909090909090909,
+        "xtf": 0.9
+      },
+      "brackets": {
+        "sl": 102.93632676459806,
+        "tp": 103.37752766109362,
+        "sl_pct": 0.17785304383252065,
+        "tp_pct": 0.25,
+        "forced": 1.0
+      },
+      "exit_idx": 667,
+      "exit_price": 103.18985274237289,
+      "fees": 42.078285352956925,
+      "slippage_cost": 25.246974922480856,
+      "pnl": -26.09515009085255,
+      "pnl_r": -0.34886164226097655,
+      "exit_reason": "thesis_decay",
+      "exit_detail": {
+        "bars_held": 8,
+        "bars_below": 3,
+        "support_at_exit": 0.4305
+      },
+      "cod": [],
+      "closed_ts": 1796774863840
+    }
+  ],
+  "ledger": {
+    "cod_101": 2,
+    "cod_107": 0,
+    "cod_106": 0,
+    "cod_102": 0,
+    "cod_103": 3,
+    "cod_104": 1,
+    "cod_105": 0,
+    "cod_199": 0
+  },
+  "ledger_summary_fa": "دفترِ نشتی — گزارشِ پزشکِ قانونیِ موتورِ ENNEAD\nباخت‌های گواهی‌شده: 3 | خروج‌های سالم: 1 | هشدارهای ساختاری: 1\n  CoD-101 stale_detection (تشخیصِ کهنه): 2\n  CoD-107 whipsaw_reentry (بازگشتِ شلاقی): 0\n  CoD-106 echo_lag (تأخیرِ پژواک): 0\n  CoD-102 chop_conflict (برخوردِ رنج): 0\n  CoD-103 breath_forced (نفسِ مصنوعی): 3  ← مشکوک به باگِ ساختاری!\n  CoD-104 shock_death (مرگِ شوکی): 1\n  CoD-105 silence_timeout (اتمامِ سکوت): 0\n  CoD-199 idiopathic (بی‌علت): 0",
+  "health": {
+    "patrols": 79,
+    "alerts": {
+      "constricted_breath": 1
+    },
+    "inoculation_log": [
+      {
+        "pathogen": "constricted_breath",
+        "first_seen_idx": 666,
+        "times_seen": 1,
+        "recipe_id": "R4",
+        "last_action_idx": 666
+      }
+    ],
+    "heartbeat_ages": {
+      "scribe": {
+        "idx": 775,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1796774863936
+      },
+      "fovea": {
+        "idx": 775,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1796774863936
+      },
+      "trigger": {
+        "idx": 775,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1796774863936
+      },
+      "echo": {
+        "idx": 775,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1796774863936
+      },
+      "breath": {
+        "idx": 775,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1796774863937
+      },
+      "gatekeeper": {
+        "idx": 775,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1796774863937
+      },
+      "coroner": {
+        "idx": 775,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1796774863937
+      },
+      "immune": {
+        "idx": 775,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1796774863937
+      },
+      "maestro": {
+        "idx": 775,
+        "age_bars": 24,
+        "status": "ok",
+        "ts": 1796774863937
+      }
+    }
+  },
+  "health_summary_fa": "گزارش سلامت موتور — گشت شمارهٔ 79 (آخرین میلهٔ دیده‌شده: 799)\nهشدارها: در مجموع 1 مورد در 1 پاتوژن\n  - constricted_breath: 1 بار\nپادتن‌های پیشنهادی: 1 | پاتوژن‌های ثبت‌شده در حافظهٔ واکسیناسیون: 1\nحافظهٔ واکسیناسیون (دفتر بیماری‌ها):\n  - constricted_breath — نخستین‌بار میلهٔ 666، 1 بار دیده شد، نسخهٔ R4، آخرین اقدام میلهٔ 666\nضربان بات‌ها (سن بر حسب میله):\n  - scribe: میلهٔ 775 (سن 24) — وضعیت ok\n  - fovea: میلهٔ 775 (سن 24) — وضعیت ok\n  - trigger: میلهٔ 775 (سن 24) — وضعیت ok\n  - echo: میلهٔ 775 (سن 24) — وضعیت ok\n  - breath: میلهٔ 775 (سن 24) — وضعیت ok\n  - gatekeeper: میلهٔ 775 (سن 24) — وضعیت ok\n  - coroner: میلهٔ 775 (سن 24) — وضعیت ok\n  - immune: میلهٔ 775 (سن 24) — وضعیت ok\n  - maestro: میلهٔ 775 (سن 24) — وضعیت ok",
+  "bots": {
+    "scribe": {
+      "bot": "scribe",
+      "metrics": {
+        "journal_lines": 1228,
+        "topics_seen": 20
+      },
+      "stats": {
+        "journal_lines": 1228,
+        "by_topic": {
+          "maestro.session_start": 1,
+          "candle": 800,
+          "heartbeat": 297,
+          "immune.canary": 79,
+          "fovea.detection": 16,
+          "trigger.proposal": 4,
+          "breath.brackets": 8,
+          "gate.opened": 4,
+          "breath.hit": 1,
+          "gate.closed": 4,
+          "breath.alarm": 1,
+          "coroner.cod": 3,
+          "echo.proposal": 2,
+          "coroner.alert": 1,
+          "immune.alert": 1,
+          "immune.antibody": 1,
+          "maestro.patch": 1,
+          "maestro.halt": 1,
+          "maestro.resume": 1,
+          "maestro.session_end": 1
+        },
+        "path": "/home/z/my-project/runs/session-20261209T000743Z/journal.jsonl",
+        "session_stamp": "session-20261209T000743Z"
+      }
+    },
+    "fovea": {
+      "bot": "fovea",
+      "metrics": {
+        "focus_now": 0.2946741006592674,
+        "coherence_now": 0.45099596219019217,
+        "clarity_now": 0.6533852303870487,
+        "events_short": 2.0,
+        "wasted_focus": 7.0,
+        "events_long": 14.0
+      }
+    },
+    "trigger": {
+      "bot": "trigger",
+      "metrics": {
+        "desire_long": 0.1552111953231815,
+        "desire_short": 1.5474682401212536e-28,
+        "proposals_long": 4.0,
+        "proposals_short": 0.0,
+        "stale_ammunition": 7.0,
+        "conflicts_heard": 0.0,
+        "late_arrivals": 0.0,
+        "refractory_long": 0.0,
+        "refractory_short": 0.0
+      },
+      "desire": {
+        "long": 0.1552111953231815,
+        "short": 1.5474682401212536e-28,
+        "ammunition": {
+          "long": [
+            "fov-000788-long"
+          ],
+          "short": []
+        },
+        "refractory": {
+          "long": {
+            "refractory_until_ok": false,
+            "fire_idx": 659
+          },
+          "short": {
+            "refractory_until_ok": false,
+            "fire_idx": -1
+          }
+        }
+      }
+    },
+    "echo": {
+      "bot": "echo",
+      "metrics": {
+        "armed": 0.0,
+        "support_now": 0.0,
+        "exits_proposed": 2.0,
+        "decay_exits": 2.0,
+        "reversal_exits": 0.0,
+        "timeout_exits": 0.0
+      }
+    },
+    "breath": {
+      "bot": "breath",
+      "metrics": {
+        "brackets_live": 0.0,
+        "forced_brackets": 4.0,
+        "migrations": 0.0,
+        "sl_hits": 0.0,
+        "tp_hits": 1.0,
+        "shocks": 1.0,
+        "provisional_count": 0.0
+      },
+      "brackets": {
+        "active": null,
+        "provisional_count": 0
+      }
+    },
+    "gatekeeper": {
+      "bot": "gatekeeper",
+      "metrics": {
+        "state": "flat",
+        "opens": 4.0,
+        "closes": 4.0,
+        "last_pnl": -26.09515009085255,
+        "pnl_r_last": -0.34886164226097655,
+        "sizing_capped": 1.0
+      },
+      "state": {
+        "state": "flat",
+        "position_id": null
+      }
+    },
+    "coroner": {
+      "bot": "coroner",
+      "metrics": {
+        "losses_certified": 3.0,
+        "healthy_exits": 1.0,
+        "cod_101_count": 2.0,
+        "alerts_cod_101": 0.0,
+        "cod_107_count": 0.0,
+        "alerts_cod_107": 0.0,
+        "cod_106_count": 0.0,
+        "alerts_cod_106": 0.0,
+        "cod_102_count": 0.0,
+        "alerts_cod_102": 0.0,
+        "cod_103_count": 3.0,
+        "alerts_cod_103": 1.0,
+        "cod_104_count": 1.0,
+        "alerts_cod_104": 0.0,
+        "cod_105_count": 0.0,
+        "alerts_cod_105": 0.0,
+        "cod_199_count": 0.0,
+        "alerts_cod_199": 0.0
+      }
+    },
+    "immune": {
+      "bot": "immune",
+      "metrics": {
+        "patrols": 79.0,
+        "alerts_total": 1.0,
+        "antibodies_proposed": 1.0,
+        "inoculations": 1.0,
+        "canaries_published": 79.0,
+        "alerts_constricted_breath": 1.0
+      }
+    },
+    "maestro": {
+      "bot": "maestro",
+      "metrics": {
+        "halted": 0.0,
+        "halt_sessions": 0.0,
+        "consec_losses": 3.0,
+        "trades": 4.0,
+        "wins": 1.0,
+        "losses": 3.0,
+        "session_pnl": -52.6474,
+        "last_pnl": -26.0952,
+        "patches_applied": 2.0,
+        "patches_pending": 0.0,
+        "dd_now": 1.3952,
+        "policy_violation": 0.0,
+        "max_consec_losses": 3.0
+      },
+      "halted": false,
+      "halt_reason": "tilt",
+      "bars": 800
+    }
+  },
+  "patches": [
+    {
+      "pathogen": "constricted_breath",
+      "recipe_id": "R4",
+      "applied": [
+        "breath.max_sl_pct",
+        "breath.min_sl_pct"
+      ],
+      "pending_human": [],
+      "config_digest_after": "d9717711c855",
+      "rationale": "cod=103 class=cod_103 recipe=R4 patches=[breath.max_sl_pct=1.5, breath.min_sl_pct=0.12]"
+    }
+  ],
+  "halts": [
+    {
+      "reason": "tilt",
+      "cooldown_bars": 60,
+      "force_close": true
+    }
+  ],
+  "journal": {
+    "journal_lines": 1228,
+    "by_topic": {
+      "maestro.session_start": 1,
+      "candle": 800,
+      "heartbeat": 297,
+      "immune.canary": 79,
+      "fovea.detection": 16,
+      "trigger.proposal": 4,
+      "breath.brackets": 8,
+      "gate.opened": 4,
+      "breath.hit": 1,
+      "gate.closed": 4,
+      "breath.alarm": 1,
+      "coroner.cod": 3,
+      "echo.proposal": 2,
+      "coroner.alert": 1,
+      "immune.alert": 1,
+      "immune.antibody": 1,
+      "maestro.patch": 1,
+      "maestro.halt": 1,
+      "maestro.resume": 1,
+      "maestro.session_end": 1
+    },
+    "path": "/home/z/my-project/runs/session-20261209T000743Z/journal.jsonl",
+    "session_stamp": "session-20261209T000743Z"
+  }
+}

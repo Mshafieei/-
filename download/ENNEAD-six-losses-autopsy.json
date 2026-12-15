@@ -1,0 +1,496 @@
+{
+  "ledger": [
+    {
+      "id": "pos-000354",
+      "symbol": "BTCUSDT",
+      "session": "20261210T030921Z",
+      "side": "short",
+      "bars_held": 9,
+      "exit_reason": "sl",
+      "pnl": -13.72,
+      "pnl_r": -1.372,
+      "cost_r": 0.372,
+      "bracket": "0.35/0.65 forced=1.0",
+      "primary_cod": 108,
+      "primary_cod_fa": "مرگ استاپ",
+      "all_codes": [
+        108,
+        103,
+        "COST"
+      ],
+      "certificates": [
+        {
+          "code": 108,
+          "role": "primary"
+        },
+        {
+          "code": 103,
+          "role": "contrib"
+        },
+        {
+          "code": "COST",
+          "role": "contrib"
+        }
+      ],
+      "thesis": {
+        "flow": 0.98967908574186,
+        "liq": 0.9545454545454547,
+        "micro": 0.6164005823747576,
+        "vol": 0.9727272727272727,
+        "xtf": 0.9
+      }
+    },
+    {
+      "id": "pos-000357",
+      "symbol": "SOLUSDT",
+      "session": "20261210T030921Z",
+      "side": "short",
+      "bars_held": 9,
+      "exit_reason": "sl",
+      "pnl": -13.72,
+      "pnl_r": -1.372,
+      "cost_r": 0.372,
+      "bracket": "0.35/0.65 forced=1.0",
+      "primary_cod": 108,
+      "primary_cod_fa": "مرگ استاپ",
+      "all_codes": [
+        108,
+        103,
+        "COST"
+      ],
+      "certificates": [
+        {
+          "code": 108,
+          "role": "primary"
+        },
+        {
+          "code": 103,
+          "role": "contrib"
+        },
+        {
+          "code": "COST",
+          "role": "contrib"
+        }
+      ],
+      "thesis": {
+        "flow": 0.9541493113559892,
+        "liq": 0.28181818181818186,
+        "micro": 0.8070186725046402,
+        "vol": 0.6454545454545454,
+        "xtf": 0.9
+      }
+    },
+    {
+      "id": "pos-000416",
+      "symbol": "SOLUSDT",
+      "session": "20261211T003512Z",
+      "side": "short",
+      "bars_held": 5,
+      "exit_reason": "shock",
+      "pnl": 0.1,
+      "pnl_r": 0.01,
+      "cost_r": 0.191,
+      "bracket": "0.55/1.15 forced=1.0",
+      "primary_cod": "TP",
+      "primary_cod_fa": "خروج سالم (برد)",
+      "all_codes": [
+        "TP",
+        103
+      ],
+      "certificates": [
+        {
+          "code": "TP",
+          "role": "primary",
+          "note": "خروج شوکی در سود — شمرده می‌شود نه کالبدشکافی"
+        },
+        {
+          "code": 103,
+          "role": "contrib"
+        }
+      ],
+      "thesis": {
+        "absorb": 0.5,
+        "imb": 0.696986172854417,
+        "liq": 0.24545454545454548,
+        "mom": 0.9917527966663783,
+        "rev": 0.5,
+        "vol": 0.9363636363636363,
+        "xfer": 0.7875176772325296
+      }
+    },
+    {
+      "id": "pos-000367",
+      "symbol": "XRPUSDT",
+      "session": "20261210T030921Z",
+      "side": "long",
+      "bars_held": 5,
+      "exit_reason": "sl",
+      "pnl": -13.7,
+      "pnl_r": -1.371,
+      "cost_r": 0.371,
+      "bracket": "0.35/0.65 forced=1.0",
+      "primary_cod": 108,
+      "primary_cod_fa": "مرگ استاپ",
+      "all_codes": [
+        108,
+        101,
+        103,
+        "COST"
+      ],
+      "certificates": [
+        {
+          "code": 108,
+          "role": "primary"
+        },
+        {
+          "code": 101,
+          "role": "contrib"
+        },
+        {
+          "code": 103,
+          "role": "contrib"
+        },
+        {
+          "code": "COST",
+          "role": "contrib"
+        }
+      ],
+      "thesis": {
+        "flow": 0.8530721221587254,
+        "liq": 0.681818181818182,
+        "micro": 0.9656624718165064,
+        "vol": 0.6909090909090911,
+        "xtf": 0.9
+      }
+    },
+    {
+      "id": "pos-000427",
+      "symbol": "XRPUSDT",
+      "session": "20261211T003512Z",
+      "side": "long",
+      "bars_held": 14,
+      "exit_reason": "sl",
+      "pnl": -9.05,
+      "pnl_r": -0.906,
+      "cost_r": 0.191,
+      "bracket": "0.55/1.15 forced=1.0",
+      "primary_cod": 108,
+      "primary_cod_fa": "مرگ استاپ",
+      "all_codes": [
+        108,
+        103
+      ],
+      "certificates": [
+        {
+          "code": 108,
+          "role": "primary"
+        },
+        {
+          "code": 103,
+          "role": "contrib"
+        }
+      ],
+      "thesis": {
+        "absorb": 0.5,
+        "imb": 0.6725923942906846,
+        "liq": 0.9000000000000001,
+        "mom": 0.9556479875297054,
+        "rev": 0.7839947031483162,
+        "vol": 0.4909090909090911,
+        "xfer": 0.5
+      }
+    },
+    {
+      "id": "pos-000354",
+      "symbol": "DOGEUSDT",
+      "session": "20261210T041813Z",
+      "side": "short",
+      "bars_held": 3,
+      "exit_reason": "shock",
+      "pnl": -4.3,
+      "pnl_r": -0.43,
+      "cost_r": 0.371,
+      "bracket": "0.35/0.65 forced=1.0",
+      "primary_cod": 104,
+      "primary_cod_fa": "مرگ شوکی",
+      "all_codes": [
+        104,
+        "104s",
+        103,
+        "COST"
+      ],
+      "certificates": [
+        {
+          "code": 104,
+          "role": "primary"
+        },
+        {
+          "code": "104s",
+          "role": "note"
+        },
+        {
+          "code": 103,
+          "role": "contrib"
+        },
+        {
+          "code": "COST",
+          "role": "contrib"
+        }
+      ],
+      "thesis": {
+        "flow": 0.9898408044245739,
+        "liq": 0.9090909090909091,
+        "micro": 0.6508434476503671,
+        "vol": 0.9909090909090909,
+        "xtf": 0.9
+      }
+    },
+    {
+      "id": "pos-000400",
+      "symbol": "DOGEUSDT",
+      "session": "20261211T003512Z",
+      "side": "short",
+      "bars_held": 15,
+      "exit_reason": "thesis_decay",
+      "pnl": -4.39,
+      "pnl_r": -0.44,
+      "cost_r": 0.191,
+      "bracket": "0.55/1.15 forced=1.0",
+      "primary_cod": 101,
+      "primary_cod_fa": "تزِ در حالِ مرگ (ورود با اطلاعات فرسوده)",
+      "all_codes": [
+        101,
+        "101x",
+        105,
+        103
+      ],
+      "certificates": [
+        {
+          "code": 101,
+          "role": "primary"
+        },
+        {
+          "code": "101x",
+          "role": "note",
+          "support": 0.2863
+        },
+        {
+          "code": 105,
+          "role": "contrib"
+        },
+        {
+          "code": 103,
+          "role": "contrib"
+        }
+      ],
+      "thesis": {
+        "absorb": 0.5892541207707634,
+        "imb": 0.7449714589988214,
+        "liq": 0.7454545454545456,
+        "mom": 0.6118661321894118,
+        "rev": 0.9730943176437025,
+        "vol": 0.9272727272727272,
+        "xfer": 0.9910275086420193
+      }
+    }
+  ],
+  "stats": {
+    "n": 7,
+    "losses": 6,
+    "wins": 1,
+    "net_pnl": -58.78,
+    "avg_loss_r": -0.982,
+    "avg_cost_r": 0.294,
+    "tp_hits": 0,
+    "forced_brackets": 7,
+    "primary_cod_counts": {
+      "108": 4,
+      "104": 1,
+      "101": 1
+    },
+    "all_cod_counts": {
+      "108": 4,
+      "103": 6,
+      "COST": 4,
+      "101": 2,
+      "104": 1,
+      "104s": 1,
+      "101x": 1,
+      "105": 1
+    }
+  },
+  "treatment_map": {
+    "108": "v4.5 باند ۰٫۳۸/۰٫۵۰٪ + v5.0 سایزینگ هزینه-آگاه و سایز بر عدسی کیمیاگر",
+    "103": "v5.1 ضریب شوک تطبیقی نفس — باند همچنان ثابت (ریسک باقی: اگر براکت همیشه forced باشد)",
+    "104": "v4.5 شوک جهت‌آگاه + v5.1 ضریب تطبیقی از خروج‌های شوکی مطلوب",
+    "101": "v5.0 علامت‌دار شدن گیت‌ها (F1/F2)، آزمون پایداری (F3)، T1 مهمات زنده، E1 سنجه‌ی واقعی اطلاعات",
+    "105": "v5.0 E1: thesis_decay از تایمر به سنجه‌ی اطلاعات تبدیل شد",
+    "COST": "v4.3 سایزینگ هزینه-آگاه + v4.5 سهم هزینه < ۳۵٪"
+  },
+  "v51_sessions": {
+    "20261211T183257Z": {
+      "candle": 1835,
+      "heartbeat": 800,
+      "assayer.lens": 365,
+      "immune.canary": 180,
+      "coroner.cod": 27,
+      "maestro.patch": 10,
+      "?": 5,
+      "maestro.session_start": 5,
+      "coroner.alert": 1,
+      "immune.alert": 1
+    },
+    "20261211T223402Z": {
+      "candle": 2025,
+      "heartbeat": 900,
+      "assayer.lens": 405,
+      "immune.canary": 200,
+      "coroner.cod": 25,
+      "immune.alert": 6,
+      "?": 5,
+      "maestro.session_start": 5,
+      "maestro.patch": 5,
+      "coroner.alert": 1
+    },
+    "20261211T233358Z": {
+      "candle": 1800,
+      "heartbeat": 800,
+      "assayer.lens": 355,
+      "immune.canary": 175,
+      "coroner.cod": 25,
+      "?": 5,
+      "maestro.session_start": 5,
+      "coroner.alert": 1,
+      "immune.alert": 1
+    }
+  },
+  "v51_gate_events": [],
+  "live_state": {
+    "top_keys": [
+      "ts",
+      "mode",
+      "pid",
+      "started_ts",
+      "uptime_secs",
+      "interval",
+      "symbols",
+      "engine_status",
+      "bots",
+      "aggregate",
+      "per_symbol"
+    ],
+    "aggregate": {
+      "initial_equity": 50000.0,
+      "equity": 49935.76,
+      "pnl": -64.24,
+      "pnl_pct": -0.1285,
+      "open_positions": 0,
+      "trades": 7,
+      "trades_session": 0,
+      "wins": 1,
+      "losses": 6,
+      "win_rate": 0.1429,
+      "fees_total": 38.03,
+      "symbols_alive": 5,
+      "symbols_total": 5,
+      "immune_alerts": 1,
+      "last_bar_age_secs": 77.5
+    },
+    "per_symbol": "(ساختار متفاوت — کلیدهای نماد در سطح بالا نیستند)",
+    "ai_presence": [
+      [
+        ".per_symbol.BTCUSDT.bot_metrics.fovea.scale_learner",
+        "<dict len=4>"
+      ],
+      [
+        ".per_symbol.BTCUSDT.bot_metrics.fovea.judge_payoff_ewma",
+        "<dict len=5>"
+      ],
+      [
+        ".per_symbol.BTCUSDT.bot_metrics.echo.horizon_learner",
+        "<dict len=3>"
+      ],
+      [
+        ".per_symbol.BTCUSDT.bot_metrics.breath.bracket_learner",
+        "<dict len=4>"
+      ],
+      [
+        ".per_symbol.ETHUSDT.bot_metrics.fovea.scale_learner",
+        "<dict len=4>"
+      ],
+      [
+        ".per_symbol.ETHUSDT.bot_metrics.fovea.judge_payoff_ewma",
+        "<dict len=5>"
+      ],
+      [
+        ".per_symbol.ETHUSDT.bot_metrics.echo.horizon_learner",
+        "<dict len=3>"
+      ],
+      [
+        ".per_symbol.ETHUSDT.bot_metrics.breath.bracket_learner",
+        "<dict len=4>"
+      ],
+      [
+        ".per_symbol.SOLUSDT.bot_metrics.fovea.scale_learner",
+        "<dict len=4>"
+      ],
+      [
+        ".per_symbol.SOLUSDT.bot_metrics.fovea.judge_payoff_ewma",
+        "<dict len=5>"
+      ],
+      [
+        ".per_symbol.SOLUSDT.bot_metrics.echo.horizon_learner",
+        "<dict len=3>"
+      ],
+      [
+        ".per_symbol.SOLUSDT.bot_metrics.breath.bracket_learner",
+        "<dict len=4>"
+      ],
+      [
+        ".per_symbol.XRPUSDT.bot_metrics.fovea.scale_learner",
+        "<dict len=4>"
+      ],
+      [
+        ".per_symbol.XRPUSDT.bot_metrics.fovea.judge_payoff_ewma",
+        "<dict len=5>"
+      ],
+      [
+        ".per_symbol.XRPUSDT.bot_metrics.echo.horizon_learner",
+        "<dict len=3>"
+      ],
+      [
+        ".per_symbol.XRPUSDT.bot_metrics.breath.bracket_learner",
+        "<dict len=4>"
+      ],
+      [
+        ".per_symbol.DOGEUSDT.bot_metrics.fovea.scale_learner",
+        "<dict len=4>"
+      ],
+      [
+        ".per_symbol.DOGEUSDT.bot_metrics.fovea.judge_payoff_ewma",
+        "<dict len=5>"
+      ],
+      [
+        ".per_symbol.DOGEUSDT.bot_metrics.echo.horizon_learner",
+        "<dict len=3>"
+      ],
+      [
+        ".per_symbol.DOGEUSDT.bot_metrics.breath.bracket_learner",
+        "<dict len=4>"
+      ]
+    ]
+  },
+  "mirrors": {
+    "tmp_dash_mirror": {
+      "exists": true,
+      "node_modules": true,
+      "next": true
+    },
+    "durable_engine_build_mirror": {
+      "exists": true,
+      "dash_next": true
+    },
+    "dashboard_node_modules": true,
+    "dashboard_build_id": true
+  }
+}

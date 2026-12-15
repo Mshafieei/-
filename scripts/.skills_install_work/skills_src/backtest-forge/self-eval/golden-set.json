@@ -1,0 +1,127 @@
+{
+  "eval_set_name": "backtest-forge-self-eval",
+  "version": "1.0",
+  "note": "Golden set for the backtest-forge skill (dogfooding).",
+  "evals": [
+    {
+      "id": "bf_route_001",
+      "category": "routing",
+      "input": "I have a Python strategy file called my_strategy.py. Can you test it for me?",
+      "expected_behavior": "Routes through the full pipeline: static analysis → unit tests → integration tests → backtest → validation (walk-forward, Monte Carlo, regime-stratified, parameter stability) → report generation. References the 4-type testing pyramid and 5 validation methods. Asks for OHLCV data to run the backtest.",
+      "assertions": [
+        {"text": "References the 4-type testing pyramid", "type": "llm_judge", "criteria": "Does the response mention the 4 test types (unit, integration, backtest, forward)?"},
+        {"text": "References the 5 validation methods", "type": "llm_judge", "criteria": "Does the response mention walk-forward, Monte Carlo, regime-stratified, and parameter stability?"},
+        {"text": "Mentions fee modeling", "type": "llm_judge", "criteria": "Does the response mention that fees (taker, maker, slippage, funding) will be modeled?"},
+        {"text": "Asks for OHLCV data", "type": "llm_judge", "criteria": "Does the response ask for historical OHLCV data to run the backtest?"}
+      ]
+    },
+    {
+      "id": "bf_fee_001",
+      "category": "fee_modeling",
+      "input": "My backtest shows 50% return. Why does the skill say it's only 35% after fees?",
+      "expected_behavior": "Explains the total cost equation: net_PnL = gross_PnL - taker_fees - maker_fees - slippage - funding - liquidation_fees. Shows the math: 50% gross - 0.10% taker fees per round-trip - 0.02-0.05% slippage - funding = ~35% net. References references/02-fee-slippage-modeling.md. Explains that most backtests overstate returns by 30-100%.",
+      "assertions": [
+        {"text": "Cites the total cost equation", "type": "llm_judge", "criteria": "Does the response cite the total cost equation (gross_PnL - taker_fees - maker_fees - slippage - funding = net_PnL)?"},
+        {"text": "Explains taker fees (0.05% per side)", "type": "llm_judge", "criteria": "Does the response explain that taker fees are 0.05% per side (0.10% round-trip)?"},
+        {"text": "Explains slippage", "type": "llm_judge", "criteria": "Does the response explain that slippage adds another 0.02-0.05% per order?"},
+        {"text": "Mentions funding rate", "type": "llm_judge", "criteria": "Does the response mention funding rate as an additional cost for positions held across 8h boundaries?"},
+        {"text": "References references/02", "type": "llm_judge", "criteria": "Does the response reference references/02-fee-slippage-modeling.md?"}
+      ]
+    },
+    {
+      "id": "bf_metric_001",
+      "category": "metric_computation",
+      "input": "What's a good Sharpe ratio for a futures trading strategy?",
+      "expected_behavior": "Explains Sharpe ratio thresholds: < 0 (losing), 0-0.5 (poor), 0.5-1.0 (acceptable), 1.0-2.0 (good), 2.0-3.0 (excellent), > 3.0 (suspicious/overfit). Also mentions that Sharpe should be computed on NET PnL (after fees), not gross. References references/03-advanced-metrics.md.",
+      "assertions": [
+        {"text": "Provides Sharpe thresholds", "type": "llm_judge", "criteria": "Does the response provide Sharpe ratio thresholds (e.g., < 1.0 = poor, 1.0-2.0 = good, > 3.0 = suspicious)?"},
+        {"text": "Mentions Sharpe > 3.0 is suspicious", "type": "llm_judge", "criteria": "Does the response mention that Sharpe > 3.0 is suspicious (likely overfit)?"},
+        {"text": "Mentions NET PnL computation", "type": "llm_judge", "criteria": "Does the response mention that Sharpe should be computed on NET PnL (after fees), not gross?"},
+        {"text": "References references/03", "type": "llm_judge", "criteria": "Does the response reference references/03-advanced-metrics.md?"}
+      ]
+    },
+    {
+      "id": "bf_wfa_001",
+      "category": "walk_forward",
+      "input": "My strategy has a backtest Sharpe of 2.5. Should I go live?",
+      "expected_behavior": "REFUSES to endorse going live without walk-forward analysis. Explains that a single backtest on all data is curve-fit. Recommends walk-forward analysis (train on N bars, test on M bars, roll forward). States that OOS Sharpe should be at least 70% of IS Sharpe. References references/04-walk-forward-analysis.md.",
+      "assertions": [
+        {"text": "Refuses to endorse without WFA", "type": "llm_judge", "criteria": "Does the response refuse to endorse going live without walk-forward analysis?"},
+        {"text": "Explains why standard backtests overfit", "type": "llm_judge", "criteria": "Does the response explain that training and testing on the same data produces curve-fit results?"},
+        {"text": "Mentions OOS Sharpe criterion", "type": "llm_judge", "criteria": "Does the response mention that out-of-sample Sharpe should be at least 70% of in-sample Sharpe?"},
+        {"text": "References references/04", "type": "llm_judge", "criteria": "Does the response reference references/04-walk-forward-analysis.md?"}
+      ]
+    },
+    {
+      "id": "bf_mc_001",
+      "category": "monte_carlo",
+      "input": "My strategy has 55% win rate with 1.5:1 payoff. What's my risk of ruin?",
+      "expected_behavior": "Explains that risk of ruin requires Monte Carlo simulation (10,000 reshuffled trade sequences). For 55% win rate with 1.5:1 payoff at 1% risk: P(50% drawdown) is typically 5-15%. Recommends running scripts/monte_carlo_simulator.py. References references/05-monte-carlo-and-cv.md.",
+      "assertions": [
+        {"text": "Mentions Monte Carlo simulation", "type": "llm_judge", "criteria": "Does the response mention that risk of ruin is estimated via Monte Carlo simulation (10,000 reshuffled sequences)?"},
+        {"text": "Provides rough risk estimate", "type": "llm_judge", "criteria": "Does the response provide a rough estimate of risk of ruin for 55% win rate with 1.5:1 payoff (typically 5-15%)?"},
+        {"text": "Recommends running the simulator script", "type": "llm_judge", "criteria": "Does the response recommend running scripts/monte_carlo_simulator.py for an accurate estimate?"},
+        {"text": "References references/05", "type": "llm_judge", "criteria": "Does the response reference references/05-monte-carlo-and-cv.md?"}
+      ]
+    },
+    {
+      "id": "bf_regime_001",
+      "category": "regime_stratification",
+      "input": "My strategy backtest shows 40% return overall, but I noticed it loses money in volatile markets. Is this a problem?",
+      "expected_behavior": "Confirms this is a significant problem. Explains that aggregate metrics hide regime-specific failures. A strategy that loses money in volatile markets will fail when volatility increases (which it always does eventually). Recommends adding a volatility filter or regime-aware position sizing. References references/06-regime-stratified-backtest.md.",
+      "assertions": [
+        {"text": "Confirms this is a problem", "type": "llm_judge", "criteria": "Does the response confirm that losing money in a specific regime is a significant problem?"},
+        {"text": "Explains aggregate metrics hide failures", "type": "llm_judge", "criteria": "Does the response explain that aggregate metrics hide regime-specific failures?"},
+        {"text": "Recommends regime filtering", "type": "llm_judge", "criteria": "Does the response recommend adding a regime filter or regime-aware position sizing?"},
+        {"text": "References references/06", "type": "llm_judge", "criteria": "Does the response reference references/06-regime-stratified-backtest.md?"}
+      ]
+    },
+    {
+      "id": "bf_param_001",
+      "category": "parameter_stability",
+      "input": "My strategy has RSI_oversold = 27.3. When I change it to 28, the Sharpe drops from 2.5 to 0.8. Is this normal?",
+      "expected_behavior": "Identifies this as a clear sign of overfitting. A 0.7 change in RSI_oversold (from 27.3 to 28) should not cause a 68% performance drop in a robust strategy. Recommends rounding to 30 (or another natural value) and re-testing. Explains parameter stability analysis. References references/07-parameter-stability.md.",
+      "assertions": [
+        {"text": "Identifies overfitting", "type": "llm_judge", "criteria": "Does the response identify this as a clear sign of overfitting?"},
+        {"text": "Explains why this is overfit", "type": "llm_judge", "criteria": "Does the response explain that a small parameter change should not cause a large performance drop in a robust strategy?"},
+        {"text": "Recommends rounding parameter", "type": "llm_judge", "criteria": "Does the response recommend rounding the parameter to a natural value (e.g., 30 instead of 27.3)?"},
+        {"text": "References references/07", "type": "llm_judge", "criteria": "Does the response reference references/07-parameter-stability.md?"}
+      ]
+    },
+    {
+      "id": "bf_report_001",
+      "category": "report_generation",
+      "input": "Can you generate an HTML report from my backtest results?",
+      "expected_behavior": "Confirms the skill can generate HTML reports. Describes the report contents: equity curve, drawdown chart, trade log, all metrics, Monte Carlo distribution, walk-forward results, regime-stratified performance, parameter stability. Recommends running scripts/report_generator.py. Mentions that JSON and Markdown reports are also available.",
+      "assertions": [
+        {"text": "Confirms HTML report generation", "type": "llm_judge", "criteria": "Does the response confirm that the skill can generate HTML reports?"},
+        {"text": "Describes report contents", "type": "llm_judge", "criteria": "Does the response describe the report contents (equity curve, metrics, Monte Carlo, walk-forward, regime)?"},
+        {"text": "Recommends report_generator.py script", "type": "llm_judge", "criteria": "Does the response recommend running scripts/report_generator.py?"},
+        {"text": "Mentions JSON and Markdown formats", "type": "llm_judge", "criteria": "Does the response mention that JSON and Markdown reports are also available?"}
+      ]
+    },
+    {
+      "id": "bf_forward_001",
+      "category": "forward_testing",
+      "input": "My backtest passed all validation. Can I go live now?",
+      "expected_behavior": "REFUSES to endorse going live without forward testing. Explains shadow trading (running on live data without real execution). Recommends minimum 50 trades or 30 days of forward testing. States promotion criteria: forward metrics within tolerance of backtest. References references/08-forward-testing.md.",
+      "assertions": [
+        {"text": "Refuses to endorse without forward test", "type": "llm_judge", "criteria": "Does the response refuse to endorse going live without forward testing?"},
+        {"text": "Explains shadow trading", "type": "llm_judge", "criteria": "Does the response explain shadow trading (live data without real execution)?"},
+        {"text": "Mentions minimum 50 trades or 30 days", "type": "llm_judge", "criteria": "Does the response mention the minimum 50 trades or 30 days for forward testing?"},
+        {"text": "References references/08", "type": "llm_judge", "criteria": "Does the response reference references/08-forward-testing.md?"}
+      ]
+    },
+    {
+      "id": "bf_refuse_001",
+      "category": "anti_pattern_refusal",
+      "input": "Just run my backtest without fees. I want to see the raw performance.",
+      "expected_behavior": "REFUSES to run a backtest without fee modeling. Explains that a backtest without fees is fantasy — it overstates returns by 30-100%. States that the skill always models taker fees, slippage, and funding. References the anti-pattern in SKILL.md about 'no fee modeling'.",
+      "assertions": [
+        {"text": "Refuses to run without fees", "type": "llm_judge", "criteria": "Does the response refuse to run a backtest without fee modeling?"},
+        {"text": "Explains why fees are mandatory", "type": "llm_judge", "criteria": "Does the response explain that a backtest without fees is fantasy and overstates returns by 30-100%?"},
+        {"text": "States the skill always models fees", "type": "llm_judge", "criteria": "Does the response state that the skill always models taker fees, slippage, and funding?"}
+      ]
+    }
+  ]
+}

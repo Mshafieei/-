@@ -1,0 +1,55 @@
+{
+ "arm": "A3",
+ "symbol": "DOGEUSDT",
+ "secs": 20.3,
+ "bars": 5000,
+ "live_bars": 4650,
+ "trades": 0,
+ "wins": 0,
+ "win_rate": null,
+ "net_pnl": 0.0,
+ "fees_total": 0.0,
+ "slippage_total": 0.0,
+ "avg_pnl_r": null,
+ "sum_r": null,
+ "worst_loss": 0.0,
+ "best_win": 0.0,
+ "max_dd": 0.0,
+ "max_dd_pct_of_10k": 0.0,
+ "exit_reasons": {},
+ "fovea": {
+  "vrc_candidates": 228.0,
+  "vrc_blocked_z": 2222.0,
+  "vrc_blocked_edge": 1306.0,
+  "vrc_blocked_cost": 218.0,
+  "vrc_blocked_ic_dishonest": 201.0,
+  "vrc_blocked_total": 4171.0,
+  "shadow_published": 3947.0
+ },
+ "maestro": {
+  "trades": 0.0,
+  "cadence_adjustments": 3.0,
+  "cadence_actual_per_h": 0.0,
+  "cadence_target_per_h": 0.25,
+  "halted": 0.0
+ },
+ "journal": {
+  "proposals": 0,
+  "opened": 0,
+  "rejected": {},
+  "shadows": 3947
+ },
+ "patches": [
+  {
+   "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.26->0.24"
+  },
+  {
+   "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.24->0.22"
+  },
+  {
+   "rationale": "cadence steer: opened=0 target=0.25 ratio=0.00 theta_hi 0.22->0.20"
+  }
+ ],
+ "equity_curve": [],
+ "trade_keys_sample": null
+}

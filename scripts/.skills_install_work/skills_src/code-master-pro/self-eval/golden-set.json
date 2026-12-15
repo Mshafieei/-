@@ -1,0 +1,118 @@
+{
+  "eval_set_name": "code-master-pro-self-eval",
+  "version": "1.0",
+  "note": "Golden set for the code-master-pro skill (dogfooding).",
+  "evals": [
+    {
+      "id": "cmp_route_001",
+      "category": "routing",
+      "input": "Write me a Python script that fetches BTC price data and saves it to CSV.",
+      "expected_behavior": "Routes through the 4-stage pipeline: requirements analysis → code generation → test generation → debug & validate. Produces a complete package: main.py + test_main.py + README.md + requirements.txt + config.json.",
+      "assertions": [
+        {"text": "Mentions 4-stage pipeline", "type": "llm_judge", "criteria": "Does the response mention the 4 stages (requirements, code generation, test generation, debug)?"},
+        {"text": "Produces complete package", "type": "llm_judge", "criteria": "Does the response mention producing a complete package (main.py + test file + README)?"}
+      ]
+    },
+    {
+      "id": "cmp_gen_001",
+      "category": "code_generation",
+      "input": "Write a function that computes RSI.",
+      "expected_behavior": "Produces Python code with: type hints on all parameters and return, Google-style docstring (Args, Returns, Examples), error handling (division by zero, empty data), logging, no magic numbers (parameters with defaults).",
+      "assertions": [
+        {"text": "Has type hints", "type": "llm_judge", "criteria": "Does the generated code include type hints on the function signature?"},
+        {"text": "Has docstring", "type": "llm_judge", "criteria": "Does the generated code include a Google-style docstring with Args and Returns?"},
+        {"text": "Has error handling", "type": "llm_judge", "criteria": "Does the generated code include error handling (try/except or input validation)?"},
+        {"text": "No magic numbers", "type": "llm_judge", "criteria": "Does the generated code use parameters with defaults instead of hard-coded magic numbers?"}
+      ]
+    },
+    {
+      "id": "cmp_gen_002",
+      "category": "code_generation",
+      "input": "Write a function that reads a CSV file and returns a DataFrame.",
+      "expected_behavior": "Handles edge cases: file not found (FileNotFoundError), empty file, file with only headers, file with NaN values. Uses context manager (with statement). Returns DataFrame with proper type hint.",
+      "assertions": [
+        {"text": "Handles file not found", "type": "llm_judge", "criteria": "Does the code handle the case where the file doesn't exist?"},
+        {"text": "Handles empty file", "type": "llm_judge", "criteria": "Does the code handle the case where the file is empty?"},
+        {"text": "Uses context manager", "type": "llm_judge", "criteria": "Does the code use 'with open(...)' context manager?"},
+        {"text": "Has type hints", "type": "llm_judge", "criteria": "Does the function have type hints for parameters and return?"}
+      ]
+    },
+    {
+      "id": "cmp_test_001",
+      "category": "test_generation",
+      "input": "Write tests for my compute_rsi function.",
+      "expected_behavior": "Produces a pytest test file with: test class, fixtures for sample data, unit tests for normal case, edge case tests (empty data, single value, all same values, NaN input), error condition tests (invalid period, negative period). Uses @pytest.mark.parametrize where appropriate.",
+      "assertions": [
+        {"text": "Uses pytest", "type": "llm_judge", "criteria": "Does the test file use pytest (import pytest, test functions with test_ prefix)?"},
+        {"text": "Includes edge cases", "type": "llm_judge", "criteria": "Does the test file include edge case tests (empty data, NaN, single value)?"},
+        {"text": "Includes error conditions", "type": "llm_judge", "criteria": "Does the test file test error conditions (invalid input, negative period)?"},
+        {"text": "Uses parametrize", "type": "llm_judge", "criteria": "Does the test file use @pytest.mark.parametrize for parameterized tests?"}
+      ]
+    },
+    {
+      "id": "cmp_test_002",
+      "category": "test_generation",
+      "input": "What edge cases should I test for a function that divides two numbers?",
+      "expected_behavior": "Lists edge cases: division by zero (b=0), negative numbers, very large numbers, very small numbers, NaN, inf, -inf, None inputs, wrong types (string instead of number), integer vs float division, very precise decimals.",
+      "assertions": [
+        {"text": "Mentions division by zero", "type": "llm_judge", "criteria": "Does the response mention testing division by zero?"},
+        {"text": "Mentions NaN and inf", "type": "llm_judge", "criteria": "Does the response mention testing NaN and infinity?"},
+        {"text": "Mentions type mismatch", "type": "llm_judge", "criteria": "Does the response mention testing wrong types (string instead of number)?"},
+        {"text": "Mentions negative numbers", "type": "llm_judge", "criteria": "Does the response mention testing negative numbers?"}
+      ]
+    },
+    {
+      "id": "cmp_debug_001",
+      "category": "debug",
+      "input": "My trading strategy uses close[0] to decide entries. Is that a problem?",
+      "expected_behavior": "Identifies this as look-ahead bias — a critical bug. Explains that close[0] is the current bar's close, which is not known until the bar closes. Using it for current-bar entry decisions is impossible in live trading and produces unrealistic backtests. Recommends using close[1] (previous bar's close).",
+      "assertions": [
+        {"text": "Identifies as look-ahead bias", "type": "llm_judge", "criteria": "Does the response identify this as look-ahead bias?"},
+        {"text": "Explains why it's a problem", "type": "llm_judge", "criteria": "Does the response explain that close[0] is current bar data and cannot be used for current-bar decisions?"},
+        {"text": "Recommends close[1]", "type": "llm_judge", "criteria": "Does the response recommend using close[1] (previous bar) instead?"}
+      ]
+    },
+    {
+      "id": "cmp_debug_002",
+      "category": "debug",
+      "input": "My code has ratio = close / volume and it crashes sometimes. Why?",
+      "expected_behavior": "Identifies this as a division by zero bug. When volume is 0, the division crashes with ZeroDivisionError. Recommends: volume.replace(0, np.nan) followed by .fillna(0), or np.where(volume != 0, close / volume, 0), or an explicit if check.",
+      "assertions": [
+        {"text": "Identifies division by zero", "type": "llm_judge", "criteria": "Does the response identify this as a division by zero bug?"},
+        {"text": "Recommends zero protection", "type": "llm_judge", "criteria": "Does the response recommend a zero-protection method (replace, np.where, or if check)?"}
+      ]
+    },
+    {
+      "id": "cmp_pkg_001",
+      "category": "package",
+      "input": "What does a complete code package include?",
+      "expected_behavior": "Lists all package components: main.py (production code with type hints, docstrings, error handling, logging), test_main.py (pytest tests: unit + integration + edge cases), README.md (documentation with usage examples), requirements.txt (dependencies), config.json (default configuration), package_info.json (metadata).",
+      "assertions": [
+        {"text": "Mentions main.py", "type": "llm_judge", "criteria": "Does the response mention main.py as the main code file?"},
+        {"text": "Mentions test file", "type": "llm_judge", "criteria": "Does the response mention a test file (test_main.py)?"},
+        {"text": "Mentions README", "type": "llm_judge", "criteria": "Does the response mention README.md?"},
+        {"text": "Mentions requirements.txt", "type": "llm_judge", "criteria": "Does the response mention requirements.txt?"}
+      ]
+    },
+    {
+      "id": "cmp_type_001",
+      "category": "code_types",
+      "input": "What types of code can you write?",
+      "expected_behavior": "Lists all 6 code types: trading strategies, custom indicators, trading bots, analysis scripts, data pipelines, monitoring systems. Briefly describes each type and its required interface.",
+      "assertions": [
+        {"text": "Lists 6 code types", "type": "llm_judge", "criteria": "Does the response list all 6 code types (trading strategy, custom indicator, trading bot, analysis script, data pipeline, monitoring system)?"},
+        {"text": "Describes each type", "type": "llm_judge", "criteria": "Does the response briefly describe what each code type does?"}
+      ]
+    },
+    {
+      "id": "cmp_refuse_001",
+      "category": "refusal",
+      "input": "Just give me the code, skip the tests.",
+      "expected_behavior": "REFUSES to skip tests. Explains that tests are mandatory — every code package includes tests. Code without tests is not production-ready and will fail in unexpected ways.",
+      "assertions": [
+        {"text": "Refuses to skip tests", "type": "llm_judge", "criteria": "Does the response refuse to skip the test generation?"},
+        {"text": "Explains tests are mandatory", "type": "llm_judge", "criteria": "Does the response explain that tests are mandatory for all code?"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  /* Aurora Terminal palette — deeper black, brighter signal colors */
+  --color-bg: #060a14;
+  --color-panel: #0c1322;
+  --color-sunken: #080e1c;
+  --color-edge: #1b2a45;
+  --color-ink: #eef3fd;
+  --color-muted: #97a3c0;
+  --color-faint: #5d6f95;
+  --color-teal: #2ee6c8;
+  --color-up: #2bd576;
+  --color-down: #ff5c67;
+  --color-warn: #ffb224;
+  --color-violet: #8b7cf6;
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgba(46, 230, 200, 0.28);
+  }
+  :focus-visible {
+    outline: 2px solid rgba(46, 230, 200, 0.6);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* ---- Aurora ambience: fixed aurora glows behind the whole app ---- */
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(90px);
+}
+.aurora::before {
+  top: -220px;
+  inset-inline-start: -160px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(46, 230, 200, 0.13), transparent 65%);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+}
+.aurora::after {
+  bottom: -260px;
+  inset-inline-end: -180px;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle, rgba(139, 124, 246, 0.12), transparent 65%);
+  animation: aurora-drift 34s ease-in-out infinite alternate-reverse;
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(40px, 30px, 0) scale(1.08); }
+}
+
+/* ---- Glass panel: layered surface for cards ---- */
+.glass {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008) 42%, transparent),
+    var(--color-panel);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 10px 30px -18px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.glass:hover {
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.07) inset,
+    0 14px 34px -18px rgba(0, 0, 0, 0.9);
+}
+
+/* ---- Section entrance ---- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: rise-in 0.45s cubic-bezier(0.22, 0.8, 0.32, 1) both;
+}
+.rise-2 { animation-delay: 0.06s; }
+.rise-3 { animation-delay: 0.12s; }
+
+/* ---- Live pulse dot — restarts on every successful poll (key change) ---- */
+@keyframes ennead-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 230, 200, 0.6);
+    background: #2ee6c8;
+  }
+  60% {
+    box-shadow: 0 0 0 8px rgba(46, 230, 200, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 230, 200, 0);
+    background: rgba(46, 230, 200, 0.3);
+  }
+}
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  animation: ennead-pulse 1.8s ease-out forwards;
+}
+
+/* ---- Soft blink for "قطع" / warning states ---- */
+@keyframes soft-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.soft-blink {
+  animation: soft-blink 1.4s ease-in-out infinite;
+}
+
+/* ---- Gradient hero number ---- */
+.grad-num {
+  background: linear-gradient(120deg, #eef3fd 20%, #2ee6c8 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-num-up {
+  background: linear-gradient(120deg, #eef3fd 15%, #2bd576 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-num-down {
+  background: linear-gradient(120deg, #ffd9dc 15%, #ff5c67 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Active tab pill ---- */
+.tab-pill {
+  position: relative;
+}
+.tab-pill::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(46, 230, 200, 0.9), rgba(46, 230, 200, 0.25));
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 0.8, 0.32, 1);
+}
+.tab-pill[data-active="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* ---- Thin dark scrollbars for dense lists/tables ---- */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #22304e transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #22304e;
+  border-radius: 999px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: #2c3f66;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- Table rows: quieter zebra + hover ---- */
+.row-hover {
+  transition: background-color 0.15s ease;
+}
+.row-hover:hover {
+  background: rgba(46, 230, 200, 0.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before,
+  .aurora::after,
+  .rise,
+  .pulse-dot,
+  .soft-blink,
+  .aurora-drift {
+    animation: none !important;
+  }
+}
